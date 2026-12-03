@@ -1,22 +1,22 @@
-# NO | Soru | Ekrandaki cevap | kısa açıklama | görsel | sunucunun okuyacağı cevap (boşsa ekrandaki cevap)
-1 | Ankara hangi tarihte başkent ilan edildi? | 13 EKİM 1923 | Ankara başkent ilan edildi | gorseller/01.jpg | 13 Ekim 1923.
+# NO | Soru | Ekrandaki cevap | kısa açıklama | görsel (isteğe bağlı odak: dosya.jpg#x,y yüzde) | sunucunun okuyacağı cevap (boşsa ekrandaki cevap)
+1 | Ankara hangi tarihte başkent ilan edildi? | 13 EKİM 1923 | Ankara başkent ilan edildi | gorseller/01.jpg#25,50 | 13 Ekim 1923.
 2 | Eski adı Yabanabad olan Ankara ilçesi? | KIZILCAHAMAM | Eski adı: Yabanabad | gorseller/02.jpg | Kızılcahamam.
 3 | Leblebisiyle meşhur Ankara ilçesi? | GÜDÜL | Güdül leblebisi | gorseller/03.jpg | Güdül.
 4 | Kalecik Karası hangi meyvedir? | ÜZÜM | Kalecik Karası | gorseller/04.jpg | Üzüm.
 5 | Cumhuriyet'in Ankara'daki ilk barajı? | ÇUBUK BARAJI | Cumhuriyet'in ilk barajı | gorseller/05.jpg | Çubuk Barajı.
 6 | İstiklal Marşı'nın yazıldığı Ankara'daki dergâh? | TACEDDİN DERGÂHI | Hamamönü, Altındağ | gorseller/06.jpg | Taceddin Dergâhı.
 7 | Turşusuyla meşhur Ankara ilçesi? | ÇUBUK | Çubuk turşusu | gorseller/07.jpg | Çubuk.
-8 | 1222'de Selçukluların yaptırdığı Ankara köprüsü? | AKKÖPRÜ | 1222 · Selçuklu dönemi | gorseller/08.jpg | Akköprü.
+8 | 1222'de Selçukluların yaptırdığı Ankara köprüsü? | AKKÖPRÜ | 1222 · Selçuklu dönemi | gorseller/08.jpg#50,35 | Akköprü.
 9 | 1924'te Ankara'da kurulan meşhur müzik okulu? | MUSİKİ MUALLİM MEKTEBİ | 1924 · Ankara | gorseller/09.jpg | Musiki Muallim Mektebi.
 10 | Ankara keçisi neyiyle ünlüdür? | TİFTİK | Ankara keçisi | gorseller/10.jpg | Tiftiğiyle.
-11 | Ankara'nın meşhur oyun havası? | MİSKET | Ankara oyun havası | gorseller/11.jpg | Misket.
+11 | Ankara'nın meşhur oyun havası? | MİSKET | Ankara oyun havası | gorseller/11.jpg#50,65 | Misket.
 12 | Ankara'nın merkeze en uzak ilçesi? | EVREN | Merkeze ~177 km · Görüntü: Google | gorseller/12.jpg | Evren.
 13 | Midas Tümülüsü hangi ilçede? | POLATLI | Gordion · Midas Tümülüsü | gorseller/13.jpg | Polatlı.
 14 | Nallıhan Kuş Cenneti hangi köyde? | DAVUTOĞLAN | Nallıhan Kuş Cenneti | gorseller/14.jpg | Davutoğlan.
 15 | İnözü Vadisi hangi ilçede? | BEYPAZARI | İnözü Vadisi | gorseller/15.jpg | Beypazarı.
-16 | Eymir Gölü hangi üniversitenin arazisinde? | ODTÜ | Orta Doğu Teknik Üniversitesi | gorseller/16.jpg | Orta Doğu Teknik Üniversitesi.
+16 | Eymir Gölü hangi üniversitenin arazisinde? | ODTÜ | Orta Doğu Teknik Üniversitesi | gorseller/16.jpg#50,40 | Orta Doğu Teknik Üniversitesi.
 17 | Tuz Gölü hangi Ankara ilçesinde? | ŞEREFLİKOÇHİSAR | Tuz Gölü | gorseller/17.jpg | Şereflikoçhisar.
-18 | Hacı Bayram Camii'nin yanındaki Roma tapınağı? | AUGUSTUS TAPINAĞI | Ulus · Roma dönemi | gorseller/18.jpg | Augustus Tapınağı.
+18 | Hacı Bayram Camii'nin yanındaki Roma tapınağı? | AUGUSTUS TAPINAĞI | Ulus · Roma dönemi | gorseller/18.jpg#70,50 | Augustus Tapınağı.
 19 | Tiftikten dokunan meşhur Ankara kumaşı? | ANKARA SOFU | Tiftikten dokunan kumaş | gorseller/19.jpg | Ankara sofu.
 20 | Türkiye'nin ilk jeoparkı hangi iki ilçede? | KIZILCAHAMAM · ÇAMLIDERE | Türkiye'nin ilk jeoparkı | gorseller/20.jpg | Kızılcahamam ve Çamlıdere.
 21 | Ankara'nın kaç ilçesi var? | 25 | Ankara'nın ilçe sayısı | gorseller/21.jpg | 25.

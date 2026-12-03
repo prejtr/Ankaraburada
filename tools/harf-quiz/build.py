@@ -25,10 +25,11 @@ INTRO_TAIL = 0.3         # giriş cümlesi sonrası
 Q_LEAD = 0.05            # soru ekrana gelir → seslendirme başlar
 GAP_BEFORE_CD = 0.1     # seslendirme biter → geri sayım başlar
 TICK_EVERY = 0.5         # tik-tak aralığı
-REVEAL_DELAY = 0.12      # süre biter (uyarı sesi) → cevap kartı
+REVEAL_DELAY = 0.05      # süre biter (uyarı sesi) → cevap kartı
 ANS_LEAD = 0.0          # cevap kartı → cevabın seslendirilmesi
 HOLD_AFTER_ANS = 0.18     # cevap seslendirmesi sonrası bekleme
-OUTRO_TAIL = 0.9
+OUTRO_TAIL = 0.6
+MIN_ANS_SHOW = 0.95       # cevap kartı (görsel) en az bu kadar ekranda kalır
 
 LETTERS = ['A','B','C','Ç','D','E','F','G','H','I','İ','J','K','L','M','N','O','Ö','P','R','S','Ş','T','U','Ü','V','Y','Z']
 
@@ -50,7 +51,9 @@ def parse_questions(path):
         letter, q, ans, desc, img, spoken = parts[:6]
         if not (q and ans):
             continue
-        items.append(dict(letter=tr_upper(letter), q=q, ans=ans, desc=desc, img=img, spoken=spoken))
+        img, _, focus = img.partition('#')  # 'gorseller/01.jpg#25,50' -> odak noktası % x,y
+        pos = ' '.join(f'{v.strip()}%' for v in focus.split(',')) if focus else 'center'
+        items.append(dict(letter=tr_upper(letter), q=q, ans=ans, desc=desc, img=img.strip(), pos=pos, spoken=spoken))
     return items
 
 
@@ -257,7 +260,7 @@ def main():
         spoken = it['spoken'] or (tr_lower(it['ans']).capitalize() + '.')
         da = say(spoken, sa)
         q['sA'] = [round(sa, 3), round(sa + da, 3)]
-        t = sa + da + HOLD_AFTER_ANS
+        t = max(sa + da + HOLD_AFTER_ANS, trev + MIN_ANS_SHOW)
         q['tNext'] = round(t, 3)
         questions.append(q)
 
