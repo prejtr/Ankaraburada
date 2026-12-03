@@ -1,5 +1,29 @@
-# Her satır bir soru:  HARF | Soru metni | CEVAP | kısa açıklama | görsel (isteğe bağlı: gorseller/atakule.jpg veya https://...)
-# ÖRNEK SORULAR – kendi sorularınızla değiştirin
-A | Çankaya'da yükselen, 125 metrelik ünlü kule? | ATAKULE | Ankara'nın simgesi
-H | Ulus'ta, adını bir Türk mutasavvıfından alan tarihî cami? | HACI BAYRAM | Hacı Bayram-ı Veli Camii
-K | Ulus'un tepesinde yükselen, surlarıyla bilinen tarihî yapı? | KALE | Ankara Kalesi
+# NO | Soru | Ekrandaki cevap | kısa açıklama | görsel | sunucunun okuyacağı cevap (boşsa ekrandaki cevap)
+1 | Ankara hangi tarihte Türkiye Cumhuriyeti'nin başkenti ilan edilmiştir? | 13 EKİM 1923 | Ankara başkent ilan edildi | gorseller/01.jpg | 13 Ekim 1923.
+2 | Ankara'nın eski adı Yabanabad olan ilçesi hangisidir? | KIZILCAHAMAM | Eski adı: Yabanabad | gorseller/02.jpg | Kızılcahamam.
+3 | Ankara'nın leblebisiyle meşhur ilçesi hangisidir? | GÜDÜL | Güdül leblebisi | gorseller/03.jpg | Güdül.
+4 | Ankara'nın meşhur Kalecik Karası hangi tarım ürünüdür? | ÜZÜM | Kalecik Karası | gorseller/04.jpg | Üzüm.
+5 | Türkiye Cumhuriyeti döneminde Ankara'da kurulan ilk baraj hangisidir? | ÇUBUK BARAJI | Cumhuriyet'in ilk barajı | gorseller/05.jpg | Çubuk Barajı.
+6 | İstiklal Marşı hangi Ankara semtindeki tarihî yapıda yazılmıştır? | TACEDDİN DERGÂHI | Hamamönü, Altındağ | gorseller/06.jpg | Hamamönü'ndeki Taceddin Dergâhı.
+7 | Ankara'nın meşhur turşusuyla tanınan ilçesi hangisidir? | ÇUBUK | Çubuk turşusu | gorseller/07.jpg | Çubuk.
+8 | Ankara'da bulunan ve 1222 yılında Selçuklular tarafından yaptırılan tarihî köprü hangisidir? | AKKÖPRÜ | 1222 · Selçuklu dönemi | gorseller/08.jpg | Akköprü.
+9 | Ankara'da 1924 yılında kurulan ilk konservatuvarın öncüsü kabul edilen müzik okulu hangisidir? | MUSİKİ MUALLİM MEKTEBİ | 1924 · Ankara | gorseller/09.jpg | Musiki Muallim Mektebi.
+10 | Ankara keçisi hangi özelliğiyle dünyaca tanınmaktadır? | TİFTİK | Ankara keçisi | gorseller/10.jpg | Tiftik yünüyle.
+11 | Ankara'nın meşhur halk oyunu ve oyun havası hangisidir? | MİSKET | Ankara oyun havası | gorseller/11.jpg | Misket.
+12 | Cumhurbaşkanlığı Senfoni Orkestrası hangi yıl Ankara'ya taşınmıştır? | 1924 | 1826'da İstanbul'da kuruldu | gorseller/12.jpg | 1924.
+13 | Kral Midas'ın mezarı olarak bilinen Midas Tümülüsü Ankara'nın hangi ilçesindedir? | POLATLI | Gordion · Midas Tümülüsü | gorseller/13.jpg | Polatlı.
+14 | Nallıhan Kuş Cenneti hangi köyün sınırları içerisinde yer alır? | DAVUTOĞLAN | Nallıhan Kuş Cenneti | gorseller/14.jpg | Davutoğlan Köyü.
+15 | İnözü Vadisi hangi Ankara ilçesindedir? | BEYPAZARI | İnözü Vadisi | gorseller/15.jpg | Beypazarı.
+16 | Eymir Gölü hangi üniversitenin arazisi içerisinde yer almaktadır? | ODTÜ | Orta Doğu Teknik Üniversitesi | gorseller/16.jpg | Orta Doğu Teknik Üniversitesi.
+17 | Türkiye'nin ikinci büyük gölü olan Tuz Gölü'nün bir bölümü Ankara'nın hangi ilçesinin sınırlarında kalır? | ŞEREFLİKOÇHİSAR | Tuz Gölü | gorseller/17.jpg | Şereflikoçhisar.
+18 | Hacı Bayram Camii'nin hemen yanında bulunan antik Roma tapınağının adı nedir? | AUGUSTUS TAPINAĞI | Ulus · Roma dönemi | gorseller/18.jpg | Augustus Tapınağı.
+19 | Ankara'nın meşhur tiftik yününden üretilen geleneksel kumaşının adı nedir? | ANKARA SOFU | Tiftikten dokunan kumaş | gorseller/19.jpg | Ankara sofu.
+20 | Türkiye'nin ilk jeoparkı Ankara'nın hangi iki ilçesinde yer alır? | KIZILCAHAMAM · ÇAMLIDERE | Türkiye'nin ilk jeoparkı | gorseller/20.jpg | Kızılcahamam ve Çamlıdere.
+21 | Ankara'nın kaç ilçesi vardır? | 25 | Ankara'nın ilçe sayısı | gorseller/21.jpg | 25 ilçe.
+22 | Ankara'nın domatesi ve kaplıcalarıyla ünlü ilçesi hangisidir? | AYAŞ | Domates ve kaplıcalar | gorseller/22.jpg | Ayaş.
+23 | Ankara'nın güveci ve kurusuyla ünlü ilçesi hangisidir? | BEYPAZARI | Güveç ve Beypazarı kurusu | gorseller/23.jpg | Beypazarı.
+24 | Ankara'nın adı ne anlama gelir? | GEMİ ÇAPASI | Bir rivayete göre | gorseller/24.jpg | Gemi çapası.
+25 | Ankara'dan geçen iki büyük nehir hangisidir? | SAKARYA · KIZILIRMAK | Ankara'nın iki büyük nehri | gorseller/25.jpg | Sakarya Nehri ve Kızılırmak.
+26 | Ankara'nın meşhur tavası hangi etle yapılır? | KUZU ETİ | Ankara tava | gorseller/26.jpg | Kuzu eti.
+27 | Ankara'da kaç üniversite vardır? | 21 | Ankara'daki üniversite sayısı | gorseller/27.jpg | 21 üniversite.
+28 | Ankara'nın "Sakin Şehir" (Cittaslow) unvanlı ilçesi hangisidir? | GÜDÜL | Ankara'nın sakin şehri | gorseller/28.jpg | Güdül.

@@ -46,11 +46,11 @@ def parse_questions(path):
         line = line.strip()
         if not line or line.startswith('#'):
             continue
-        parts = [p.strip() for p in line.split('|')] + [''] * 5
-        letter, q, ans, desc, img = parts[:5]
+        parts = [p.strip() for p in line.split('|')] + [''] * 6
+        letter, q, ans, desc, img, spoken = parts[:6]
         if not (q and ans):
             continue
-        items.append(dict(letter=tr_upper(letter), q=q, ans=ans, desc=desc, img=img))
+        items.append(dict(letter=tr_upper(letter), q=q, ans=ans, desc=desc, img=img, spoken=spoken))
     return items
 
 
@@ -186,6 +186,7 @@ def main():
     ap.add_argument('--ses', default='', help='Piper: .onnx dosyası · ElevenLabs: voice_id')
     ap.add_argument('--model', default='eleven_multilingual_v2', help='ElevenLabs modeli')
     ap.add_argument('--hiz', type=float, default=1.05, help='konuşma hızı (1.0 = normal)')
+    ap.add_argument('--baslik', default='ANKARA QUIZ', help='üstteki etiket yazısı')
     ap.add_argument('--cikti', default=str(BUILD / 'harf-quiz.mp4'))
     ap.add_argument('--isci', type=int, default=4, help='paralel render sayısı')
     ap.add_argument('--sadece-ses', action='store_true')
@@ -195,10 +196,13 @@ def main():
     allq = parse_questions(a.sorular)
     if not allq:
         sys.exit('Geçerli soru yok: ' + a.sorular)
+    numbered = all(x['letter'].isdigit() for x in allq)
+    wheel = [str(i + 1) for i in range(len(allq))] if numbered else LETTERS
     lo, hi = 1, len(allq)
     if a.aralik:
         lo, hi = (int(x) for x in a.aralik.split('-'))
     sel = list(range(lo - 1, hi))
+    part_no = 1 + sum(1 for _ in range(0, lo - 1, max(1, hi - lo + 1)))
     if a.motor == 'elevenlabs':
         if not a.ses:
             sys.exit('ElevenLabs için --ses <voice_id> verin (ElevenLabs > Voices > ID).')
@@ -221,12 +225,15 @@ def main():
     t = 0.0
     intro_t0 = t
     t += INTRO_LEAD
-    t += say('Gerçek Ankaralı bu testi geçer!', t) + INTRO_TAIL
+    t += say('Gerçek Ankaralı bu testi geçer!' if lo == 1 else 'Kaldığımız yerden devam ediyoruz!', t) + INTRO_TAIL
 
     questions = []
     for i in sel:
         it = allq[i]
         q = dict(it, index=i + 1)
+        if q['img'] and not q['img'].startswith('http') and not (HERE / q['img']).exists():
+            print(f"  uyarı: {q['img']} yok, soru {i + 1} görselsiz gösterilecek")
+            q['img'] = ''
         q['tQ'] = round(t, 3)
         s0 = t + Q_LEAD
         d = say(it['q'], s0)
@@ -247,7 +254,8 @@ def main():
         fx(whoosh(), trev - 0.05)
         fx(chime(), trev + 0.15)
         sa = trev + ANS_LEAD
-        da = say(tr_lower(it['ans']).capitalize() + '.', sa)
+        spoken = it['spoken'] or (tr_lower(it['ans']).capitalize() + '.')
+        da = say(spoken, sa)
         q['sA'] = [round(sa, 3), round(sa + da, 3)]
         t = sa + da + HOLD_AFTER_ANS
         q['tNext'] = round(t, 3)
@@ -286,7 +294,8 @@ def main():
         mouth.append(round(min(1.0, r * 6), 2))
 
     tl = dict(fps=FPS, duration=duration, countdown=D, tickEvery=TICK_EVERY,
-              title=f'{len(allq)} HARF · {len(allq)} SORU', total=len(allq),
+              title=(f'{len(allq)} SORU' if numbered else f'{len(allq)} HARF · {len(allq)} SORU'), total=len(allq),
+              pill=a.baslik, wheel=wheel, part=(f'{part_no}. BÖLÜM' if a.aralik else ''),
               doneBefore=[allq[i]['letter'] for i in range(lo - 1)],
               intro=dict(t0=intro_t0), outro=dict(t0=round(outro_t0, 3), kind='son' if last_part else 'devam'),
               questions=questions, mouth=mouth)

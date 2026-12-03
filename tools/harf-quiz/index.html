@@ -29,14 +29,14 @@
   .ground{position:absolute;left:0;right:0;bottom:0;height:190px;background:linear-gradient(#0d1428,#070b16)}
 
   .head{position:absolute;top:34px;left:0;right:0;text-align:center}
-  .pill{display:inline-block;background:var(--gold-400);color:var(--navy-900);font-weight:800;font-size:17px;
+  .pill{display:inline-block;white-space:nowrap;background:var(--gold-400);color:var(--navy-900);font-weight:800;font-size:17px;
         letter-spacing:.08em;padding:5px 18px;border-radius:99px}
   .title{font-weight:900;font-size:44px;color:#fff;margin-top:6px;text-shadow:0 3px 0 rgba(0,0,0,.25)}
   .sub{font-weight:700;font-size:21px;color:var(--gold-300);margin-top:-4px}
 
   .wheel{position:absolute;inset:0;pointer-events:none}
   .letter{position:absolute;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;
-          background:#fff;color:var(--navy-800);font-weight:800;font-size:20px;display:flex;align-items:center;justify-content:center;
+          background:#fff;color:var(--navy-800);font-weight:800;font-size:19px;letter-spacing:-.03em;display:flex;align-items:center;justify-content:center;
           box-shadow:0 3px 0 rgba(0,0,0,.25)}
   .letter.cur{background:var(--gold-400);color:var(--navy-900);box-shadow:0 0 0 4px rgba(217,164,65,.35),0 3px 0 rgba(0,0,0,.25)}
   .letter.ok{background:var(--green);color:#fff}
@@ -107,7 +107,7 @@
     <div class="ground"></div>
 
     <div class="head">
-      <div class="pill">ANKARA QUIZ</div>
+      <div class="pill" id="pill">ANKARA QUIZ</div>
       <div class="title" id="title">28 HARF · 28 SORU</div>
       <div class="sub">Kaçını bileceksin?</div>
     </div>
@@ -173,8 +173,8 @@
 <script src="build/timeline.js"></script>
 <script>
 /* Görüntü tamamen zamanın fonksiyonudur: draw(t). Video karesi de önizleme de aynı fonksiyonu kullanır. */
-const LETTERS = ['A','B','C','Ç','D','E','F','G','H','I','İ','J','K','L','M','N','O','Ö','P','R','S','Ş','T','U','Ü','V','Y','Z'];
 const TL = window.TIMELINE;
+const LETTERS = (TL && TL.wheel) || ['A','B','C','Ç','D','E','F','G','H','I','İ','J','K','L','M','N','O','Ö','P','R','S','Ş','T','U','Ü','V','Y','Z'];
 const $ = id => document.getElementById(id);
 const RENDER = new URLSearchParams(location.search).has('render');
 if(RENDER) document.body.classList.add('render');
@@ -228,7 +228,7 @@ function popLines(t,t0){
   });
 }
 function drawIntro(t){
-  setFace('intro',`<div><span class="ln big2">GERÇEK</span><span class="ln big">ANKARALI</span><span class="ln big2">BU TESTİ GEÇER!</span></div>`);
+  setFace('intro',`<div>${TL.part?`<span class="ln small" style="margin:0 0 8px;color:var(--terra-500)">${TL.part}</span>`:''}<span class="ln big2">GERÇEK</span><span class="ln big">ANKARALI</span><span class="ln big2">BU TESTİ GEÇER!</span></div>`);
   popLines(t,TL.intro.t0);
 }
 function drawOutro(t){
@@ -239,7 +239,7 @@ function drawOutro(t){
 }
 function drawQuestion(q,t){
   setFace('q'+q.index,`<div class="badge">${q.letter}</div>
-    <div class="q">${q.q.split(/\s+/).filter(Boolean).map((w,i)=>`<span class="w" data-i="${i}">${w}</span>`).join(' ')}</div>
+    <div class="q" style="font-size:${q.q.length>95?25:q.q.length>75?27:q.q.length>55?29:31}px">${q.q.split(/\s+/).filter(Boolean).map((w,i)=>`<span class="w" data-i="${i}">${w}</span>`).join(' ')}</div>
     <div class="count">${q.index} / ${TL.total}</div>`);
   const k=easeOut((t-q.tQ)/0.35);
   $('face').querySelectorAll('.badge,.q').forEach(el=>{ el.style.opacity=k; el.style.transform=`translateY(${12*(1-k)}px)`; });
@@ -258,6 +258,7 @@ function drawAnswer(q,t){
     if(q.img){ bg.className='bg'; bg.style.backgroundImage=`url("${q.img}")`; $('ansLetter').textContent=''; }
     else { bg.className='bg gen'; bg.style.backgroundImage=''; $('ansLetter').textContent=q.letter; }
     $('ansLabel').textContent=q.ans; $('ansDesc').textContent=q.desc||'';
+    const n=q.ans.length; $('ansLabel').style.fontSize=(n>20?26:n>16?30:n>12?36:44)+'px';
   }
   const a=t-q.tRev, out=clamp((q.tNext-t)/0.3);
   el.style.opacity=clamp(a/0.3)*out;
@@ -306,7 +307,7 @@ function drawHost(t){
 /* ---- ana çizim ---- */
 function draw(t){
   $('rays').style.transform=`rotate(${t*4}deg)`;
-  $('title').textContent=TL.title;
+  $('title').textContent=TL.title; if(TL.pill) $('pill').textContent=TL.pill;
   const qs=TL.questions;
   const q=qs.find(x=>t>=x.tQ && t<x.tNext) || null;
   if(q) drawQuestion(q,t);
