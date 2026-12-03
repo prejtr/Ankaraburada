@@ -3,140 +3,99 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ankara Harf Quiz – Video Oynatıcı</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;700;800;900&display=swap" rel="stylesheet">
+<title>Ankara Harf Quiz – Video</title>
+<link rel="stylesheet" href="fonts/poppins.css">
 <style>
   :root{
-    --navy-900:#0B1326; --navy-800:#14213D; --navy-700:#1A2647; --navy-500:#2E406B;
-    --terra-500:#B5584A; --terra-400:#C97464; --terra-600:#9A463A;
-    --gold-300:#E5BC5E; --gold-400:#D9A441; --gold-500:#BF8A2C;
-    --cream:#FBF6EC; --ink:#1B1B22; --muted:#9A968E;
-    --green:#1F8A4C; --warn:#E3412F;
+    --navy-900:#0B1326; --navy-800:#14213D; --navy-700:#1A2647;
+    --terra-500:#B5584A; --terra-600:#9A463A;
+    --gold-300:#E5BC5E; --gold-400:#D9A441;
+    --cream:#FBF6EC; --ink:#1B1B22; --muted:#9A968E; --green:#1F8A4C;
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html,body{height:100%}
   body{font-family:Poppins,"Segoe UI",system-ui,sans-serif;background:#05080F;color:#eee;
        display:flex;align-items:center;justify-content:center;gap:24px;overflow:hidden}
-  body.rec .panel{display:none}
+  body.render{display:block;background:none}
+  body.render .panel{display:none}
 
-  /* ---------- 9:16 sahne ---------- */
+  /* ---------- 9:16 sahne (720x1280, videoda 1080x1920) ---------- */
   .stage-wrap{height:100vh;aspect-ratio:9/16;position:relative;flex:none}
+  body.render .stage-wrap{width:720px;height:1280px}
   .stage{position:absolute;left:0;top:0;width:720px;height:1280px;transform-origin:0 0;overflow:hidden;
          background:radial-gradient(120% 70% at 50% 30%, #24345e 0%, var(--navy-800) 45%, var(--navy-900) 100%)}
-  .rays{position:absolute;inset:-40%;background:repeating-conic-gradient(from 0deg at 50% 45%,rgba(255,255,255,.035) 0 8deg,transparent 8deg 16deg);
-        animation:spin 90s linear infinite}
-  @keyframes spin{to{transform:rotate(360deg)}}
+  .rays{position:absolute;inset:-40%;background:repeating-conic-gradient(from 0deg at 50% 45%,rgba(255,255,255,.035) 0 8deg,transparent 8deg 16deg)}
   .skyline{position:absolute;left:0;right:0;bottom:180px;height:330px}
   .ground{position:absolute;left:0;right:0;bottom:0;height:190px;background:linear-gradient(#0d1428,#070b16)}
 
   .head{position:absolute;top:34px;left:0;right:0;text-align:center}
   .pill{display:inline-block;background:var(--gold-400);color:var(--navy-900);font-weight:800;font-size:17px;
         letter-spacing:.08em;padding:5px 18px;border-radius:99px}
-  .title{font-weight:900;font-size:44px;color:#fff;margin-top:6px;letter-spacing:.01em;text-shadow:0 3px 0 rgba(0,0,0,.25)}
+  .title{font-weight:900;font-size:44px;color:#fff;margin-top:6px;text-shadow:0 3px 0 rgba(0,0,0,.25)}
   .sub{font-weight:700;font-size:21px;color:var(--gold-300);margin-top:-4px}
 
-  /* harf çarkı + disk */
-  .wheel{position:absolute;left:0;top:0;width:720px;height:1280px;pointer-events:none}
+  .wheel{position:absolute;inset:0;pointer-events:none}
   .letter{position:absolute;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;
           background:#fff;color:var(--navy-800);font-weight:800;font-size:20px;display:flex;align-items:center;justify-content:center;
-          box-shadow:0 3px 0 rgba(0,0,0,.25);transition:background .35s,color .35s,transform .35s}
-  .letter.cur{background:var(--gold-400);color:var(--navy-900);transform:scale(1.28);box-shadow:0 0 0 4px rgba(217,164,65,.35),0 3px 0 rgba(0,0,0,.25)}
+          box-shadow:0 3px 0 rgba(0,0,0,.25)}
+  .letter.cur{background:var(--gold-400);color:var(--navy-900);box-shadow:0 0 0 4px rgba(217,164,65,.35),0 3px 0 rgba(0,0,0,.25)}
   .letter.ok{background:var(--green);color:#fff}
 
   .disc{position:absolute;left:360px;top:505px;width:460px;height:460px;margin:-230px 0 0 -230px;border-radius:50%;
         background:var(--cream);box-shadow:0 0 0 10px rgba(255,255,255,.08),0 18px 40px rgba(0,0,0,.45);overflow:hidden}
-  .ringsvg{position:absolute;left:360px;top:505px;width:500px;height:500px;margin:-250px 0 0 -250px;overflow:visible;pointer-events:none}
-  .ringsvg.shake{animation:shake .12s linear infinite}
-  @keyframes shake{0%{transform:translate(0,0)}25%{transform:translate(1.5px,-1px)}50%{transform:translate(-1px,1.5px)}75%{transform:translate(-1.5px,-.5px)}100%{transform:translate(0,0)}}
+  .ringsvg{position:absolute;left:360px;top:505px;width:500px;height:500px;margin:-250px 0 0 -250px;overflow:visible}
 
   .face{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 54px;text-align:center}
   .badge{width:64px;height:64px;border-radius:50%;background:var(--terra-500);color:#fff;font-weight:900;font-size:34px;
          display:flex;align-items:center;justify-content:center;margin-bottom:16px;box-shadow:0 4px 0 var(--terra-600)}
   .q{font-weight:800;font-size:31px;line-height:1.28;color:var(--ink)}
-  .q .w{color:#B9B4AA;transition:color .12s}
+  .q .w{color:#B9B4AA}
   .q .w.read{color:var(--ink)}
   .q .w.now{color:var(--terra-500);text-decoration:underline;text-decoration-thickness:4px;text-underline-offset:6px}
   .count{position:absolute;bottom:40px;left:0;right:0;font-weight:700;font-size:17px;color:var(--muted)}
   .big{font-weight:900;font-size:56px;line-height:1.02;color:var(--terra-500)}
-  .big2{font-weight:900;font-size:40px;line-height:1.1;color:var(--navy-800);margin-top:6px}
-  .small{font-weight:700;font-size:21px;color:var(--ink);margin-top:14px}
+  .big2{font-weight:900;font-size:40px;line-height:1.1;color:var(--navy-800)}
+  .small{font-weight:700;font-size:21px;color:var(--ink);margin-top:14px;line-height:1.35}
+  .ln{display:block}
 
-  /* cevap kartı */
-  .answer{position:absolute;inset:0;border-radius:50%;overflow:hidden;opacity:0;transform:scale(.4) rotate(-12deg);
-          transition:opacity .35s ease, transform .55s cubic-bezier(.2,1.5,.4,1)}
-  .answer.show{opacity:1;transform:scale(1) rotate(0)}
+  .answer{position:absolute;inset:0;border-radius:50%;overflow:hidden;opacity:0}
   .answer .bg{position:absolute;inset:0;background-size:cover;background-position:center}
   .answer .bg.gen{background:radial-gradient(circle at 30% 25%,var(--gold-300),var(--terra-500) 55%,var(--navy-700))}
   .answer .bigletter{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:260px;color:rgba(255,255,255,.18)}
   .answer .shade{position:absolute;inset:0;background:linear-gradient(transparent 45%,rgba(0,0,0,.65))}
-  .answer .label{position:absolute;left:50%;bottom:92px;transform:translate(-50%,40px);opacity:0;white-space:nowrap;
-          background:var(--green);color:#fff;font-weight:900;font-size:44px;padding:4px 26px;border-radius:14px;letter-spacing:.02em;
-          box-shadow:0 5px 0 #145c33;transition:all .4s .25s cubic-bezier(.2,1.4,.4,1)}
-  .answer .desc{position:absolute;left:30px;right:30px;bottom:58px;text-align:center;color:#fff;font-weight:700;font-size:18px;opacity:0;transition:opacity .4s .45s}
-  .answer.show .label{transform:translate(-50%,0);opacity:1}
-  .answer.show .desc{opacity:1}
+  .answer .label{position:absolute;left:50%;bottom:92px;white-space:nowrap;
+          background:var(--green);color:#fff;font-weight:900;font-size:44px;padding:4px 26px;border-radius:14px;box-shadow:0 5px 0 #145c33}
+  .answer .desc{position:absolute;left:30px;right:30px;bottom:58px;text-align:center;color:#fff;font-weight:700;font-size:18px}
 
-  .fade-in{animation:fadeIn .35s ease both}
-  @keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  .host{position:absolute;left:50%;bottom:0;width:330px;height:430px;margin-left:-165px;overflow:visible}
 
-  /* sunucu */
-  .host{position:absolute;left:50%;bottom:0;width:330px;height:430px;margin-left:-165px}
-  .host .mouth-open{display:none}
-  .host.talk .mouth-closed{animation:mc .22s steps(1) infinite}
-  .host.talk .mouth-open{display:inline;animation:mo .22s steps(1) infinite}
-  @keyframes mc{0%{opacity:1}50%{opacity:0}}
-  @keyframes mo{0%{opacity:0}50%{opacity:1}}
-  .host .think{opacity:0;transition:opacity .3s}
-  .host.thinking .think{opacity:1}
-  .host .armUp{transform-origin:228px 300px;transition:transform .4s}
-  .host.thinking .armUp{transform:rotate(-8deg)}
-  .host.happy .armUp{transform:rotate(-25deg)}
-  .host.happy .armL{transform:rotate(22deg)}
-  .host .armL{transform-origin:102px 300px;transition:transform .4s}
-  .host .eyes{transition:transform .3s}
-  .host.thinking .eyes{transform:translate(4px,-4px)}
-
-  /* ---------- kontrol paneli ---------- */
-  .panel{width:380px;max-height:96vh;overflow:auto;background:#111827;border:1px solid #243049;border-radius:14px;padding:18px;font-size:14px}
-  .panel h2{font-size:18px;margin-bottom:12px}
-  .panel label{display:block;font-weight:700;margin:14px 0 6px;color:#cbd5e1}
-  .row{display:flex;gap:8px;flex-wrap:wrap}
-  .panel button{font:inherit;font-weight:700;border:0;border-radius:9px;padding:9px 14px;cursor:pointer;background:#273449;color:#e5e7eb}
-  .panel button.primary{background:var(--gold-400);color:var(--navy-900)}
-  .panel button.on{background:var(--terra-500);color:#fff}
-  .panel select,.panel textarea,.panel input[type=range]{width:100%}
-  .panel select,.panel textarea{background:#0b1220;color:#e5e7eb;border:1px solid #2b3a55;border-radius:8px;padding:8px;font:inherit;font-size:13px}
-  .panel textarea{height:230px;font-family:ui-monospace,Menlo,monospace;font-size:12px;line-height:1.5}
-  .hint{color:#8b98ad;font-size:12px;margin-top:6px;line-height:1.5}
-  .status{margin-top:12px;padding:8px 10px;background:#0b1220;border-radius:8px;color:#a5b4c8;font-size:12px;min-height:34px}
+  /* ---------- önizleme paneli (videoda görünmez) ---------- */
+  .panel{width:360px;background:#111827;border:1px solid #243049;border-radius:14px;padding:18px;font-size:14px;line-height:1.5}
+  .panel h2{font-size:18px;margin-bottom:10px}
+  .panel button{font:inherit;font-weight:700;border:0;border-radius:9px;padding:9px 14px;cursor:pointer;background:#D9A441;color:#0B1326}
+  .panel input[type=range]{width:100%;margin-top:12px}
+  .hint{color:#8b98ad;font-size:12px;margin-top:10px}
 </style>
 </head>
 <body>
 
 <div class="stage-wrap" id="wrap">
   <div class="stage" id="stage">
-    <div class="rays"></div>
+    <div class="rays" id="rays"></div>
 
-    <!-- Ankara silueti (özgün çizim) -->
     <svg class="skyline" viewBox="0 0 720 330" preserveAspectRatio="none">
       <g fill="#1a2547">
         <rect x="0" y="230" width="720" height="100"/>
         <path d="M20 230v-40h30v-15h25v15h30v40zM120 230v-60l35-25 35 25v60zM470 230v-55h40v-20h30v20h40v55zM600 230v-70l30-22 30 22v70zM665 230v-45h55v45z"/>
       </g>
       <g fill="#121c38">
-        <!-- Atakule -->
-        <rect x="532" y="60" width="16" height="200"/>
-        <ellipse cx="540" cy="64" rx="38" ry="14"/>
-        <rect x="520" y="42" width="40" height="22" rx="10"/>
-        <rect x="538" y="10" width="4" height="34"/>
-        <!-- Kocatepe tarzı cami -->
+        <rect x="532" y="60" width="16" height="200"/><ellipse cx="540" cy="64" rx="38" ry="14"/>
+        <rect x="520" y="42" width="40" height="22" rx="10"/><rect x="538" y="10" width="4" height="34"/>
         <path d="M250 260v-70a70 70 0 0 1 140 0v70z"/>
         <rect x="232" y="110" width="9" height="150"/><path d="M231 110l5.5-28 5.5 28z"/>
         <rect x="399" y="110" width="9" height="150"/><path d="M398 110l5.5-28 5.5 28z"/>
         <rect x="214" y="140" width="8" height="120"/><path d="M213 140l5-24 5 24z"/>
         <rect x="418" y="140" width="8" height="120"/><path d="M417 140l5-24 5 24z"/>
-        <!-- kale surları -->
         <path d="M40 270v-60h12v-10h12v10h12v-10h12v10h12v-10h12v10h12v60zM650 270v-50h10v-10h10v10h10v-10h10v10h10v50z"/>
       </g>
       <g fill="#E5BC5E" opacity=".55">
@@ -155,7 +114,7 @@
 
     <div class="wheel" id="wheel"></div>
 
-    <div class="disc" id="disc">
+    <div class="disc">
       <div class="face" id="face"></div>
       <div class="answer" id="answer">
         <div class="bg" id="ansBg"></div>
@@ -166,354 +125,217 @@
       </div>
     </div>
 
-    <!-- dairesel süre halkası: diskin dış kenarında -->
+    <!-- dairesel süre halkası -->
     <svg class="ringsvg" id="ringsvg" viewBox="0 0 500 500">
-      <circle cx="250" cy="250" r="232" fill="none" stroke="rgba(0,0,0,.08)" stroke-width="9"/>
+      <circle id="ringTrack" cx="250" cy="250" r="232" fill="none" stroke="rgba(0,0,0,.08)" stroke-width="9" opacity="0"/>
       <circle id="ring" cx="250" cy="250" r="232" fill="none" stroke="#D9A441" stroke-width="9" stroke-linecap="round"
               transform="rotate(-90 250 250)" opacity="0"/>
       <circle id="ringHead" r="8" fill="#fff" stroke="#D9A441" stroke-width="4" opacity="0"/>
     </svg>
 
-    <!-- sunucu karakteri (özgün) -->
     <svg class="host" id="host" viewBox="0 0 330 430">
-      <g class="armL"><path d="M102 300 L58 360 L72 372 L118 318z" fill="#B5584A"/><circle cx="62" cy="366" r="15" fill="#F2C9A5"/></g>
-      <path d="M85 430 C85 330 110 290 165 290 C220 290 245 330 245 430z" fill="#B5584A"/>
-      <path d="M140 292 L165 340 L190 292z" fill="#FBF6EC"/>
-      <path d="M128 300 C150 318 180 318 202 300 L196 290 C178 302 152 302 134 290z" fill="#D9A441"/>
-      <path d="M150 320 h30 v110 h-30z" fill="#D9A441" opacity=".9"/>
-      <rect x="152" y="250" width="26" height="40" rx="8" fill="#E8B993"/>
-      <ellipse cx="165" cy="195" rx="78" ry="84" fill="#F2C9A5"/>
-      <ellipse cx="89" cy="200" rx="12" ry="18" fill="#E8B993"/><ellipse cx="241" cy="200" rx="12" ry="18" fill="#E8B993"/>
-      <path d="M86 185 C80 110 130 92 170 98 C215 100 252 125 244 185 C236 150 215 138 196 140 C170 128 120 135 98 160z" fill="#2A1C16"/>
-      <g class="eyes">
-        <ellipse cx="135" cy="196" rx="14" ry="16" fill="#fff"/><ellipse cx="195" cy="196" rx="14" ry="16" fill="#fff"/>
-        <circle cx="138" cy="198" r="7" fill="#1B1B22"/><circle cx="198" cy="198" r="7" fill="#1B1B22"/>
+      <g id="hostBody">
+        <g id="armL"><path d="M102 300 L58 360 L72 372 L118 318z" fill="#B5584A"/><circle cx="62" cy="366" r="15" fill="#F2C9A5"/></g>
+        <path d="M85 430 C85 330 110 290 165 290 C220 290 245 330 245 430z" fill="#B5584A"/>
+        <path d="M140 292 L165 340 L190 292z" fill="#FBF6EC"/>
+        <path d="M128 300 C150 318 180 318 202 300 L196 290 C178 302 152 302 134 290z" fill="#D9A441"/>
+        <path d="M150 320 h30 v110 h-30z" fill="#D9A441" opacity=".9"/>
+        <rect x="152" y="250" width="26" height="40" rx="8" fill="#E8B993"/>
+        <ellipse cx="165" cy="195" rx="78" ry="84" fill="#F2C9A5"/>
+        <ellipse cx="89" cy="200" rx="12" ry="18" fill="#E8B993"/><ellipse cx="241" cy="200" rx="12" ry="18" fill="#E8B993"/>
+        <path d="M86 185 C80 110 130 92 170 98 C215 100 252 125 244 185 C236 150 215 138 196 140 C170 128 120 135 98 160z" fill="#2A1C16"/>
+        <g id="eyes">
+          <ellipse cx="135" cy="196" rx="14" ry="16" fill="#fff"/><ellipse cx="195" cy="196" rx="14" ry="16" fill="#fff"/>
+          <circle cx="138" cy="198" r="7" fill="#1B1B22"/><circle cx="198" cy="198" r="7" fill="#1B1B22"/>
+        </g>
+        <path d="M118 172 q17 -10 34 -2 M178 170 q17 -8 34 2" stroke="#2A1C16" stroke-width="6" fill="none" stroke-linecap="round"/>
+        <circle cx="117" cy="228" r="10" fill="#E99A8A" opacity=".55"/><circle cx="213" cy="228" r="10" fill="#E99A8A" opacity=".55"/>
+        <path id="mouthSmile" d="M146 238 q19 16 38 0" stroke="#7A2F27" stroke-width="6" fill="none" stroke-linecap="round"/>
+        <ellipse id="mouthOpen" cx="165" cy="243" rx="17" ry="13" fill="#7A2F27" opacity="0"/>
+        <g id="armUp"><path d="M228 300 L268 245 L254 235 L212 318z" fill="#B5584A"/><circle cx="262" cy="236" r="15" fill="#F2C9A5"/></g>
+        <g id="think" opacity="0"><circle cx="270" cy="120" r="7" fill="#fff"/><circle cx="288" cy="96" r="11" fill="#fff"/>
+          <circle cx="304" cy="58" r="22" fill="#fff"/><text x="304" y="68" text-anchor="middle" font-size="28" font-weight="900" fill="#B5584A" font-family="Poppins,sans-serif">?</text></g>
       </g>
-      <path d="M118 172 q17 -10 34 -2 M178 170 q17 -8 34 2" stroke="#2A1C16" stroke-width="6" fill="none" stroke-linecap="round"/>
-      <circle cx="117" cy="228" r="10" fill="#E99A8A" opacity=".55"/><circle cx="213" cy="228" r="10" fill="#E99A8A" opacity=".55"/>
-      <path class="mouth-closed" d="M146 238 q19 16 38 0" stroke="#7A2F27" stroke-width="6" fill="none" stroke-linecap="round"/>
-      <ellipse class="mouth-open" cx="165" cy="243" rx="17" ry="13" fill="#7A2F27"/>
-      <g class="armUp"><path d="M228 300 L268 245 L254 235 L212 318z" fill="#B5584A"/><circle cx="262" cy="236" r="15" fill="#F2C9A5"/></g>
-      <g class="think"><circle cx="270" cy="120" r="7" fill="#fff"/><circle cx="288" cy="96" r="11" fill="#fff"/>
-        <circle cx="304" cy="58" r="22" fill="#fff"/><text x="304" y="68" text-anchor="middle" font-size="28" font-weight="900" fill="#B5584A" font-family="Poppins,sans-serif">?</text></g>
     </svg>
   </div>
 </div>
 
 <div class="panel">
-  <h2>Harf Quiz – Kontrol</h2>
-  <div class="row">
-    <button class="primary" id="btnStart">▶ Başlat</button>
-    <button id="btnStop">■ Durdur</button>
-    <button id="btnRec">⏺ Kayıt modu</button>
-  </div>
-
-  <label>Cevaplama süresi</label>
-  <div class="row" id="durBtns">
-    <button data-d="3">3 saniye</button>
-    <button data-d="5">5 saniye</button>
-  </div>
-
-  <label>Seslendirme (Türkçe ses)</label>
-  <select id="voice"></select>
-  <label>Konuşma hızı: <span id="rateVal">1.0</span></label>
-  <input type="range" id="rate" min="0.7" max="1.3" step="0.05" value="1">
-
-  <label>Sorular</label>
-  <textarea id="qs" spellcheck="false"></textarea>
-  <div class="hint">Her satır bir soru:<br><code>HARF | Soru metni | CEVAP | kısa açıklama | görsel adresi (isteğe bağlı)</code><br>
-    Harfler çarkta işaretlenir (Ğ hariç 28 harf). Boş satırlar ve # ile başlayan satırlar atlanır.</div>
-  <div class="row" style="margin-top:8px"><button id="btnSave">Soruları kaydet</button></div>
-
-  <div class="status" id="status">Hazır. Başlat'a basın (tarayıcı ses izni için tıklama gerekir).</div>
-  <div class="hint">Kayıt modu: panel gizlenir, sahne ekranı kaplar. Geri getirmek için <b>Esc</b>.</div>
+  <h2>Önizleme</h2>
+  <button id="btnPlay">▶ Oynat</button>
+  <input type="range" id="seek" min="0" max="1" step="0.01" value="0">
+  <div class="hint" id="info"></div>
+  <div class="hint">Bu sayfa yalnızca önizleme içindir. Asıl video <code>build.py</code> ile
+    <code>build/harf-quiz.mp4</code> olarak üretilir.</div>
+  <audio id="audio" src="build/audio.m4a" preload="auto"></audio>
 </div>
 
+<script src="build/timeline.js"></script>
 <script>
-/* ============ Ayarlar ============ */
+/* Görüntü tamamen zamanın fonksiyonudur: draw(t). Video karesi de önizleme de aynı fonksiyonu kullanır. */
 const LETTERS = ['A','B','C','Ç','D','E','F','G','H','I','İ','J','K','L','M','N','O','Ö','P','R','S','Ş','T','U','Ü','V','Y','Z'];
-const SAMPLE = `# ÖRNEK SORULAR – kendi sorularınızla değiştirin
-A | Çankaya'da yükselen, 125 metrelik ünlü kule? | ATAKULE | Ankara'nın simgesi
-H | Ulus'ta, adını bir Türk mutasavvıfından alan tarihî cami? | HACI BAYRAM | Hacı Bayram-ı Veli Camii
-K | Ulus'un tepesinde yükselen, surlarıyla bilinen tarihî yapı? | KALE | Ankara Kalesi`;
-const GAP_AFTER_QUESTION = 0.15;  // seslendirme bitişi ile sayaç başlangıcı arası (sn)
-const TICK_EVERY = 0.5;           // tik-tak aralığı (sn) – her 0.5 sn bir vuruş
-const HOLD_AFTER_ANSWER = 1600;   // cevap gösterildikten sonra bekleme (ms)
-
+const TL = window.TIMELINE;
 const $ = id => document.getElementById(id);
-const store = {
-  get dur(){ return +(localStorage.getItem('hq_dur')||5); },
-  set dur(v){ localStorage.setItem('hq_dur', v); },
-  get qs(){ return localStorage.getItem('hq_qs') || SAMPLE; },
-  set qs(v){ localStorage.setItem('hq_qs', v); },
-};
+const RENDER = new URLSearchParams(location.search).has('render');
+if(RENDER) document.body.classList.add('render');
 
-/* ============ Sahne ölçekleme ============ */
-function fit(){
-  const wrap = $('wrap'); const s = wrap.clientHeight/1280;
-  $('stage').style.transform = `scale(${s})`;
-}
-addEventListener('resize', fit); fit();
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const easeOut=x=>1-Math.pow(1-clamp(x),3);
+const easeBack=x=>{x=clamp(x);const c=1.7;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2);};
+const lerp=(a,b,k)=>a+(b-a)*k;
 
-/* ============ Harf çarkı ============ */
-const CX=360, CY=505, WR=292;
-const letterEls = {};
+function fit(){ if(RENDER) return; $('stage').style.transform=`scale(${$('wrap').clientHeight/1280})`; }
+addEventListener('resize',fit); fit();
+
+/* ---- harf çarkı ---- */
+const CX=360, CY=505, WR=292, letterEls={};
 LETTERS.forEach((L,i)=>{
-  const a = (i/LETTERS.length)*Math.PI*2 - Math.PI/2;   // A en üstte, saat yönünde
-  const el = document.createElement('div');
-  el.className='letter'; el.textContent=L;
-  el.style.left = (CX + WR*Math.cos(a))+'px';
-  el.style.top  = (CY + WR*Math.sin(a))+'px';
+  const a=(i/LETTERS.length)*Math.PI*2-Math.PI/2;
+  const el=document.createElement('div'); el.className='letter'; el.textContent=L;
+  el.style.left=(CX+WR*Math.cos(a))+'px'; el.style.top=(CY+WR*Math.sin(a))+'px';
   $('wheel').appendChild(el); letterEls[L]=el;
 });
-function resetWheel(){ Object.values(letterEls).forEach(e=>e.className='letter'); }
 
-/* ============ Soru ayrıştırma ============ */
-function parseQs(text){
-  return text.split('\n').map(l=>l.trim()).filter(l=>l && !l.startsWith('#')).map(l=>{
-    const [letter='', q='', ans='', desc='', img=''] = l.split('|').map(s=>s.trim());
-    return { letter: letter.toLocaleUpperCase('tr-TR'), q, ans, desc, img };
-  }).filter(x=>x.q && x.ans);
+/* ---- halka ---- */
+const R=232, C=2*Math.PI*R;
+const ring=$('ring'), head=$('ringHead'), track=$('ringTrack'), ringSvg=$('ringsvg');
+const COLOR_NORMAL='#D9A441', COLOR_WARN='#E3412F', WARN_FROM=0.6;
+
+function drawRing(q,t){
+  if(!q || t<q.tCd || t>=q.tEnd){ ring.setAttribute('opacity',0); head.setAttribute('opacity',0); track.setAttribute('opacity',0); ringSvg.style.transform=''; return; }
+  const D=q.tEnd-q.tCd, p=(t-q.tCd)/D, f=1-p;
+  // Referanstaki gibi: renkli yay 12 yönüne sabit, ucu saatin tersine geri çekilerek boşalır
+  ring.setAttribute('stroke-dasharray',`${f*C} ${C}`);
+  ring.setAttribute('stroke-dashoffset','0');
+  const a=f*2*Math.PI-Math.PI/2;
+  head.setAttribute('cx',250+R*Math.cos(a)); head.setAttribute('cy',250+R*Math.sin(a));
+  const warn=p>=WARN_FROM, col=warn?COLOR_WARN:COLOR_NORMAL;
+  ring.setAttribute('stroke',col); head.setAttribute('stroke',col);
+  const sinceTick=((t-q.tCd)%TL.tickEvery)/TL.tickEvery;
+  ring.setAttribute('stroke-width', warn ? 9+3*Math.max(0,1-sinceTick*3) : 9);
+  ringSvg.style.transform = warn ? `translate(${1.6*Math.sin(t*97)}px,${1.6*Math.cos(t*131)}px)` : '';
+  const appear=clamp((t-q.tCd)/0.08);
+  ring.setAttribute('opacity',appear); track.setAttribute('opacity',appear); head.setAttribute('opacity',appear);
 }
 
-/* ============ Ses: Web Audio (tik-tak + uyarı) ============ */
-let ctx = null, master = null, scheduled = [];
-function audio(){
-  if(!ctx){ ctx = new (window.AudioContext||window.webkitAudioContext)(); master = ctx.createGain(); master.gain.value=.9; master.connect(ctx.destination); }
-  if(ctx.state==='suspended') ctx.resume();
-  return ctx;
-}
-function click(t, freq, vol){
-  const o = ctx.createOscillator(), g = ctx.createGain(), f = ctx.createBiquadFilter();
-  o.type='square'; o.frequency.setValueAtTime(freq,t);
-  f.type='bandpass'; f.frequency.value=freq; f.Q.value=6;
-  g.gain.setValueAtTime(0.0001,t); g.gain.exponentialRampToValueAtTime(vol,t+0.002); g.gain.exponentialRampToValueAtTime(0.0001,t+0.045);
-  o.connect(f); f.connect(g); g.connect(master); o.start(t); o.stop(t+0.06);
-  scheduled.push(o);
-}
-function buzzer(t){
-  [[0,880],[0.16,660]].forEach(([dt,fr])=>{
-    const o=ctx.createOscillator(), o2=ctx.createOscillator(), g=ctx.createGain();
-    o.type='square'; o2.type='sawtooth'; o.frequency.value=fr; o2.frequency.value=fr*1.01;
-    g.gain.setValueAtTime(0.0001,t+dt); g.gain.exponentialRampToValueAtTime(0.28,t+dt+0.01);
-    g.gain.setValueAtTime(0.28,t+dt+0.12); g.gain.exponentialRampToValueAtTime(0.0001,t+dt+0.2);
-    o.connect(g); o2.connect(g); g.connect(master);
-    o.start(t+dt); o2.start(t+dt); o.stop(t+dt+0.22); o2.stop(t+dt+0.22);
-    scheduled.push(o,o2);
+/* ---- yüz (disk içi) ---- */
+let faceKey='';
+function setFace(key,html){ if(key!==faceKey){ faceKey=key; $('face').innerHTML=html; } }
+function popLines(t,t0){
+  $('face').querySelectorAll('.ln').forEach((el,i)=>{
+    const k=(t-t0-i*0.18)/0.4;
+    el.style.opacity=clamp(k*1.6); el.style.transform=`scale(${lerp(0.6,1,easeBack(k))})`;
   });
 }
-function whoosh(){
-  const t=ctx.currentTime, len=0.45, buf=ctx.createBuffer(1,ctx.sampleRate*len,ctx.sampleRate), d=buf.getChannelData(0);
-  for(let i=0;i<d.length;i++) d[i]=(Math.random()*2-1)*(1-i/d.length);
-  const s=ctx.createBufferSource(), f=ctx.createBiquadFilter(), g=ctx.createGain();
-  s.buffer=buf; f.type='bandpass'; f.frequency.setValueAtTime(400,t); f.frequency.exponentialRampToValueAtTime(3000,t+len);
-  g.gain.value=.25; s.connect(f); f.connect(g); g.connect(master); s.start(t);
+function drawIntro(t){
+  setFace('intro',`<div><span class="ln big2">GERÇEK</span><span class="ln big">ANKARALI</span><span class="ln big2">BU TESTİ GEÇER!</span></div>`);
+  popLines(t,TL.intro.t0);
 }
-function stopScheduled(){ scheduled.forEach(n=>{ try{n.stop()}catch(e){} }); scheduled=[]; }
-
-/* ============ Seslendirme (Web Speech) ============ */
-const synth = window.speechSynthesis;
-let voices = [];
-function loadVoices(){
-  if(!synth) return;
-  voices = synth.getVoices();
-  const sel = $('voice'), prev = localStorage.getItem('hq_voice');
-  const tr = voices.filter(v=>/^tr/i.test(v.lang)), rest = voices.filter(v=>!/^tr/i.test(v.lang));
-  sel.innerHTML = '';
-  [...tr, ...rest].forEach(v=>{ const o=document.createElement('option'); o.value=v.name; o.textContent=`${v.name} (${v.lang})`; sel.appendChild(o); });
-  if(!voices.length){ sel.innerHTML='<option value="">Ses bulunamadı – metin süreye göre ilerler</option>'; }
-  if(prev && voices.some(v=>v.name===prev)) sel.value=prev;
+function drawOutro(t){
+  const o=TL.outro;
+  if(o.kind==='devam') setFace('outro',`<div><span class="ln big">DEVAMI</span><span class="ln big2">DİĞER VİDEODA!</span><span class="ln small">Kaçını bildin? Yorumlara yaz,<br>takipte kal!</span></div>`);
+  else setFace('outro',`<div><span class="ln big">KAÇINI<br>BİLDİN?</span><span class="ln small">Puanını yorumlara yaz,<br>takipte kal!</span></div>`);
+  popLines(t,o.t0);
 }
-if(synth){ loadVoices(); synth.onvoiceschanged = loadVoices; }
-$('voice').onchange = e => localStorage.setItem('hq_voice', e.target.value);
-$('rate').oninput = e => $('rateVal').textContent = (+e.target.value).toFixed(2);
-
-/* Metni seslendirir; kelime sınırlarında onWord(index) çağırır. Bitince resolve olur.
-   Ses yoksa veya sınır olayı gelmezse süreye göre tahmini ilerler. */
-function speak(text, onWord){
-  return new Promise(resolve=>{
-    const words = text.split(/\s+/).filter(Boolean);
-    const starts = []; let pos=0;
-    words.forEach(w=>{ const i=text.indexOf(w,pos); starts.push(i); pos=i+w.length; });
-    const rate = +$('rate').value;
-    const est = (0.42*words.length + 0.4)/rate;  // tahmini süre (sn)
-    let done=false, gotBoundary=false, fallbackTimer=null, watchdog=null, wi=-1;
-    const finish = ()=>{ if(done) return; done=true; clearInterval(fallbackTimer); clearTimeout(watchdog); onWord && onWord(words.length); resolve(); };
-    const word = i => { if(i>wi){ wi=i; onWord && onWord(i); } };
-
-    const voice = voices.find(v=>v.name===$('voice').value);
-    if(!synth || !voice){
-      let i=0; word(0);
-      fallbackTimer = setInterval(()=>{ i++; if(i>=words.length) finish(); else word(i); }, est*1000/words.length);
-      return;
-    }
-    synth.cancel();
-    const u = new SpeechSynthesisUtterance(text);
-    u.voice = voice; u.lang = voice.lang; u.rate = rate; u.pitch = 1.05;
-    u.onstart = ()=>{
-      word(0);
-      // sınır olayı gelmeyen sesler için tahmini ilerleme
-      let i=0; fallbackTimer = setInterval(()=>{ if(gotBoundary) return clearInterval(fallbackTimer); i++; if(i<words.length) word(i); }, est*1000/words.length);
-    };
-    u.onboundary = e=>{
-      if(e.name && e.name!=='word') return;
-      gotBoundary = true;
-      let i=0; while(i+1<starts.length && starts[i+1]<=e.charIndex) i++;
-      word(i);
-    };
-    u.onend = finish; u.onerror = finish;
-    watchdog = setTimeout(finish, (est*2.5+4)*1000);   // Chrome'da onend kaybolursa
-    synth.speak(u);
+function drawQuestion(q,t){
+  setFace('q'+q.index,`<div class="badge">${q.letter}</div>
+    <div class="q">${q.q.split(/\s+/).filter(Boolean).map((w,i)=>`<span class="w" data-i="${i}">${w}</span>`).join(' ')}</div>
+    <div class="count">${q.index} / ${TL.total}</div>`);
+  const k=easeOut((t-q.tQ)/0.35);
+  $('face').querySelectorAll('.badge,.q').forEach(el=>{ el.style.opacity=k; el.style.transform=`translateY(${12*(1-k)}px)`; });
+  let cur=-1; q.words.forEach((ws,i)=>{ if(t>=ws) cur=i; });
+  const speaking=t<q.sQ[1]+0.05;
+  $('face').querySelectorAll('.q .w').forEach(s=>{
+    const i=+s.dataset.i; s.classList.toggle('read',i<=cur); s.classList.toggle('now',speaking && i===cur);
   });
 }
-
-/* ============ Dairesel geri sayım halkası ============ */
-const ring = $('ring'), head = $('ringHead'), ringSvg = $('ringsvg');
-const R = 232, C = 2*Math.PI*R;
-const COLOR_NORMAL = '#D9A441', COLOR_WARN = '#E3412F';
-let rafId = null;
-
-function ringSet(p, warn){              // p: geçen oran 0..1
-  const f = Math.max(0, 1-p);
-  // boşalma 12 yönünden saat yönünde ilerler: renkli kısım [p..1] aralığında kalır
-  ring.setAttribute('stroke-dasharray', `${f*C} ${C}`);
-  ring.setAttribute('stroke-dashoffset', `${-p*C}`);
-  const a = p*2*Math.PI - Math.PI/2;
-  head.setAttribute('cx', 250 + R*Math.cos(a)); head.setAttribute('cy', 250 + R*Math.sin(a));
-  const col = warn ? COLOR_WARN : COLOR_NORMAL;
-  ring.setAttribute('stroke', col); head.setAttribute('stroke', col);
-  head.setAttribute('opacity', f>0.002 ? 1 : 0);
-}
-function ringReset(){
-  cancelAnimationFrame(rafId); rafId=null;
-  ringSvg.classList.remove('shake');
-  ringSet(0,false);
-  ring.setAttribute('opacity',0); head.setAttribute('opacity',0);
-}
-
-/* Geri sayım: ses (tik-tak + bitiş uyarısı) AudioContext saatine planlanır,
-   halka aynı başlangıç anına bağlı gerçek zamanla çizilir → senkron. */
-function countdown(dur){
-  return new Promise(resolve=>{
-    audio();
-    const startAt = ctx.currentTime + 0.06;
-    const n = Math.round(dur/TICK_EVERY);
-    for(let i=0;i<n;i++){
-      const t = startAt + i*TICK_EVERY;
-      const late = (dur - i*TICK_EVERY) <= dur*0.4;
-      click(t, i%2 ? 1250 : 1750, late ? 0.55 : 0.38);   // tik / tak
-    }
-    buzzer(startAt + dur);
-    // ses saatini performance saatine çevir
-    const perfStart = performance.now() + (startAt - ctx.currentTime)*1000;
-    const warnFrom = 1 - 0.4;   // son %40'ta kırmızı + titreşim
-    ring.setAttribute('opacity',1); ringSet(0,false);
-    const frame = now=>{
-      const p = Math.min(1, Math.max(0, (now - perfStart)/(dur*1000)));
-      const warn = p >= warnFrom;
-      ringSet(p, warn);
-      ringSvg.classList.toggle('shake', warn && p<1);
-      if(p<1){ rafId = requestAnimationFrame(frame); }
-      else { ringSvg.classList.remove('shake'); head.setAttribute('opacity',0); ring.setAttribute('opacity',0); rafId=null; resolve(); }
-    };
-    rafId = requestAnimationFrame(frame);
-  });
-}
-
-/* ============ Ekran içerikleri ============ */
-const face=$('face'), ans=$('answer'), host=$('host');
-function setHost(state){ host.className.baseVal = 'host ' + (state||''); }
-function showIntro(){
-  face.innerHTML = `<div class="fade-in"><div class="big2">GERÇEK</div><div class="big">ANKARALI</div><div class="big2">BU TESTİ GEÇER!</div></div>`;
-}
-function showOutro(){
-  face.innerHTML = `<div class="fade-in"><div class="big">KAÇINI<br>BİLDİN?</div><div class="small">Puanını yorumlara yaz,<br>takipte kal!</div></div>`;
-}
-function showQuestion(item, idx, total){
-  const words = item.q.split(/\s+/).filter(Boolean);
-  face.innerHTML = `<div class="badge fade-in">${item.letter||'?'}</div>
-    <div class="q fade-in">${words.map((w,i)=>`<span class="w" data-i="${i}">${w}</span>`).join(' ')}</div>
-    <div class="count">${idx+1} / ${total}</div>`;
-  return i => face.querySelectorAll('.q .w').forEach(s=>{
-    const k=+s.dataset.i; s.classList.toggle('read', k<=i); s.classList.toggle('now', k===i);
-  });
-}
-function showAnswer(item){
-  const bg=$('ansBg');
-  if(item.img){ bg.className='bg'; bg.style.backgroundImage=`url("${item.img.replace(/"/g,'%22')}")`; $('ansLetter').textContent=''; }
-  else { bg.className='bg gen'; bg.style.backgroundImage=''; $('ansLetter').textContent=item.letter; }
-  $('ansLabel').textContent=item.ans;
-  $('ansDesc').textContent=item.desc||'';
-  ans.classList.remove('show'); void ans.offsetWidth; ans.classList.add('show');
-}
-function hideAnswer(){ ans.classList.remove('show'); }
-
-/* ============ Akış ============ */
-let runId = 0;
-const sleep = ms => new Promise(r=>setTimeout(r,ms));
-const status = t => $('status').textContent = t;
-
-async function run(){
-  const my = ++runId;
-  const alive = ()=> my===runId;
-  audio();
-  const items = parseQs($('qs').value);
-  if(!items.length){ status('Geçerli soru yok. Satır biçimini kontrol edin.'); return; }
-  resetWheel(); ringReset(); hideAnswer();
-  $('title').textContent = `${items.length} HARF · ${items.length} SORU`;
-
-  showIntro(); setHost('talk'); status('Giriş');
-  await speak('Gerçek Ankaralı bu testi geçer!'); if(!alive()) return;
-  setHost(''); await sleep(500); if(!alive()) return;
-
-  for(let i=0;i<items.length;i++){
-    const it = items[i];
-    const dur = store.dur;          // her soruda güncel ayar (3 / 5 sn)
-    // 1) yeni soru: sayaç sıfır, çarkta harf aktif
-    ringReset(); hideAnswer();
-    const el = letterEls[it.letter]; if(el) el.className='letter cur';
-    const hl = showQuestion(it, i, items.length);
-    await sleep(350); if(!alive()) return;
-
-    // 2) sunucu soruyu seslendirir (kelime kelime vurgulama)
-    setHost('talk'); status(`Soru ${i+1}/${items.length}: seslendiriliyor`);
-    await speak(it.q, hl); if(!alive()) return;
-    setHost('thinking');
-
-    // 3) seslendirme bittikten SONRA geri sayım
-    await sleep(GAP_AFTER_QUESTION*1000); if(!alive()) return;
-    status(`Soru ${i+1}/${items.length}: geri sayım (${dur} sn)`);
-    await countdown(dur); if(!alive()) return;
-
-    // 4) süre bitti → uyarı sesi (planlanmış) → cevap animasyonu + seslendirme
-    await sleep(250); if(!alive()) return;
-    whoosh(); showAnswer(it); setHost('happy talk');
-    if(el) el.className='letter ok';
-    status(`Soru ${i+1}/${items.length}: cevap`);
-    await speak(it.ans.toLocaleLowerCase('tr-TR')); if(!alive()) return;
-    setHost('happy');
-    await sleep(HOLD_AFTER_ANSWER); if(!alive()) return;
+let ansKey='';
+function drawAnswer(q,t){
+  const el=$('answer');
+  if(!q || t<q.tRev){ el.style.opacity=0; return; }
+  if(ansKey!==q.index){
+    ansKey=q.index; const bg=$('ansBg');
+    if(q.img){ bg.className='bg'; bg.style.backgroundImage=`url("${q.img}")`; $('ansLetter').textContent=''; }
+    else { bg.className='bg gen'; bg.style.backgroundImage=''; $('ansLetter').textContent=q.letter; }
+    $('ansLabel').textContent=q.ans; $('ansDesc').textContent=q.desc||'';
   }
-  ringReset(); hideAnswer(); showOutro(); setHost('talk');
-  await speak('Kaçını bildin? Puanını yorumlara yaz!'); if(!alive()) return;
-  setHost('happy'); status('Bitti.');
-}
-function stop(){
-  runId++; synth && synth.cancel(); stopScheduled(); ringReset(); hideAnswer(); setHost(''); status('Durduruldu.');
+  const a=t-q.tRev, out=clamp((q.tNext-t)/0.3);
+  el.style.opacity=clamp(a/0.3)*out;
+  el.style.transform=`scale(${lerp(0.4,1,easeBack(a/0.55))}) rotate(${-12*(1-easeOut(a/0.55))}deg)`;
+  const la=(a-0.25)/0.4;
+  $('ansLabel').style.opacity=clamp(la*1.5);
+  $('ansLabel').style.transform=`translate(-50%,${40*(1-easeBack(la))}px)`;
+  $('ansDesc').style.opacity=clamp((a-0.45)/0.4);
 }
 
-/* ============ Kontroller ============ */
-function renderDur(){ document.querySelectorAll('#durBtns button').forEach(b=>b.classList.toggle('on', +b.dataset.d===store.dur)); }
-document.querySelectorAll('#durBtns button').forEach(b=>b.onclick=()=>{ store.dur=+b.dataset.d; renderDur(); status(`Süre ${store.dur} saniye (bir sonraki geri sayımda geçerli).`); });
-renderDur();
-$('qs').value = store.qs;
-$('btnSave').onclick = ()=>{ store.qs=$('qs').value; status(`${parseQs($('qs').value).length} soru kaydedildi.`); };
-$('btnStart').onclick = ()=>{ stop(); store.qs=$('qs').value; run(); };
-$('btnStop').onclick = stop;
-$('btnRec').onclick = ()=>{ document.body.classList.add('rec'); fit(); };
-addEventListener('keydown', e=>{ if(e.key==='Escape'){ document.body.classList.remove('rec'); fit(); } });
+/* ---- harf durumları ---- */
+function drawWheel(t){
+  const before=new Set(TL.doneBefore||[]);
+  LETTERS.forEach(L=>{ const el=letterEls[L]; el.className='letter'+(before.has(L)?' ok':''); el.style.transform=''; });
+  TL.questions.forEach(q=>{
+    const el=letterEls[q.letter]; if(!el || t<q.tQ) return;
+    if(t<q.tRev){ el.className='letter cur'; el.style.transform=`scale(${lerp(1,1.28,easeBack((t-q.tQ)/0.35))})`; }
+    else { el.className='letter ok'; el.style.transform=`scale(${lerp(1.28,1,easeOut((t-q.tRev)/0.3))})`; }
+  });
+}
 
-showIntro(); ringReset();
+/* ---- sunucu ---- */
+const POSE={ idle:{up:0,l:0,eye:[0,0],think:0}, think:{up:-8,l:0,eye:[4,-4],think:1}, happy:{up:-25,l:22,eye:[0,0],think:0} };
+function hostPose(t){
+  const segs=[];   // [başlangıç, poz]
+  segs.push([0,'idle']);
+  TL.questions.forEach(q=>{ segs.push([q.tQ,'idle'],[q.tCd,'think'],[q.tRev,'happy']); });
+  segs.push([TL.outro.t0,'happy']);
+  let i=0; while(i+1<segs.length && segs[i+1][0]<=t) i++;
+  const cur=POSE[segs[i][1]], prev=POSE[(segs[i-1]||segs[i])[1]], k=easeOut((t-segs[i][0])/0.35);
+  return { up:lerp(prev.up,cur.up,k), l:lerp(prev.l,cur.l,k), ex:lerp(prev.eye[0],cur.eye[0],k), ey:lerp(prev.eye[1],cur.eye[1],k), think:lerp(prev.think,cur.think,k) };
+}
+function drawHost(t){
+  const p=hostPose(t);
+  $('armUp').setAttribute('transform',`rotate(${p.up} 228 300)`);
+  $('armL').setAttribute('transform',`rotate(${p.l} 102 300)`);
+  $('eyes').setAttribute('transform',`translate(${p.ex} ${p.ey})`);
+  $('think').setAttribute('opacity',p.think);
+  $('hostBody').setAttribute('transform',`translate(0 ${3*Math.sin(t*2.2)})`);
+  const fi=Math.floor(t*TL.fps), m=TL.mouth[fi]||0;      // ses genliğinden ağız açıklığı
+  $('mouthOpen').setAttribute('opacity',m>0.08?1:0);
+  $('mouthOpen').setAttribute('ry',3+12*m);
+  $('mouthSmile').setAttribute('opacity',m>0.08?0:1);
+}
+
+/* ---- ana çizim ---- */
+function draw(t){
+  $('rays').style.transform=`rotate(${t*4}deg)`;
+  $('title').textContent=TL.title;
+  const qs=TL.questions;
+  const q=qs.find(x=>t>=x.tQ && t<x.tNext) || null;
+  if(q) drawQuestion(q,t);
+  else if(t>=TL.outro.t0) drawOutro(t);
+  else drawIntro(t);
+  drawRing(q,t); drawAnswer(q,t); drawWheel(t); drawHost(t);
+}
+
+/* ---- render (Playwright) ve önizleme ---- */
+window.__draw=draw;
+window.__ready=(async()=>{
+  await document.fonts.ready;
+  await Promise.all(TL ? TL.questions.filter(q=>q.img).map(q=>new Promise(r=>{const i=new Image(); i.onload=i.onerror=r; i.src=q.img;})) : []);
+  return true;
+})();
+
+if(!TL){
+  $('info').textContent='build/timeline.js bulunamadı. Önce: python3 build.py';
+}else{
+  draw(0);
+  if(!RENDER){
+    const au=$('audio'), seek=$('seek');
+    seek.max=TL.duration; $('info').textContent=`Süre: ${TL.duration.toFixed(1)} sn · ${TL.questions.length} soru · geri sayım ${TL.countdown} sn`;
+    $('btnPlay').onclick=()=>{ if(au.paused){ au.play(); $('btnPlay').textContent='❚❚ Duraklat'; } else { au.pause(); $('btnPlay').textContent='▶ Oynat'; } };
+    seek.oninput=()=>{ au.currentTime=+seek.value; draw(+seek.value); };
+    const loop=()=>{ if(!au.paused){ draw(au.currentTime); seek.value=au.currentTime; } requestAnimationFrame(loop); };
+    loop();
+  }
+}
 </script>
 </body>
 </html>

@@ -1,0 +1,5 @@
+# Her satır bir soru:  HARF | Soru metni | CEVAP | kısa açıklama | görsel (isteğe bağlı: gorseller/atakule.jpg veya https://...)
+# ÖRNEK SORULAR – kendi sorularınızla değiştirin
+A | Çankaya'da yükselen, 125 metrelik ünlü kule? | ATAKULE | Ankara'nın simgesi
+H | Ulus'ta, adını bir Türk mutasavvıfından alan tarihî cami? | HACI BAYRAM | Hacı Bayram-ı Veli Camii
+K | Ulus'un tepesinde yükselen, surlarıyla bilinen tarihî yapı? | KALE | Ankara Kalesi

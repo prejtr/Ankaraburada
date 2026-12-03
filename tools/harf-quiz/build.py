@@ -1,0 +1,249 @@
+#!/usr/bin/env python3
+"""Harf quiz videosu üretir: Türkçe seslendirme (Piper) + efektler + zaman çizelgesi + MP4.
+
+Kullanım:
+  python3 build.py                     # sorular.txt, 5 sn geri sayım, tüm sorular
+  python3 build.py --sure 3            # 3 sn geri sayım
+  python3 build.py --aralik 1-14       # yalnızca 1-14. sorular (çok bölümlü seri için)
+  python3 build.py --sadece-ses        # MP4 üretmeden ses + zaman çizelgesi (önizleme için)
+
+Çıktı: build/harf-quiz.mp4 (1080x1920, 30 fps, H.264 + AAC — Instagram Reels uyumlu)
+"""
+import argparse, hashlib, json, os, subprocess, sys, wave
+from pathlib import Path
+import numpy as np
+
+HERE = Path(__file__).resolve().parent
+BUILD = HERE / 'build'
+SR = 44100
+FPS = 30
+
+# --- zamanlama (saniye) ---
+INTRO_LEAD = 0.5         # video başı → giriş cümlesi
+INTRO_TAIL = 0.6         # giriş cümlesi sonrası
+Q_LEAD = 0.45            # soru ekrana gelir → seslendirme başlar
+GAP_BEFORE_CD = 0.15     # seslendirme biter → geri sayım başlar
+TICK_EVERY = 0.5         # tik-tak aralığı
+REVEAL_DELAY = 0.25      # süre biter (uyarı sesi) → cevap kartı
+ANS_LEAD = 0.35          # cevap kartı → cevabın seslendirilmesi
+HOLD_AFTER_ANS = 1.1     # cevap seslendirmesi sonrası bekleme
+OUTRO_TAIL = 1.8
+
+LETTERS = ['A','B','C','Ç','D','E','F','G','H','I','İ','J','K','L','M','N','O','Ö','P','R','S','Ş','T','U','Ü','V','Y','Z']
+
+
+def tr_upper(s):
+    return s.replace('i', 'İ').replace('ı', 'I').upper()
+
+def tr_lower(s):
+    return s.replace('İ', 'i').replace('I', 'ı').lower()
+
+
+def parse_questions(path):
+    items = []
+    for line in Path(path).read_text(encoding='utf-8').splitlines():
+        line = line.strip()
+        if not line or line.startswith('#'):
+            continue
+        parts = [p.strip() for p in line.split('|')] + [''] * 5
+        letter, q, ans, desc, img = parts[:5]
+        if not (q and ans):
+            continue
+        items.append(dict(letter=tr_upper(letter), q=q, ans=ans, desc=desc, img=img))
+    return items
+
+
+# ---------------- seslendirme ----------------
+def find_voice(arg):
+    if arg:
+        return Path(arg)
+    for d in [HERE / 'voices', Path.home() / '.local/share/piper']:
+        for f in sorted(d.glob('tr_TR-*.onnx')) if d.exists() else []:
+            return f
+    sys.exit('Türkçe Piper sesi bulunamadı. voices/ klasörüne tr_TR-dfki-medium.onnx(+.json) koyun '
+             'veya --ses ile yol verin.')
+
+def tts(text, voice, rate):
+    """Metni seslendirir, baş/son sessizliği kırpılmış 44.1 kHz mono float dizi döner (önbellekli)."""
+    key = hashlib.sha1(f'{voice.name}|{rate}|{text}'.encode()).hexdigest()[:16]
+    cache = BUILD / 'tts'
+    cache.mkdir(parents=True, exist_ok=True)
+    raw, wav = cache / f'{key}.raw.wav', cache / f'{key}.wav'
+    if not wav.exists():
+        subprocess.run([sys.executable, '-m', 'piper', '-m', str(voice), '-f', str(raw),
+                        '--length-scale', str(round(1 / rate, 3))],
+                       input=text.encode('utf-8'), check=True, capture_output=True)
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(raw), '-ac', '1', '-ar', str(SR), str(wav)], check=True)
+        raw.unlink()
+    with wave.open(str(wav)) as w:
+        x = np.frombuffer(w.readframes(w.getnframes()), dtype=np.int16).astype(np.float32) / 32768
+    env = np.abs(x)
+    idx = np.where(env > 0.02)[0]
+    if len(idx):
+        x = x[max(0, idx[0] - int(0.02 * SR)): idx[-1] + int(0.06 * SR)]
+    peak = np.max(np.abs(x)) or 1
+    return x * (0.8 / peak)
+
+
+def word_times(text, start, dur):
+    """Kelime başlangıçlarını harf sayısına orantılı tahmin eder."""
+    words = text.split()
+    weights = [len(w) + 1.5 for w in words]   # +1.5: kelime arası duraklama payı
+    total = sum(weights)
+    out, acc = [], 0.0
+    for wgt in weights:
+        out.append(round(start + dur * acc / total, 3))
+        acc += wgt
+    return out
+
+
+# ---------------- efektler ----------------
+def env_exp(n, tau):
+    return np.exp(-np.arange(n) / (tau * SR))
+
+def tick(freq, vol):
+    n = int(0.05 * SR); t = np.arange(n) / SR
+    s = np.sin(2 * np.pi * freq * t) * 0.7 + np.sin(2 * np.pi * freq * 2.01 * t) * 0.3
+    s += np.random.default_rng(1).normal(0, 0.25, n) * env_exp(n, 0.003)
+    return s * env_exp(n, 0.009) * vol
+
+def buzzer():
+    out = []
+    for fr in (880, 660):
+        n = int(0.2 * SR); t = np.arange(n) / SR
+        s = np.tanh(3 * np.sin(2 * np.pi * fr * t)) + 0.4 * np.tanh(3 * np.sin(2 * np.pi * fr * 1.01 * t))
+        e = np.minimum(1, np.arange(n) / (0.01 * SR)) * np.minimum(1, (n - np.arange(n)) / (0.06 * SR))
+        out.append(s * e * 0.22)
+    gap = np.zeros(int(0.02 * SR))
+    return np.concatenate([out[0], gap, out[1]])
+
+def whoosh():
+    n = int(0.45 * SR)
+    x = np.random.default_rng(2).normal(0, 1, n)
+    k = np.ones(12) / 12
+    x = x - np.convolve(x, k, mode='same')          # yüksek geçiren
+    e = np.sin(np.linspace(0, np.pi, n)) ** 2
+    return x * e * 0.12
+
+def chime():
+    n = int(0.6 * SR); t = np.arange(n) / SR
+    s = np.zeros(n)
+    for i, fr in enumerate((1046.5, 1318.5, 1568.0)):
+        d = int(i * 0.07 * SR)
+        s[d:] += np.sin(2 * np.pi * fr * t[:n - d]) * env_exp(n - d, 0.18)
+    return s * 0.09
+
+
+# ---------------- ana akış ----------------
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--sorular', default=str(HERE / 'sorular.txt'))
+    ap.add_argument('--sure', type=int, choices=[3, 5], default=5, help='cevaplama süresi (sn)')
+    ap.add_argument('--aralik', default='', help='örn. 1-14 (bölümlü seri)')
+    ap.add_argument('--ses', default='', help='Piper .onnx ses dosyası')
+    ap.add_argument('--hiz', type=float, default=1.05, help='konuşma hızı (1.0 = normal)')
+    ap.add_argument('--cikti', default=str(BUILD / 'harf-quiz.mp4'))
+    ap.add_argument('--isci', type=int, default=4, help='paralel render sayısı')
+    ap.add_argument('--sadece-ses', action='store_true')
+    a = ap.parse_args()
+
+    BUILD.mkdir(exist_ok=True)
+    allq = parse_questions(a.sorular)
+    if not allq:
+        sys.exit('Geçerli soru yok: ' + a.sorular)
+    lo, hi = 1, len(allq)
+    if a.aralik:
+        lo, hi = (int(x) for x in a.aralik.split('-'))
+    sel = list(range(lo - 1, hi))
+    voice = find_voice(a.ses)
+    D = a.sure
+
+    clips = []        # (başlangıç sn, sinyal, konuşma mı)
+    def say(text, at):
+        x = tts(text, voice, a.hiz)
+        clips.append((at, x, True))
+        return len(x) / SR
+    def fx(sig, at):
+        clips.append((at, sig, False))
+
+    t = 0.0
+    intro_t0 = t
+    t += INTRO_LEAD
+    t += say('Gerçek Ankaralı bu testi geçer!', t) + INTRO_TAIL
+
+    questions = []
+    for i in sel:
+        it = allq[i]
+        q = dict(it, index=i + 1)
+        q['tQ'] = round(t, 3)
+        s0 = t + Q_LEAD
+        d = say(it['q'], s0)
+        q['sQ'] = [round(s0, 3), round(s0 + d, 3)]
+        q['words'] = word_times(it['q'], s0, d)
+        tcd = s0 + d + GAP_BEFORE_CD
+        q['tCd'], q['tEnd'] = round(tcd, 3), round(tcd + D, 3)
+        n = int(round(D / TICK_EVERY))
+        for k in range(n):
+            late = (D - k * TICK_EVERY) <= D * 0.4
+            fx(tick(1750 if k % 2 == 0 else 1250, 0.55 if late else 0.38), tcd + k * TICK_EVERY)
+        fx(buzzer(), tcd + D)
+        trev = tcd + D + REVEAL_DELAY
+        q['tRev'] = round(trev, 3)
+        fx(whoosh(), trev - 0.05)
+        fx(chime(), trev + 0.15)
+        sa = trev + ANS_LEAD
+        da = say(tr_lower(it['ans']).capitalize() + '.', sa)
+        q['sA'] = [round(sa, 3), round(sa + da, 3)]
+        t = sa + da + HOLD_AFTER_ANS
+        q['tNext'] = round(t, 3)
+        questions.append(q)
+
+    last_part = hi >= len(allq)
+    outro_t0 = t
+    outro_text = 'Kaçını bildin? Puanını yorumlara yaz!' if last_part else 'Devamı diğer videoda! Takipte kal!'
+    t += 0.4
+    t += say(outro_text, t) + OUTRO_TAIL
+    duration = round(t, 3)
+
+    # --- miks ---
+    total = int(duration * SR) + SR
+    mix = np.zeros(total, np.float32)
+    voice_track = np.zeros(total, np.float32)
+    for at, sig, is_voice in clips:
+        s = int(at * SR)
+        mix[s:s + len(sig)] += sig[:max(0, total - s)]
+        if is_voice:
+            voice_track[s:s + len(sig)] += sig[:max(0, total - s)]
+    mix = np.tanh(mix * 1.1) * 0.95
+    pcm = (mix[:int(duration * SR)] * 32767).astype(np.int16)
+    with wave.open(str(BUILD / 'audio.wav'), 'wb') as w:
+        w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes(pcm.tobytes())
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(BUILD / 'audio.wav'), '-c:a', 'aac', '-b:a', '192k',
+                    '-ar', '48000', '-ac', '2', str(BUILD / 'audio.m4a')], check=True)
+
+    # --- ağız hareketi: kare başına ses genliği ---
+    hop = SR // FPS
+    nfr = int(duration * FPS) + 1
+    mouth = []
+    for f in range(nfr):
+        seg = voice_track[f * hop:(f + 1) * hop]
+        r = float(np.sqrt(np.mean(seg ** 2))) if len(seg) else 0.0
+        mouth.append(round(min(1.0, r * 6), 2))
+
+    tl = dict(fps=FPS, duration=duration, countdown=D, tickEvery=TICK_EVERY,
+              title=f'{len(allq)} HARF · {len(allq)} SORU', total=len(allq),
+              doneBefore=[allq[i]['letter'] for i in range(lo - 1)],
+              intro=dict(t0=intro_t0), outro=dict(t0=round(outro_t0, 3), kind='son' if last_part else 'devam'),
+              questions=questions, mouth=mouth)
+    (BUILD / 'timeline.js').write_text('window.TIMELINE=' + json.dumps(tl, ensure_ascii=False) + ';\n', encoding='utf-8')
+    print(f'Zaman çizelgesi hazır: {len(questions)} soru, {duration:.1f} sn, geri sayım {D} sn')
+    if duration > 180:
+        print('UYARI: Video 3 dakikadan uzun; Instagram Reels sınırını aşabilir. --aralik ile bölmeyi düşünün.')
+
+    if a.sadece_ses:
+        return
+    subprocess.run(['node', str(HERE / 'render.js'), str(BUILD / 'audio.m4a'), a.cikti, str(a.isci)], check=True)
+
+
+if __name__ == '__main__':
+    main()
