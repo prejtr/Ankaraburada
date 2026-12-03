@@ -6,13 +6,14 @@ import { fmtDateTime } from '@/lib/format';
 import { trOf } from '@/lib/names';
 import { publicUrl, signedUrls } from '@/lib/storage';
 import { createClient } from '@/lib/supabase/server';
-import { moderatePhoto } from '../actions';
+import { Button, Card } from '@/components/ui';
+import { moderatePhoto, retryPromotePhoto } from '../actions';
 
 export const metadata: Metadata = { title: 'Fotoğraf moderasyonu' };
 const SOURCES: Record<string, string> = {
   user: 'Kullanıcı',
   business: 'İşletme',
-  editorial: 'Editöryal',
+  editorial: 'Editoryal',
 };
 
 export default async function PhotosQueue({ searchParams }: PageProps<'/moderation/photos'>) {
@@ -22,12 +23,19 @@ export default async function PhotosQueue({ searchParams }: PageProps<'/moderati
   const { data } = await supabase
     .from('place_photos')
     .select(
-      'id, storage_bucket, storage_path, caption, attribution, source, created_at, profiles(display_name), places(id, slug, place_translations(name, locale))',
+      'id, storage_bucket, storage_path, caption, attribution, source, created_at, profiles(display_name), places!place_photos_place_id_fkey(id, slug, place_translations(name, locale))',
     )
     .eq('status', 'pending')
     .order('created_at', { ascending: true })
     .limit(30);
   const rows = data ?? [];
+  // Onaylanmış ama herkese açık kovaya taşınamamış fotoğraflar (uygulamada görünmez)
+  const { data: stuck } = await supabase
+    .from('place_photos')
+    .select('id, storage_path')
+    .eq('status', 'approved')
+    .eq('storage_bucket', 'user-uploads')
+    .limit(20);
   const privatePaths = rows
     .filter((r) => r.storage_bucket === 'user-uploads')
     .map((r) => r.storage_path);
@@ -42,8 +50,28 @@ export default async function PhotosQueue({ searchParams }: PageProps<'/moderati
       title="Fotoğraflar"
       description="Kullanıcı ve işletme fotoğrafları onaylanmadan yayımlanmaz. Kişisel veri, plaka, yüz veya telifli içerik olup olmadığını kontrol edin."
       sp={sp}
-      empty={rows.length === 0}
+      empty={rows.length === 0 && !stuck?.length}
     >
+      {stuck && stuck.length > 0 ? (
+        <Card className="border-danger">
+          <p className="font-semibold">
+            {stuck.length} onaylı fotoğraf yayına taşınamadı ve uygulamada görünmüyor.
+          </p>
+          <ul className="mt-2 flex flex-col gap-2 text-sm">
+            {stuck.map((p) => (
+              <li key={p.id} className="flex items-center gap-3">
+                <span className="truncate font-mono text-xs">{p.storage_path}</span>
+                <form action={retryPromotePhoto}>
+                  <input type="hidden" name="id" value={p.id} />
+                  <Button type="submit" variant="secondary" className="min-h-8 px-3">
+                    Yayına taşı
+                  </Button>
+                </form>
+              </li>
+            ))}
+          </ul>
+        </Card>
+      ) : null}
       {rows.map((r) => {
         const src = url(r);
         return (

@@ -1,11 +1,19 @@
 import type { NextConfig } from 'next';
 
 const nextConfig: NextConfig = {
-  cacheComponents: true,
-  partialPrefetching: true,
+  // Panelin tüm sayfaları oturuma ve yetkiye bağlı, kişiye özeldir; önbelleğe alınacak
+  // ortak içerik yoktur. Bu yüzden Cache Components kapalı, her istek dinamik çalışır.
   // Ortak paketler TypeScript kaynağı olarak tüketilir.
-  transpilePackages: ['@ab/design-tokens', '@ab/i18n', '@ab/utils', '@ab/validation'],
+  transpilePackages: [
+    '@ab/design-tokens',
+    '@ab/i18n',
+    '@ab/utils',
+    '@ab/validation',
+    '@ab/db-types',
+  ],
   poweredByHeader: false,
+  // Fotoğraf ve belge yüklemeleri sunucu eylemiyle gelir (dosya başına en fazla 10 MB).
+  experimental: { serverActions: { bodySizeLimit: '12mb' } },
   turbopack: {
     rules: {
       '*.css': {

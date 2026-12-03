@@ -56,9 +56,38 @@ export async function moderatePhoto(fd: FormData) {
   await run(
     'photos.moderate',
     '/moderation/photos',
-    (db) =>
-      db.rpc('moderate_photo', { p_photo: s(fd, 'id'), p_approve: approve, p_reason: note(fd) }),
-    approve ? 'Fotoğraf onaylandı.' : 'Fotoğraf reddedildi.',
+    async (db) => {
+      const res = await db.rpc('moderate_photo', {
+        p_photo: s(fd, 'id'),
+        p_approve: approve,
+        p_reason: note(fd),
+      });
+      if (res.error || !approve) return res;
+      return promote(db, s(fd, 'id'));
+    },
+    approve ? 'Fotoğraf onaylandı ve yayına taşındı.' : 'Fotoğraf reddedildi.',
+  );
+}
+
+/** Onaylı fotoğrafı herkese açık kovaya taşıma (Edge Function; gizli anahtar orada durur). */
+async function promote(db: Awaited<ReturnType<typeof createClient>>, id: string) {
+  const { error } = await db.functions.invoke('promote-photo', { body: { photo_id: id } });
+  return {
+    error: error
+      ? {
+          message:
+            'ERR_PROMOTE: Fotoğraf onaylandı ancak yayına taşınamadı. "Yayına taşı" ile tekrar deneyin.',
+        }
+      : null,
+  };
+}
+
+export async function retryPromotePhoto(fd: FormData) {
+  await run(
+    'photos.moderate',
+    '/moderation/photos',
+    (db) => promote(db, s(fd, 'id')),
+    'Fotoğraf yayına taşındı.',
   );
 }
 

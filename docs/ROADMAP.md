@@ -9,7 +9,7 @@
 | 5   | Mekan detayları ve harita                              | ✅ Tamamlandı (harita yalnızca iOS/Android'de; web'de liste) |
 | 6   | Kullanıcı hesapları ve favoriler                       | ✅ Tamamlandı (e-posta ile; Google/Apple girişi kapalı)      |
 | 7   | Admin ve moderatör paneli                              | ✅ Tamamlandı (yerel; Vercel yayını hesap bekliyor)          |
-| 8   | İşletme paneli                                         | ⏳                                                           |
+| 8   | İşletme paneli                                         | ✅ Tamamlandı (yerel; ödeme yok, yalnızca ücretsiz paket)    |
 | 9   | Sponsorlu mekan ve reklam sistemi (istemci + ad-track) | ⏳ (veritabanı hazır)                                        |
 | 10  | Abonelik ve ödeme entegrasyonu                         | ⏳ — gerçek sağlayıcı ayrı onay gerektirir                   |
 | 11  | Testler ve güvenlik                                    | ⏳                                                           |
@@ -24,7 +24,12 @@
 - Hesap silindiğinde veritabanındaki kişisel veriler (profil, favoriler, yorumlar, bildirimler) silinir; kullanıcının yüklediği dosyaların Storage'dan temizlenmesi fotoğraf yükleme ile birlikte (Aşama 7–8) eklenecek. İşletme sahibi hesabını silemez, önce sahipliği devretmelidir.
 - **Yönetim paneli (Aşama 7):** özet; mekan ve etkinlik ekleme/düzenleme/yayımlama/arşivleme (TR/EN içerik, makine çevirisi işareti, haftalık saatler, etiket/olanak, kaynak ve doğrulama kaydı); yorum, şikayet, fotoğraf, mekan önerisi, sahiplik başvurusu, düzenleme talebi ve kampanya kuyrukları; kullanıcı yasaklama ve rol verme; ana sayfa düzeni ve küratörlü listeler; değişmez işlem kayıtları. Her işlem veritabanında izinle denetlenir (RLS + `admin_*` RPC'leri); panel yalnızca publishable anahtar kullanır, gizli anahtar tanımlanırsa açılmaz.
 - Panel yalnızca Türkçedir. İlk yönetici hesabı `supabase/scripts/grant-admin.sql` ile atanır (`psql -v email=... -f`).
-- Panelden fotoğraf yükleme arayüzü henüz yok (moderasyon var; yükleme Aşama 8'de işletme paneliyle). Küratörlü listeler temel düzeyde (sürükle-bırak yok, sıra numarasıyla).
+- Küratörlü listeler temel düzeyde (sürükle-bırak yok, sıra numarasıyla). Yönetim panelinde yayımlanmış ama taşınamamış fotoğraflar için "Yayına taşı" düğmesi var.
+- **İşletme paneli (Aşama 8):** kayıt/giriş/şifre sıfırlama, işletme hesabı açma, mekan arayıp belgeyle sahiplik başvurusu, iletişim/saat/olanak gibi serbest alanları doğrudan güncelleme, ad/adres/konum/kategori/açıklama için onaylı düzenleme talebi (yalnızca değişen alanlar), fotoğraf yükleme (moderasyon sonrası yayına taşınır) ve kapak seçme, yorumlara yanıt, kampanya, ekip (sahip/yönetici/editör), istatistik, paket ve işletme bilgileri.
+- Paket limitleri veritabanında uygulanır (fotoğraf sayısı, aylık kampanya, istatistik, yorum yanıtı). Şu an yalnızca **ücretsiz paket** var: 5 fotoğraf, kampanya yok, istatistik yok, yorum yanıtı açık. Ücretli paketler ve ödeme Aşama 10'da, sağlayıcı onayından sonra; panelde "şu an ücret alınmaz" diye açıkça yazar.
+- İstatistik sayfası gösterim/tıklama ölçümü (Aşama 9) gelene kadar boş kalır. Kampanya görseli henüz desteklenmiyor. İşletme paneli yalnızca Türkçedir.
+- Onaylanan fotoğraflar `promote-photo` Edge Function'ı ile `user-uploads`'tan herkese açık `place-media`'ya taşınır; canlı Supabase'e bu fonksiyon da yüklenmelidir. Şifre sıfırlama için canlı projede yönlendirme adresi (`/auth/confirm`) tanımlanmalıdır.
+- Yönetim panelindeki fotoğraf kuyruğunun hep boş görünmesine yol açan hata (belirsiz ilişki) düzeltildi.
 - Panel Vercel'e henüz yayımlanmadı; kullanıcının Vercel hesabı ve canlı Supabase projesi gerekir.
 - Fotoğraf yükleme (yorumla birlikte) henüz yok. Reklam yerleşimleri (ad_slot) Aşama 9'da.
 - Harita (react-native-maps) gerçek cihazda/simülatörde henüz denenmedi; bu ortamda yalnızca web önizlemesi çalıştırılabildi. Android yayın derlemesi için Google Maps API anahtarı gerekir (Aşama 12).
@@ -46,9 +51,9 @@
 
 | Katman           | Araç                       | Durum                                                                                                            |
 | ---------------- | -------------------------- | ---------------------------------------------------------------------------------------------------------------- |
-| Veritabanı / RLS | pgTAP (`supabase test db`) | ✅ 140 test                                                                                                      |
-| Ortak paketler   | Vitest                     | ✅ 24 test (+ panel 18 test)                                                                                     |
+| Veritabanı / RLS | pgTAP (`supabase test db`) | ✅ 176 test                                                                                                      |
+| Ortak paketler   | Vitest                     | ✅ 24 test (+ panel 18, işletme 11)                                                                              |
 | Mobil bileşen    | jest-expo + RNTL           | ✅ 43 test                                                                                                       |
 | Mobil uçtan uca  | Playwright (web önizleme)  | ✅ kayıt → favori → yorum → bildirim → hesap silme (`apps/mobile/e2e/web-account.cjs`; cihazda Maestro Aşama 11) |
-| Web uçtan uca    | Playwright                 | ✅ yönetim akışı (`apps/admin/e2e/admin-flow.cjs`, test verisi `fixtures.sql`)                                   |
+| Web uçtan uca    | Playwright                 | ✅ yönetim akışı (`apps/admin/e2e/admin-flow.cjs`) ve işletme akışı (`apps/business/e2e/business-flow.cjs`)      |
 | Yük              | k6                         | Aşama 11                                                                                                         |

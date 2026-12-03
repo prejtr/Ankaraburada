@@ -1729,6 +1729,62 @@ isOneToOne: true
 "admin_set_role":
 { Args: { "p_enabled": boolean,"p_role": string,"p_user": string }; Returns: undefined
                            },
+"business_add_member":
+{ Args: { "p_business": string,"p_email": string,"p_role": Database["public"]['Enums']["business_member_role"] }; Returns: string
+                           },
+"business_add_photo":
+{ Args: { "p_caption"?: string,"p_path": string,"p_place": string }; Returns: string
+                           },
+"business_cancel_edit_request":
+{ Args: { "p_id": string }; Returns: undefined
+                           },
+"business_dashboard":
+{ Args: { "p_business": string }; Returns: Json
+                           },
+"business_list_members":
+{ Args: { "p_business": string }; Returns: {
+              "created_at": string,"display_name": string,"email": string,"role": Database["public"]['Enums']["business_member_role"],"user_id": string
+            }[]
+                           },
+"business_list_reviews":
+{ Args: { "p_business": string,"p_limit"?: number,"p_offset"?: number,"p_unreplied"?: boolean }; Returns: {
+              "author_name": string,"body": string,"created_at": string,"id": string,"locale": string,"place_id": string,"place_name": string,"rating": number,"reply_body": string,"reply_status": Database["public"]['Enums']["review_status"],"reply_updated_at": string,"total_count": number
+            }[]
+                           },
+"business_place_editor":
+{ Args: { "p_place": string }; Returns: Json
+                           },
+"business_remove_member":
+{ Args: { "p_business": string,"p_user": string }; Returns: undefined
+                           },
+"business_reply_review":
+{ Args: { "p_body": string,"p_review": string }; Returns: undefined
+                           },
+"business_request_edit":
+{ Args: { "p_changes": Json,"p_place": string }; Returns: string
+                           },
+"business_save_campaign":
+{ Args: { "p": Json }; Returns: string
+                           },
+"business_save_place":
+{ Args: { "p": Json }; Returns: undefined
+                           },
+"business_search_places":
+{ Args: { "p_business": string,"p_limit"?: number,"p_query": string }; Returns: {
+              "address": string,"district": string,"id": string,"is_claimed": boolean,"my_claim_status": Database["public"]['Enums']["request_status"],"name": string,"slug": string
+            }[]
+                           },
+"business_set_member_role":
+{ Args: { "p_business": string,"p_role": Database["public"]['Enums']["business_member_role"],"p_user": string }; Returns: undefined
+                           },
+"business_stats":
+{ Args: { "p_business": string,"p_days"?: number }; Returns: {
+              "day": string,"direction_clicks": number,"favorites": number,"phone_clicks": number,"views": number,"website_clicks": number
+            }[]
+                           },
+"business_submit_claim":
+{ Args: { "p_business": string,"p_contact_name": string,"p_contact_phone": string,"p_evidence"?: (string)[],"p_note"?: string,"p_place": string,"p_role"?: string }; Returns: string
+                           },
 "create_business_account":
 { Args: { "p_display_name": string,"p_email"?: string,"p_legal_name"?: string,"p_phone"?: string,"p_tax_number"?: string,"p_tax_office"?: string }; Returns: string
                            },
@@ -1748,6 +1804,9 @@ isOneToOne: true
                            },
 "get_home_feed":
 { Args: { "p_locale"?: string }; Returns: Json
+                           },
+"get_my_businesses":
+{ Args: Record<PropertyKey, never>; Returns: Json
                            },
 "get_my_favorites":
 { Args: { "p_locale"?: string }; Returns: {
