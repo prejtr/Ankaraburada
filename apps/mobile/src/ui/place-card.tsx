@@ -110,7 +110,7 @@ export function PlaceCard({
       onPress={onToggleFavorite}
       hitSlop={8}
       accessibilityRole="button"
-      accessibilityLabel={t('tabs.favorites')}
+      accessibilityLabel={isFavorite ? t('favorites.remove') : t('favorites.add')}
       accessibilityState={{ selected: !!isFavorite }}
       style={styles.fav}
     >
@@ -162,33 +162,53 @@ export function PlaceCard({
   }
 
   if (variant === 'row') {
-    return (
+    const rowFavorite = onToggleFavorite ? (
       <PressableScale
-        onPress={onPress}
+        onPress={onToggleFavorite}
+        hitSlop={8}
         accessibilityRole="button"
-        accessibilityLabel={a11y}
-        scaleTo={0.985}
-        style={[styles.row, { backgroundColor: colors.surface, borderColor: colors.border }]}
+        accessibilityLabel={isFavorite ? t('favorites.remove') : t('favorites.add')}
+        accessibilityState={{ selected: !!isFavorite }}
+        style={styles.rowFav}
       >
-        <PlaceMedia
-          uri={place.imageUri}
-          blurhash={place.blurhash}
-          fallbackIcon={place.categoryIcon}
-          style={styles.rowMedia}
+        <Icon
+          name="heart"
+          size={20}
+          color={isFavorite ? palette.andezit[400] : colors.textMuted}
+          fill={isFavorite ? palette.andezit[400] : 'none'}
         />
-        <View style={styles.rowBody}>
-          <Text variant="bodyStrong" numberOfLines={1}>
-            {place.name}
-          </Text>
-          {place.subtitle ? (
-            <Text variant="caption" tone="textMuted" numberOfLines={1}>
-              {place.subtitle}
-            </Text>
-          ) : null}
-          {meta(false)}
-          {badges(false)}
-        </View>
       </PressableScale>
+    ) : null;
+    return (
+      <View>
+        <PressableScale
+          onPress={onPress}
+          accessibilityRole="button"
+          accessibilityLabel={a11y}
+          scaleTo={0.985}
+          style={[styles.row, { backgroundColor: colors.surface, borderColor: colors.border }]}
+        >
+          <PlaceMedia
+            uri={place.imageUri}
+            blurhash={place.blurhash}
+            fallbackIcon={place.categoryIcon}
+            style={styles.rowMedia}
+          />
+          <View style={styles.rowBody}>
+            <Text variant="bodyStrong" numberOfLines={1}>
+              {place.name}
+            </Text>
+            {place.subtitle ? (
+              <Text variant="caption" tone="textMuted" numberOfLines={1}>
+                {place.subtitle}
+              </Text>
+            ) : null}
+            {meta(false)}
+            {badges(false)}
+          </View>
+        </PressableScale>
+        {rowFavorite}
+      </View>
     );
   }
 
@@ -279,5 +299,14 @@ const styles = StyleSheet.create({
     borderWidth: 1,
   },
   rowMedia: { width: 88, height: 88, borderRadius: radius.md },
-  rowBody: { flex: 1, gap: 3, justifyContent: 'center' },
+  rowBody: { flex: 1, gap: 3, justifyContent: 'center', paddingRight: 36 },
+  rowFav: {
+    position: 'absolute',
+    top: spacing[2],
+    right: spacing[2],
+    width: 36,
+    height: 36,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
 });

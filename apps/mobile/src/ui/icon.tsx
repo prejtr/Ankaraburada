@@ -48,6 +48,16 @@ import {
   ExternalLink,
   Info,
   MessageSquare,
+  Eye,
+  EyeOff,
+  LogOut,
+  Languages,
+  FileText,
+  Trash2,
+  Pencil,
+  Flag,
+  User,
+  Mail,
   type LucideIcon,
 } from 'lucide-react-native';
 import { useAppTheme, type SemanticColorName } from '@/theme';
@@ -105,6 +115,16 @@ const ICONS = {
   'external-link': ExternalLink,
   info: Info,
   'message-square': MessageSquare,
+  eye: Eye,
+  'eye-off': EyeOff,
+  'log-out': LogOut,
+  languages: Languages,
+  'file-text': FileText,
+  'trash-2': Trash2,
+  pencil: Pencil,
+  flag: Flag,
+  user: User,
+  mail: Mail,
   x: X,
 } satisfies Record<string, LucideIcon>;
 

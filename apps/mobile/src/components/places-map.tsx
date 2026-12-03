@@ -4,6 +4,7 @@ import { ActivityIndicator, Pressable, StyleSheet, View } from 'react-native';
 import MapView, { Marker, PROVIDER_DEFAULT, type Region } from 'react-native-maps';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { CategoryFilterRow } from '@/components/category-filter-row';
+import { useFavoriteToggle } from '@/data/favorites';
 import { toPlaceCard } from '@/data/mappers';
 import { usePlacesInArea } from '@/data/places';
 import { useTaxonomy } from '@/data/taxonomy';
@@ -29,6 +30,7 @@ export function regionRadius(r: Region): number {
 
 export function PlacesMap() {
   const router = useRouter();
+  const fav = useFavoriteToggle();
   const { t } = useI18n();
   const { colors, scheme } = useAppTheme();
   const mapRef = useRef<MapView>(null);
@@ -137,6 +139,8 @@ export function PlacesMap() {
             place={selected.card}
             variant="row"
             onPress={() => router.push(`/place/${selected.row.slug}`)}
+            isFavorite={fav.isFavorite(selected.card.id)}
+            onToggleFavorite={() => fav.toggle(selected.card.id)}
           />
         </View>
       ) : null}

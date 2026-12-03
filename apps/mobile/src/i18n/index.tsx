@@ -1,6 +1,8 @@
-import { createContext, useContext, useMemo, useState, type ReactNode } from 'react';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import { getLocales } from 'expo-localization';
+import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 import {
+  isLocale,
   resolveLocale,
   translate,
   type Locale,
@@ -14,15 +16,32 @@ interface I18nValue {
   t: (key: MessageKey, params?: TranslateParams) => string;
 }
 
+const STORAGE_KEY = 'ab.locale';
 const I18nContext = createContext<I18nValue | null>(null);
 
 export function I18nProvider({ children }: { children: ReactNode }) {
-  // TODO(Aşama 6): kullanıcının seçtiği dili cihazda/profilde sakla.
-  const [locale, setLocale] = useState<Locale>(() =>
+  const [locale, setLocaleState] = useState<Locale>(() =>
     resolveLocale(getLocales().map((l) => l.languageTag)),
   );
+
+  // Kullanıcının seçtiği dil cihazda saklanır (girişliyse profil ekranı ayrıca sunucuya yazar).
+  useEffect(() => {
+    AsyncStorage.getItem(STORAGE_KEY)
+      .then((saved) => {
+        if (isLocale(saved)) setLocaleState(saved);
+      })
+      .catch(() => undefined);
+  }, []);
+
   const value = useMemo<I18nValue>(
-    () => ({ locale, setLocale, t: (key, params) => translate(locale, key, params) }),
+    () => ({
+      locale,
+      setLocale: (next) => {
+        setLocaleState(next);
+        AsyncStorage.setItem(STORAGE_KEY, next).catch(() => undefined);
+      },
+      t: (key, params) => translate(locale, key, params),
+    }),
     [locale],
   );
   return <I18nContext.Provider value={value}>{children}</I18nContext.Provider>;

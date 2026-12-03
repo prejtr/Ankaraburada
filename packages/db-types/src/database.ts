@@ -1705,6 +1705,9 @@ isOneToOne: true
 "custom_access_token_hook":
 { Args: { "event": Json }; Returns: Json
                            },
+"delete_my_account":
+{ Args: { "p_reason"?: string }; Returns: undefined
+                           },
 "get_ads":
 { Args: { "p_category"?: string,"p_district"?: string,"p_limit"?: number,"p_locale"?: string,"p_placement": string }; Returns: {
               "ad_id": string,"advertiser_name": string,"cta_label": string,"event_id": string,"image_path": string,"link_type": string,"place_id": string,"title": string,"url": string
@@ -1715,6 +1718,11 @@ isOneToOne: true
                            },
 "get_home_feed":
 { Args: { "p_locale"?: string }; Returns: Json
+                           },
+"get_my_favorites":
+{ Args: { "p_locale"?: string }; Returns: {
+              "cover_blurhash": string,"cover_path": string,"district_id": string,"favorited_at": string,"id": string,"is_demo": boolean,"is_free": boolean,"is_open": boolean,"lat": number,"lng": number,"name": string,"primary_category_id": string,"rating_avg": number,"rating_count": number,"short_description": string,"slug": string
+            }[]
                            },
 "get_place_detail":
 { Args: { "p_locale"?: string,"p_slug": string }; Returns: Json

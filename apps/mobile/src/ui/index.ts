@@ -15,3 +15,5 @@ export * from './state-views';
 export * from './text';
 export * from './event-card';
 export * from './top-bar';
+export * from './checkbox';
+export * from './text-field';

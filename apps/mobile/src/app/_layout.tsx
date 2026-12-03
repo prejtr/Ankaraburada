@@ -3,6 +3,7 @@ import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { QueryClientProvider } from '@tanstack/react-query';
 import { useEffect, useState } from 'react';
+import { AuthProvider } from '@/auth/auth-provider';
 import { I18nProvider } from '@/i18n';
 import { createQueryClient } from '@/lib/query-client';
 import { useAppTheme } from '@/theme';
@@ -25,29 +26,31 @@ export default function RootLayout() {
   const base = scheme === 'dark' ? DarkTheme : DefaultTheme;
   return (
     <QueryClientProvider client={queryClient}>
-      <I18nProvider>
-        <ThemeProvider
-          value={{
-            ...base,
-            colors: {
-              ...base.colors,
-              primary: colors.primary,
-              background: colors.background,
-              card: colors.surface,
-              text: colors.text,
-              border: colors.border,
-            },
-          }}
-        >
-          <StatusBar style={scheme === 'dark' ? 'light' : 'dark'} />
-          <Stack
-            screenOptions={{
-              headerShown: false,
-              contentStyle: { backgroundColor: colors.background },
+      <AuthProvider>
+        <I18nProvider>
+          <ThemeProvider
+            value={{
+              ...base,
+              colors: {
+                ...base.colors,
+                primary: colors.primary,
+                background: colors.background,
+                card: colors.surface,
+                text: colors.text,
+                border: colors.border,
+              },
             }}
-          />
-        </ThemeProvider>
-      </I18nProvider>
+          >
+            <StatusBar style={scheme === 'dark' ? 'light' : 'dark'} />
+            <Stack
+              screenOptions={{
+                headerShown: false,
+                contentStyle: { backgroundColor: colors.background },
+              }}
+            />
+          </ThemeProvider>
+        </I18nProvider>
+      </AuthProvider>
     </QueryClientProvider>
   );
 }

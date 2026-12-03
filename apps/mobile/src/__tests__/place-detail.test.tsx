@@ -16,6 +16,7 @@ jest.mock('@/data/detail', () => ({
 }));
 jest.mock('@/data/taxonomy', () => ({ useTaxonomy: () => ({ data: undefined }) }));
 jest.mock('expo-router', () => ({
+  usePathname: () => '/',
   useLocalSearchParams: () => ({ slug: 'demo-kent-muzesi' }),
   useRouter: () => ({
     push: jest.fn(),
@@ -118,11 +119,12 @@ describe('Mekan detayı', () => {
     client.clear();
   });
 
-  it('yorum yoksa uydurma yorum göstermez ve yorum yazmanın ne zaman geleceğini söyler', async () => {
+  it('yorum yoksa uydurma yorum göstermez , yorum yazma ve bildirim bağlantılarını gösterir', async () => {
     mockDetail.value = base;
     const { client } = await renderScreen();
     expect(await screen.findByText('Henüz yorum yok.')).toBeTruthy();
-    expect(screen.getByText(/Aşama 6/)).toBeTruthy();
+    expect(screen.getByText('Yorum yaz')).toBeTruthy();
+    expect(screen.getByText('Bilgi hatalı mı?')).toBeTruthy();
     client.clear();
   });
 

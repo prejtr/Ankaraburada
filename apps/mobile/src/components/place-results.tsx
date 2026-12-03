@@ -3,6 +3,7 @@ import { ActivityIndicator, FlatList, RefreshControl, StyleSheet, View } from 'r
 import { useRouter } from 'expo-router';
 import { errorMessageKey } from '@/data/errors';
 import { toPlaceCard } from '@/data/mappers';
+import { useFavoriteToggle } from '@/data/favorites';
 import { usePlaceSearch, type PlaceFilters } from '@/data/places';
 import { useTaxonomy } from '@/data/taxonomy';
 import { useI18n } from '@/i18n';
@@ -26,6 +27,7 @@ export function PlaceResults({
   const { colors } = useAppTheme();
   const taxonomy = useTaxonomy();
   const query = usePlaceSearch(filters, enabled);
+  const fav = useFavoriteToggle();
 
   const items = (query.data?.pages.flat() ?? []).map((row) => toPlaceCard(row, taxonomy.data));
 
@@ -61,6 +63,8 @@ export function PlaceResults({
             place={item}
             variant="row"
             onPress={() => router.push(`/place/${item.slug}`)}
+            isFavorite={fav.isFavorite(item.id)}
+            onToggleFavorite={() => fav.toggle(item.id)}
           />
         </View>
       )}

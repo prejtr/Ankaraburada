@@ -1,6 +1,7 @@
 import { useRouter, type Href } from 'expo-router';
 import { StyleSheet, useWindowDimensions, View } from 'react-native';
 import { HList } from '@/components/h-list';
+import { useFavoriteToggle } from '@/data/favorites';
 import { toPlaceCard } from '@/data/mappers';
 import type { HomeSection } from '@/data/schemas';
 import type { Taxonomy } from '@/data/taxonomy';
@@ -35,6 +36,7 @@ export function HomeSectionView({
   taxonomy: Taxonomy | undefined;
 }) {
   const router = useRouter();
+  const fav = useFavoriteToggle();
   const { t } = useI18n();
   const { width } = useWindowDimensions();
 
@@ -131,6 +133,10 @@ export function HomeSectionView({
 
   const cards = section.items.map((row) => toPlaceCard(row, taxonomy));
   const open = (slug: string) => router.push(`/place/${slug}`);
+  const favProps = (id: string) => ({
+    isFavorite: fav.isFavorite(id),
+    onToggleFavorite: () => fav.toggle(id),
+  });
 
   if (section.kind === 'featured') {
     const cardWidth = Math.min(width - spacing[4] * 2 - spacing[6], 420);
@@ -143,7 +149,12 @@ export function HomeSectionView({
               key={p.id}
               style={{ width: cards.length > 1 ? cardWidth : width - spacing[4] * 2 }}
             >
-              <PlaceCard place={p} variant="feature" onPress={() => open(p.slug)} />
+              <PlaceCard
+                place={p}
+                variant="feature"
+                onPress={() => open(p.slug)}
+                {...favProps(p.id)}
+              />
             </View>
           ))}
         </HList>
@@ -157,7 +168,13 @@ export function HomeSectionView({
         {header}
         <View style={[styles.pad, styles.rows]}>
           {cards.map((p) => (
-            <PlaceCard key={p.id} place={p} variant="row" onPress={() => open(p.slug)} />
+            <PlaceCard
+              key={p.id}
+              place={p}
+              variant="row"
+              onPress={() => open(p.slug)}
+              {...favProps(p.id)}
+            />
           ))}
         </View>
       </View>
@@ -169,7 +186,13 @@ export function HomeSectionView({
       {header}
       <HList>
         {cards.map((p) => (
-          <PlaceCard key={p.id} place={p} variant="tile" onPress={() => open(p.slug)} />
+          <PlaceCard
+            key={p.id}
+            place={p}
+            variant="tile"
+            onPress={() => open(p.slug)}
+            {...favProps(p.id)}
+          />
         ))}
       </HList>
     </View>

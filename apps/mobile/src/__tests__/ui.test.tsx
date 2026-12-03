@@ -46,16 +46,19 @@ describe('PlaceCard', () => {
     expect(screen.getByLabelText(/Demo Kent Müzesi, Müze · Altındağ/)).toBeTruthy();
   });
 
-  it('favori düğmesi kart tıklamasından bağımsız çalışır', async () => {
-    const onPress = jest.fn();
-    const onToggle = jest.fn();
-    await renderWithProviders(
-      <PlaceCard place={place} variant="feature" onPress={onPress} onToggleFavorite={onToggle} />,
-    );
-    fireEvent.press(screen.getByLabelText('Favoriler'));
-    expect(onToggle).toHaveBeenCalledTimes(1);
-    expect(onPress).not.toHaveBeenCalled();
-  });
+  it.each(['feature', 'row', 'tile'] as const)(
+    'favori düğmesi kart tıklamasından bağımsız çalışır (%s)',
+    async (variant) => {
+      const onPress = jest.fn();
+      const onToggle = jest.fn();
+      await renderWithProviders(
+        <PlaceCard place={place} variant={variant} onPress={onPress} onToggleFavorite={onToggle} />,
+      );
+      fireEvent.press(screen.getByLabelText('Favorilere ekle'));
+      expect(onToggle).toHaveBeenCalledTimes(1);
+      expect(onPress).not.toHaveBeenCalled();
+    },
+  );
 });
 
 describe('Button', () => {

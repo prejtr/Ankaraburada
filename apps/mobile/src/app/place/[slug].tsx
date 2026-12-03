@@ -7,13 +7,15 @@ import { ActionButton, DetailSection, Gallery, InfoRow } from '@/components/deta
 import { MiniMap } from '@/components/mini-map';
 import { usePlaceDetail } from '@/data/detail';
 import type { PlaceDetail } from '@/data/detail-schemas';
+import { useMyReview } from '@/data/community';
 import { errorMessageKey } from '@/data/errors';
+import { useFavoriteToggle } from '@/data/favorites';
 import { istanbulNow, todayStatus, weekTable } from '@/data/hours';
 import { useTaxonomy } from '@/data/taxonomy';
 import { useI18n } from '@/i18n';
 import { callPhone, openDirections, openWebsite, sharePlace } from '@/lib/external';
 import { minTouchTarget, palette, radius, spacing, useAppTheme } from '@/theme';
-import { Badge, EmptyState, ErrorState, Icon, Skeleton, Text, TopBar } from '@/ui';
+import { Badge, Button, EmptyState, ErrorState, Icon, Skeleton, Text, TopBar } from '@/ui';
 
 const HERO = 300;
 
@@ -65,6 +67,9 @@ function PlaceDetailView({ place, onBack }: { place: PlaceDetail; onBack: () => 
   const { t, locale } = useI18n();
   const { colors } = useAppTheme();
   const taxonomy = useTaxonomy();
+  const fav = useFavoriteToggle();
+  const isFav = fav.isFavorite(place.id);
+  const myReview = useMyReview(place.id);
   const category = taxonomy.data?.categoryById.get(place.primary_category_id);
   const district = taxonomy.data?.districtById.get(place.district_id);
   const dateTag = locale === 'tr' ? 'tr-TR' : 'en-US';
@@ -106,11 +111,19 @@ function PlaceDetailView({ place, onBack }: { place: PlaceDetail; onBack: () => 
           <Gallery photos={place.photos} fallbackIcon={category?.icon} height={HERO + insets.top} />
           <View style={[styles.heroBar, { top: insets.top + spacing[2] }]}>
             <RoundButton icon="chevron-left" label={t('common.back')} onPress={onBack} />
-            <RoundButton
-              icon="share-2"
-              label={t('place.share')}
-              onPress={() => void sharePlace(place.name, `/place/${place.slug}`)}
-            />
+            <View style={styles.heroRight}>
+              <RoundButton
+                icon="heart"
+                label={isFav ? t('favorites.remove') : t('favorites.add')}
+                selected={isFav}
+                onPress={() => fav.toggle(place.id)}
+              />
+              <RoundButton
+                icon="share-2"
+                label={t('place.share')}
+                onPress={() => void sharePlace(place.name, `/place/${place.slug}`)}
+              />
+            </View>
           </View>
         </View>
 
@@ -364,9 +377,12 @@ function PlaceDetailView({ place, onBack }: { place: PlaceDetail; onBack: () => 
                 </View>
               ))
             )}
-            <Text variant="caption" tone="textMuted">
-              {t('place.writeReviewSoon')}
-            </Text>
+            <Button
+              label={myReview.data ? t('place.editReview') : t('place.writeReview')}
+              variant="secondary"
+              fullWidth
+              onPress={() => router.push(`/review/${place.slug}`)}
+            />
           </DetailSection>
 
           <DetailSection title={t('place.source')}>
@@ -396,6 +412,21 @@ function PlaceDetailView({ place, onBack }: { place: PlaceDetail; onBack: () => 
                 {t('place.lastUpdated')}: {fmtDate(place.updated_at)}
               </Text>
             </InfoRow>
+            <Pressable
+              onPress={() =>
+                router.push({
+                  pathname: '/report',
+                  params: { type: 'place', id: place.id, name: place.name },
+                })
+              }
+              accessibilityRole="button"
+              style={styles.reportLink}
+            >
+              <Icon name="flag" size={16} tone="textMuted" />
+              <Text variant="callout" tone="textMuted">
+                {t('place.reportIssue')}
+              </Text>
+            </Pressable>
           </DetailSection>
         </View>
       </ScrollView>
@@ -407,20 +438,28 @@ function RoundButton({
   icon,
   label,
   onPress,
+  selected,
 }: {
-  icon: 'chevron-left' | 'share-2';
+  icon: 'chevron-left' | 'share-2' | 'heart';
   label: string;
   onPress: () => void;
+  selected?: boolean;
 }) {
   return (
     <Pressable
       onPress={onPress}
       accessibilityRole="button"
       accessibilityLabel={label}
+      accessibilityState={selected === undefined ? undefined : { selected }}
       hitSlop={6}
       style={styles.round}
     >
-      <Icon name={icon} size={22} color={palette.white} />
+      <Icon
+        name={icon}
+        size={22}
+        color={selected ? palette.andezit[400] : palette.white}
+        fill={selected ? palette.andezit[400] : 'none'}
+      />
     </Pressable>
   );
 }
@@ -434,6 +473,13 @@ const styles = StyleSheet.create({
     right: spacing[4],
     flexDirection: 'row',
     justifyContent: 'space-between',
+  },
+  heroRight: { flexDirection: 'row', gap: spacing[2] },
+  reportLink: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing[2],
+    paddingVertical: spacing[2],
   },
   round: {
     width: minTouchTarget,
