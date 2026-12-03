@@ -1,0 +1,44 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  app:
+    name: Lint, tip kontrolü, birim testleri, derleme
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm format:check
+      - run: pnpm lint
+      - run: pnpm typecheck
+      - run: pnpm test
+      - run: pnpm --filter @ab/admin --filter @ab/business build
+
+  database:
+    name: Veritabanı migration + RLS testleri (pgTAP)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: supabase/setup-cli@v1
+        with:
+          version: latest
+      - run: supabase start -x studio,imgproxy,vector,logflare,realtime,mailpit,supavisor,edge-runtime
+      - run: supabase db reset
+      - run: supabase test db
+      - name: Üretilen tipler güncel mi?
+        run: |
+          supabase gen types typescript --local --schema public > /tmp/database.ts
+          diff -q /tmp/database.ts packages/db-types/src/database.ts || (echo "::error::packages/db-types güncel değil, 'pnpm db:types' çalıştırın" && exit 1)

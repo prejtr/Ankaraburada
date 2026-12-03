@@ -1,0 +1,89 @@
+# Veritabanı
+
+Kaynak: `supabase/migrations/` (sıralı SQL). 67 tablo, hepsinde RLS açık.
+
+## ER diyagramı (özet)
+
+```mermaid
+erDiagram
+  profiles ||--o{ user_roles : has
+  roles ||--o{ user_roles : assigned
+  roles ||--o{ role_permissions : grants
+  permissions ||--o{ role_permissions : in
+  profiles ||--o{ user_permission_overrides : has
+  profiles ||--|| user_settings : has
+  profiles ||--o| user_bans : may_have
+
+  categories ||--o{ category_translations : i18n
+  categories ||--o{ attribute_definitions : defines
+  districts ||--o{ district_translations : i18n
+  amenities ||--o{ amenity_translations : i18n
+  tags ||--o{ tag_translations : i18n
+
+  places }o--|| districts : in
+  places }o--|| categories : primary
+  places ||--o{ place_categories : extra
+  places ||--o{ place_tags : tagged
+  places ||--o{ place_translations : i18n
+  places ||--o{ place_photos : gallery
+  places ||--o{ place_attribute_values : attrs
+  places ||--o{ place_amenities : has
+  places ||--o{ opening_hours : weekly
+  places ||--o{ opening_hour_exceptions : holidays
+  places ||--o{ place_prices : tickets
+  places ||--o{ place_verifications : verified
+  places ||--o{ reviews : receives
+  places ||--o{ favorites : saved
+  places }o--o| business_accounts : owned_by
+
+  reviews ||--o| review_replies : answered
+  reviews ||--o{ place_photos : photos
+
+  business_accounts ||--o{ business_members : staff
+  business_accounts ||--o{ business_claims : files
+  business_accounts ||--o{ place_edit_requests : proposes
+  business_accounts ||--o{ business_subscriptions : subscribes
+  subscription_plans ||--o{ business_subscriptions : plan
+  business_accounts ||--o{ campaigns : publishes
+  business_accounts ||--o{ payments : pays
+
+  sponsored_places }o--|| places : promotes
+  advertisements }o--|| ad_placements : shown_in
+  payments ||--o{ invoices : billed
+
+  events ||--o{ event_translations : i18n
+  events }o--o| places : venue
+  curated_lists ||--o{ curated_list_items : contains
+  home_sections }o--o| curated_lists : shows
+```
+
+## Tablo grupları
+
+| Grup           | Tablolar                                                                                                                                                                                                                                                          |
+| -------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Kimlik & yetki | `profiles`, `user_settings`, `roles`, `permissions`, `role_permissions`, `user_roles`, `user_permission_overrides`, `user_bans`                                                                                                                                   |
+| Sınıflandırma  | `locales`, `districts`(+tr), `categories`(+tr), `amenities`(+tr), `tags`(+tr), `attribute_definitions`(+tr)                                                                                                                                                       |
+| Mekan          | `places`, `place_translations`, `place_categories`, `place_tags`, `place_amenities`, `place_attribute_values`, `opening_hours`, `opening_hour_exceptions`, `place_prices`(+tr), `place_photos`, `place_verifications`, `place_suggestions`, `place_edit_requests` |
+| Topluluk       | `reviews`, `review_replies`, `favorites`, `reports`, `blocked_terms`, `notifications`, `push_tokens`, `account_deletion_requests`                                                                                                                                 |
+| İçerik         | `events`(+tr), `curated_lists`(+tr, items), `home_sections`, `campaigns`(+tr)                                                                                                                                                                                     |
+| İşletme        | `business_accounts`, `business_members`, `business_claims`                                                                                                                                                                                                        |
+| Gelir          | `subscription_plans`(+tr), `business_subscriptions`, `payments`, `payment_provider_events`, `invoices`, `ad_placements`, `advertisements`(+tr), `sponsored_places`, `ad_events_raw`, `ad_stats_daily`, `place_stats_daily`                                        |
+| Kayıt          | `audit_logs`, `moderation_logs`                                                                                                                                                                                                                                   |
+
+## Önemli RPC'ler
+
+| Fonksiyon                                                                 | Kim             | Ne yapar                                                                                                        |
+| ------------------------------------------------------------------------- | --------------- | --------------------------------------------------------------------------------------------------------------- |
+| `search_places(...)`                                                      | herkes          | Metin (Türkçe duyarsız), kategori (sanal dahil), ilçe, etiket, ücretsiz, şu an açık, yakınlık; dil geri düşmeli |
+| `is_place_open(place, at)`                                                | herkes          | Europe/Istanbul saatine göre; gece yarısı taşması ve tatil istisnaları; bilgi yoksa `null`                      |
+| `get_ads`, `get_sponsored_places`                                         | herkes          | Reklam/sponsorluk sunumu                                                                                        |
+| `create_business_account`                                                 | kullanıcı       | İşletme açar, owner yapar, `business` rolü verir                                                                |
+| `review_claim`, `review_edit_request`, `review_suggestion`                | izinli personel | Başvuru/talep sonuçlandırma + bildirim + log                                                                    |
+| `moderate_review`, `moderate_photo`, `moderate_campaign`, `handle_report` | izinli personel | Moderasyon + log                                                                                                |
+| `moderate_ban_user`, `moderate_unban_user`                                | `users.ban`     | Moderatör yalnızca sıradan kullanıcıları yasaklar                                                               |
+| `admin_set_role`, `admin_set_permission_override`                         | admin           | Rol ve kişi bazlı izin yönetimi (audit'li)                                                                      |
+
+## Zamanlanmış işler (pg_cron)
+
+- `ab-expire-promotions` — 15 dakikada bir: süresi dolan reklam/sponsorluk/kampanya ve abonelikleri kapatır.
+- `ab-aggregate-ad-events` — her gece 00:15: ham reklam olaylarını günlük özete aktarır, 90 günden eskiyi siler.

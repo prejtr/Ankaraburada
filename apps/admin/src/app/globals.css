@@ -1,0 +1,44 @@
+@import 'tailwindcss';
+
+/* Ankara Burada marka token'ları (@ab/design-tokens ile aynı değerler) */
+:root {
+  --background: #f4efe6;
+  --surface: #ffffff;
+  --border: #e8dfcf;
+  --foreground: #14213d;
+  --muted: #4f618d;
+  --primary: #b5584a;
+  --primary-foreground: #ffffff;
+  --accent: #d9a441;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0b1326;
+    --surface: #14213d;
+    --border: #223155;
+    --foreground: #f4efe6;
+    --muted: #abb6cf;
+    --primary: #c97464;
+    --accent: #e5bc5e;
+  }
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-border: var(--border);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-accent: var(--accent);
+  /* Web fontları (Plus Jakarta Sans / Fraunces) Aşama 3'te self-host edilecek. */
+  --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+}

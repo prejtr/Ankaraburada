@@ -1,0 +1,57 @@
+{
+  "common": {
+    "appName": "Ankara Burada",
+    "search": "Search",
+    "searchPlaceholder": "Search places, museums, parks…",
+    "seeAll": "See all",
+    "loading": "Loading…",
+    "retry": "Try again",
+    "cancel": "Cancel",
+    "save": "Save",
+    "free": "Free",
+    "openNow": "Open now",
+    "closed": "Closed",
+    "sponsored": "Sponsored",
+    "demoContent": "Demo content",
+    "machineTranslated": "Machine translated"
+  },
+  "tabs": {
+    "explore": "Explore",
+    "map": "Map",
+    "events": "Events",
+    "favorites": "Favorites",
+    "profile": "Profile"
+  },
+  "home": {
+    "featured": "Featured",
+    "todayInAnkara": "What to do in Ankara today?",
+    "weekend": "Weekend picks",
+    "upcomingEvents": "Upcoming events",
+    "popular": "Popular places",
+    "newlyAdded": "Newly added"
+  },
+  "place": {
+    "address": "Address",
+    "hours": "Opening hours",
+    "prices": "Admission",
+    "amenities": "Amenities",
+    "reviews": "Reviews",
+    "directions": "Directions",
+    "lastUpdated": "Last updated",
+    "verifiedAt": "Verified on",
+    "source": "Source",
+    "reportIssue": "Something wrong?"
+  },
+  "auth": {
+    "signIn": "Sign in",
+    "signUp": "Sign up",
+    "signOut": "Sign out",
+    "signInRequired": "Please sign in to use this feature."
+  },
+  "errors": {
+    "generic": "Something went wrong. Please try again.",
+    "network": "No internet connection.",
+    "notAuthorized": "You are not allowed to do this.",
+    "notFound": "We couldn't find what you were looking for."
+  }
+}

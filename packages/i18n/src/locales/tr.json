@@ -1,0 +1,57 @@
+{
+  "common": {
+    "appName": "Ankara Burada",
+    "search": "Ara",
+    "searchPlaceholder": "Mekan, müze, park ara…",
+    "seeAll": "Tümünü gör",
+    "loading": "Yükleniyor…",
+    "retry": "Tekrar dene",
+    "cancel": "Vazgeç",
+    "save": "Kaydet",
+    "free": "Ücretsiz",
+    "openNow": "Şu an açık",
+    "closed": "Kapalı",
+    "sponsored": "Sponsorlu",
+    "demoContent": "Demo içerik",
+    "machineTranslated": "Otomatik çevrilmiştir"
+  },
+  "tabs": {
+    "explore": "Keşfet",
+    "map": "Harita",
+    "events": "Etkinlikler",
+    "favorites": "Favoriler",
+    "profile": "Profil"
+  },
+  "home": {
+    "featured": "Öne çıkanlar",
+    "todayInAnkara": "Ankara'da bugün ne yapılır?",
+    "weekend": "Hafta sonu önerileri",
+    "upcomingEvents": "Yaklaşan etkinlikler",
+    "popular": "Popüler yerler",
+    "newlyAdded": "Yeni eklenenler"
+  },
+  "place": {
+    "address": "Adres",
+    "hours": "Çalışma saatleri",
+    "prices": "Giriş ücretleri",
+    "amenities": "Olanaklar",
+    "reviews": "Yorumlar",
+    "directions": "Yol tarifi",
+    "lastUpdated": "Son güncelleme",
+    "verifiedAt": "Doğrulama tarihi",
+    "source": "Bilgi kaynağı",
+    "reportIssue": "Bilgi hatalı mı?"
+  },
+  "auth": {
+    "signIn": "Giriş yap",
+    "signUp": "Üye ol",
+    "signOut": "Çıkış yap",
+    "signInRequired": "Bu özellik için giriş yapmalısınız."
+  },
+  "errors": {
+    "generic": "Bir şeyler ters gitti. Lütfen tekrar deneyin.",
+    "network": "İnternet bağlantısı yok.",
+    "notAuthorized": "Bu işlem için yetkiniz yok.",
+    "notFound": "Aradığınız içerik bulunamadı."
+  }
+}
