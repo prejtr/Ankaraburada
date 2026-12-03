@@ -39,9 +39,11 @@ export function StatusTabs({
   base,
   current,
   items,
+  param = 'status',
 }: {
   base: string;
   current: string;
+  param?: string;
   items: [string, string][];
 }) {
   return (
@@ -49,7 +51,7 @@ export function StatusTabs({
       {items.map(([k, l]) => (
         <Link
           key={k}
-          href={`${base}?status=${k}`}
+          href={`${base}?${param}=${k}`}
           aria-current={current === k ? 'page' : undefined}
           className={`rounded-full border px-3 py-1 text-sm ${current === k ? 'border-primary bg-primary text-primary-foreground' : 'border-border bg-surface'}`}
         >

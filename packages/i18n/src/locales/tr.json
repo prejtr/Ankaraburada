@@ -18,7 +18,10 @@
     "back": "Geri",
     "all": "Tümü",
     "clear": "Temizle",
-    "close": "Kapat"
+    "close": "Kapat",
+    "ad": "Reklam",
+    "adBy": "Reklamveren: {name}",
+    "learnMore": "İncele"
   },
   "tabs": {
     "explore": "Keşfet",

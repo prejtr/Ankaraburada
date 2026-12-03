@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { Card, Notice, PageHeader, Table } from '@/components/ui';
+import { Badge, Card, Notice, PageHeader, Table } from '@/components/ui';
+import { fmtDate } from '@/lib/format';
 import { requireBusiness } from '@/lib/business';
 import { getDashboard } from '@/lib/dashboard';
 import { createClient } from '@/lib/supabase/server';
@@ -14,6 +15,20 @@ const METRICS = [
   ['phone_clicks', 'Arama'],
   ['website_clicks', 'Web sitesi'],
 ] as const;
+
+interface PromoRow {
+  id: string;
+  title?: string;
+  place_name?: string;
+  status: string;
+  starts_at: string;
+  ends_at: string;
+  impressions: number;
+  clicks: number;
+}
+
+const ctr = (i: number, c: number) =>
+  i ? `%${((c / i) * 100).toLocaleString('tr-TR', { maximumFractionDigits: 1 })}` : '—';
 
 export default async function StatsPage({ searchParams }: PageProps<'/stats'>) {
   const { business } = await requireBusiness('manager');
@@ -40,6 +55,19 @@ export default async function StatsPage({ searchParams }: PageProps<'/stats'>) {
     const { data } = await db.rpc('business_stats', { p_business: business.id, p_days: days });
     rows = data ?? [];
   } else locked = true;
+  const promoRes = await (
+    await createClient()
+  ).rpc('business_promotions', {
+    p_business: business.id,
+  });
+  const promos = (promoRes.data ?? { advertisements: [], sponsorships: [] }) as unknown as {
+    advertisements: PromoRow[];
+    sponsorships: PromoRow[];
+  };
+  const promoRows = [
+    ...promos.sponsorships.map((r) => ({ ...r, kind: 'Sponsorlu mekan', name: r.place_name })),
+    ...promos.advertisements.map((r) => ({ ...r, kind: 'Reklam', name: r.title })),
+  ];
   const sum = (k: (typeof METRICS)[number][0]) => rows.reduce((n, r) => n + Number(r[k]), 0);
   const max = Math.max(1, ...rows.map((r) => Number(r.views)));
 
@@ -61,6 +89,42 @@ export default async function StatsPage({ searchParams }: PageProps<'/stats'>) {
         </Card>
       </div>
 
+      {promoRows.length > 0 ? (
+        <div className="mb-6">
+          <h2 className="mb-3 text-lg font-bold">Reklam ve sponsorluk sonuçları</h2>
+          <Table>
+            <thead>
+              <tr>
+                <th>Tür</th>
+                <th>Ad</th>
+                <th>Tarih</th>
+                <th className="text-right">Gösterim</th>
+                <th className="text-right">Tıklama</th>
+                <th className="text-right">Oran</th>
+                <th>Durum</th>
+              </tr>
+            </thead>
+            <tbody>
+              {promoRows.map((r) => (
+                <tr key={r.id}>
+                  <td className="text-muted">{r.kind}</td>
+                  <td className="font-semibold">{r.name}</td>
+                  <td className="text-xs text-muted">
+                    {fmtDate(r.starts_at)} – {fmtDate(r.ends_at)}
+                  </td>
+                  <td className="text-right tabular-nums">{r.impressions}</td>
+                  <td className="text-right tabular-nums">{r.clicks}</td>
+                  <td className="text-right tabular-nums">{ctr(r.impressions, r.clicks)}</td>
+                  <td>
+                    <Badge tone={r.status} />
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </Table>
+        </div>
+      ) : null}
+
       {locked ? (
         <Notice tone="info">
           Günlük görüntülenme, yol tarifi ve arama tıklamaları ayrıntılı istatistik içeren
@@ -81,8 +145,8 @@ export default async function StatsPage({ searchParams }: PageProps<'/stats'>) {
             ))}
           </div>
           <Notice tone="info">
-            Ölçüm, uygulamada etkileşim kaydı açıldığında (Aşama 9) başlar; o zamana kadar değerler
-            0 görünür.
+            Görüntülenmeler aynı cihazdan 30 dakikada bir, tıklamalar dakikada bir sayılır. Kişisel
+            veri tutulmaz; değerler yaklaşıktır.
           </Notice>
           <div className="my-4 grid gap-4 sm:grid-cols-5">
             {METRICS.map(([k, label]) => (

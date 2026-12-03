@@ -13,7 +13,7 @@ select tests.as_anon();
 
 select is(pg_temp.feed_keys(),
   array['search', 'categories', 'featured', 'today', 'weekend', 'upcoming_events', 'sponsored', 'popular', 'newly_added'],
-  'misafir ana sayfa bölümlerini sırasıyla alır; ad_slot Aşama 9''a kadar dönmez');
+  'misafir ana sayfa bölümlerini sırasıyla alır; aktif reklam yoksa ad_slot dönmez');
 
 select ok(not (public.get_home_feed('tr')::text like '%demo-ocakbasi%'), 'taslak mekan hiçbir bölümde görünmez');
 

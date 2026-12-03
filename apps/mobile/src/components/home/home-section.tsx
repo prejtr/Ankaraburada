@@ -1,5 +1,6 @@
 import { useRouter, type Href } from 'expo-router';
 import { StyleSheet, useWindowDimensions, View } from 'react-native';
+import { AdCard } from '@/components/ad-card';
 import { HList } from '@/components/h-list';
 import { useFavoriteToggle } from '@/data/favorites';
 import { toPlaceCard } from '@/data/mappers';
@@ -7,6 +8,7 @@ import type { HomeSection } from '@/data/schemas';
 import type { Taxonomy } from '@/data/taxonomy';
 import { useI18n } from '@/i18n';
 import { publicStorageUrl } from '@/lib/supabase';
+import { useSponsoredTracking } from '@/lib/use-sponsored-tracking';
 import { spacing } from '@/theme';
 import { CategoryTile, Chip, EventCard, PlaceCard, SearchField, SectionHeader } from '@/ui';
 import type { MessageKey } from '@ab/i18n';
@@ -39,6 +41,12 @@ export function HomeSectionView({
   const fav = useFavoriteToggle();
   const { t } = useI18n();
   const { width } = useWindowDimensions();
+  const sponsoredClick = useSponsoredTracking(
+    section.kind === 'sponsored' && section.item_type !== 'event' && section.item_type !== 'ad'
+      ? section.items
+      : [],
+    'home_sponsored',
+  );
 
   if (section.kind === 'search') {
     return (
@@ -105,6 +113,16 @@ export function HomeSectionView({
     </View>
   );
 
+  if (section.item_type === 'ad') {
+    return (
+      <View style={[styles.pad, styles.rows]}>
+        {section.items.map((ad) => (
+          <AdCard key={ad.ad_id} ad={ad} />
+        ))}
+      </View>
+    );
+  }
+
   if (section.item_type === 'event') {
     return (
       <View style={styles.block}>
@@ -167,12 +185,15 @@ export function HomeSectionView({
       <View style={styles.block}>
         {header}
         <View style={[styles.pad, styles.rows]}>
-          {cards.map((p) => (
+          {cards.map((p, i) => (
             <PlaceCard
               key={p.id}
               place={p}
               variant="row"
-              onPress={() => open(p.slug)}
+              onPress={() => {
+                sponsoredClick(section.items[i]?.sponsorship_id);
+                open(p.slug);
+              }}
               {...favProps(p.id)}
             />
           ))}

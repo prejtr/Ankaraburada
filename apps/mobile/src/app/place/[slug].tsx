@@ -1,6 +1,7 @@
 import { formatPrice, formatRating } from '@ab/utils';
 import type { MessageKey } from '@ab/i18n';
 import { useLocalSearchParams, useRouter } from 'expo-router';
+import { useEffect } from 'react';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { ActionButton, DetailSection, Gallery, InfoRow } from '@/components/detail-parts';
@@ -14,6 +15,7 @@ import { istanbulNow, todayStatus, weekTable } from '@/data/hours';
 import { useTaxonomy } from '@/data/taxonomy';
 import { useI18n } from '@/i18n';
 import { callPhone, openDirections, openWebsite, sharePlace } from '@/lib/external';
+import { track } from '@/lib/tracker';
 import { minTouchTarget, palette, radius, spacing, useAppTheme } from '@/theme';
 import { Badge, Button, EmptyState, ErrorState, Icon, Skeleton, Text, TopBar } from '@/ui';
 
@@ -73,6 +75,11 @@ function PlaceDetailView({ place, onBack }: { place: PlaceDetail; onBack: () => 
   const category = taxonomy.data?.categoryById.get(place.primary_category_id);
   const district = taxonomy.data?.districtById.get(place.district_id);
   const dateTag = locale === 'tr' ? 'tr-TR' : 'en-US';
+
+  // İşletme istatistikleri için görüntüleme (cihaz başına 30 dakikada bir sayılır)
+  useEffect(() => {
+    track({ kind: 'view', place_id: place.id });
+  }, [place.id]);
   const fmtDate = (iso: string) =>
     new Intl.DateTimeFormat(dateTag, { dateStyle: 'medium', timeZone: 'Europe/Istanbul' }).format(
       new Date(iso),
@@ -176,20 +183,29 @@ function PlaceDetailView({ place, onBack }: { place: PlaceDetail; onBack: () => 
               icon="navigation"
               label={t('place.directions')}
               primary
-              onPress={() => void openDirections(place.lat, place.lng, place.name)}
+              onPress={() => {
+                track({ kind: 'direction', place_id: place.id });
+                void openDirections(place.lat, place.lng, place.name);
+              }}
             />
             {place.phone ? (
               <ActionButton
                 icon="phone"
                 label={t('place.call')}
-                onPress={() => void callPhone(place.phone!)}
+                onPress={() => {
+                  track({ kind: 'phone', place_id: place.id });
+                  void callPhone(place.phone!);
+                }}
               />
             ) : null}
             {place.website ? (
               <ActionButton
                 icon="globe"
                 label={t('place.website')}
-                onPress={() => void openWebsite(place.website!)}
+                onPress={() => {
+                  track({ kind: 'website', place_id: place.id });
+                  void openWebsite(place.website!);
+                }}
               />
             ) : null}
           </View>

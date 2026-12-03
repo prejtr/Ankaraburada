@@ -5,6 +5,9 @@ import { errorMessageKey } from '@/data/errors';
 import { toPlaceCard } from '@/data/mappers';
 import { useFavoriteToggle } from '@/data/favorites';
 import { usePlaceSearch, type PlaceFilters } from '@/data/places';
+import { mergePromotions, usePromotions, type PromoContext } from '@/data/promotions';
+import { useSponsoredTracking } from '@/lib/use-sponsored-tracking';
+import { AdCard } from './ad-card';
 import { useTaxonomy } from '@/data/taxonomy';
 import { useI18n } from '@/i18n';
 import { spacing, useAppTheme } from '@/theme';
@@ -16,11 +19,14 @@ export function PlaceResults({
   header,
   empty,
   enabled = true,
+  promo,
 }: {
   filters: PlaceFilters;
   header?: ReactElement;
   empty?: { title: string; message?: string };
   enabled?: boolean;
+  /** Sponsorlu mekan ve reklam yerleşimi için bağlam (verilmezse reklamsız) */
+  promo?: PromoContext;
 }) {
   const router = useRouter();
   const { t } = useI18n();
@@ -29,7 +35,13 @@ export function PlaceResults({
   const query = usePlaceSearch(filters, enabled);
   const fav = useFavoriteToggle();
 
-  const items = (query.data?.pages.flat() ?? []).map((row) => toPlaceCard(row, taxonomy.data));
+  const promotions = usePromotions(enabled ? promo : undefined);
+  const rows = mergePromotions(query.data?.pages.flat() ?? [], promotions.data);
+  const sponsoredClick = useSponsoredTracking(
+    rows.flatMap((r) => (r.type === 'place' && r.sponsored ? [r.row] : [])),
+    promo ? `${promo.scope}_sponsored` : 'none',
+  );
+  const topAd = rows.length > 0 ? promotions.data?.topAd : null;
 
   const footer = query.isFetchingNextPage ? (
     <ActivityIndicator color={colors.primary} style={styles.footer} />
@@ -55,20 +67,43 @@ export function PlaceResults({
 
   return (
     <FlatList
-      data={enabled ? items : []}
-      keyExtractor={(item) => item.id}
-      renderItem={({ item }) => (
-        <View style={styles.item}>
-          <PlaceCard
-            place={item}
-            variant="row"
-            onPress={() => router.push(`/place/${item.slug}`)}
-            isFavorite={fav.isFavorite(item.id)}
-            onToggleFavorite={() => fav.toggle(item.id)}
-          />
-        </View>
-      )}
-      ListHeaderComponent={header}
+      data={enabled ? rows : []}
+      keyExtractor={(item) => item.key}
+      renderItem={({ item }) => {
+        if (item.type === 'ad')
+          return (
+            <View style={styles.item}>
+              <AdCard ad={item.ad} />
+            </View>
+          );
+        const card = toPlaceCard(item.row, taxonomy.data);
+        return (
+          <View style={styles.item}>
+            <PlaceCard
+              place={card}
+              variant="row"
+              onPress={() => {
+                if (item.sponsored) sponsoredClick(item.row.sponsorship_id);
+                router.push(`/place/${card.slug}`);
+              }}
+              isFavorite={fav.isFavorite(card.id)}
+              onToggleFavorite={() => fav.toggle(card.id)}
+            />
+          </View>
+        );
+      }}
+      ListHeaderComponent={
+        topAd ? (
+          <View>
+            {header}
+            <View style={styles.item}>
+              <AdCard ad={topAd} />
+            </View>
+          </View>
+        ) : (
+          header
+        )
+      }
       ListEmptyComponent={emptyView}
       ListFooterComponent={footer}
       contentContainerStyle={styles.content}

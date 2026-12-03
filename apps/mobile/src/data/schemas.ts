@@ -44,6 +44,20 @@ export const eventCardRowSchema = z.object({
 });
 export type EventCardRow = z.infer<typeof eventCardRowSchema>;
 
+export const adRowSchema = z.object({
+  ad_id: z.string(),
+  placement_key: z.string(),
+  title: z.string(),
+  cta_label: z.string().nullable().optional(),
+  image_path: z.string(),
+  link_type: z.enum(['place', 'event', 'url']),
+  place_slug: z.string().nullable().optional(),
+  event_slug: z.string().nullable().optional(),
+  url: z.string().nullable().optional(),
+  advertiser_name: z.string(),
+});
+export type AdRow = z.infer<typeof adRowSchema>;
+
 export const HOME_SECTION_KINDS = [
   'search',
   'categories',
@@ -67,6 +81,7 @@ const sectionBase = {
 
 export const homeSectionSchema = z.union([
   z.object({ ...sectionBase, item_type: z.literal('event'), items: z.array(eventCardRowSchema) }),
+  z.object({ ...sectionBase, item_type: z.literal('ad'), items: z.array(adRowSchema) }),
   z.object({
     ...sectionBase,
     item_type: z.literal('place').optional(),

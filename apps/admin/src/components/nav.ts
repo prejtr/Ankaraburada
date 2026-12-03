@@ -65,6 +65,10 @@ export const NAV: { title: string; items: NavItem[] }[] = [
     ],
   },
   {
+    title: 'Gelir',
+    items: [{ href: '/ads', label: 'Reklam ve sponsorluk', permission: 'ads.manage' }],
+  },
+  {
     title: 'Yönetim',
     items: [
       { href: '/users', label: 'Kullanıcılar', permission: 'users.ban' },

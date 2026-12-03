@@ -102,14 +102,20 @@ erDiagram
 | `business_save_campaign`                                                                             | editör+                       | Kampanya oluşturma/düzenleme; aylık kota tetikleyicisi (İstanbul saati)                                                                                                      |
 | `business_list_members`, `business_add_member`, `business_set_member_role`, `business_remove_member` | sahip (çıkma: kendisi)        | Ekip yönetimi; son sahip çıkarılamaz (`ERR_LAST_OWNER`)                                                                                                                      |
 | `business_stats(business, days)`                                                                     | yönetici+ (istatistik paketi) | `place_stats_daily`'den günlük seri                                                                                                                                          |
+| `get_ads_json`, `get_sponsored_cards`, `get_ad_placements`                                           | herkes                        | Reklam (hedefi yayında olanlar) ve sponsorlu mekan kartları; liste içi aralık; `get_home_feed` `ad_slot` bölümleri `item_type = 'ad'` döner                                  |
+| `track_events(device_hash, events)`                                                                  | yalnızca service_role         | `track` Edge Function'ının çağırdığı alım: doğrulama, tekilleştirme, ham kayıt ve günlük sayaçlara anında ekleme                                                             |
+| `admin_list_promotions`, `admin_promotion_editor`, `admin_save_ad`, `admin_save_sponsorship`         | `ads.manage`                  | Reklam/sponsorluk yönetimi; toplam gösterim/tıklama                                                                                                                          |
+| `promotion_stats(kind, id, days)`                                                                    | personel / ilgili işletme     | Günlük gösterim/tıklama serisi (RLS)                                                                                                                                         |
+| `business_promotions(business)`                                                                      | yönetici+                     | İşletmenin reklam ve sponsorluk sonuçları                                                                                                                                    |
 
 Paket özellikleri `private.business_features(business)` ile okunur (canlı abonelik yoksa `free` paketi). Fotoğraf ve kampanya kotası tetikleyicilerle `ERR_PLAN_LIMIT` hatası verir.
 
 ## Edge Functions
 
 - `promote-photo` — onaylanan işletme fotoğrafını `user-uploads`'tan `place-media/places/{mekan}/{foto}`'ya taşır. Çağıranın `photos.moderate` izni kendi oturumuyla denetlenir; service role anahtarı yalnızca fonksiyon ortamındadır.
+- `track` — reklam gösterim/tıklama ve mekan etkileşim olaylarını toplu alır (en fazla 50). Oturum gerektirmez (`verify_jwt = false`); cihaz kimliğini `TRACK_SALT` ile SHA-256 karmalar, yalnızca `track_events`'i çağırır. Günlük gösterim sınırı `private.impressions_today` ile (sayaç tablosu ziyaretçiye kapalıyken) uygulanır.
 
 ## Zamanlanmış işler (pg_cron)
 
 - `ab-expire-promotions` — 15 dakikada bir: süresi dolan reklam/sponsorluk/kampanya ve abonelikleri kapatır.
-- `ab-aggregate-ad-events` — her gece 00:15: ham reklam olaylarını günlük özete aktarır, 90 günden eskiyi siler.
+- `ab-aggregate-ad-events` — her gece 00:15: önceki günün reklam ve mekan sayaçlarını ham olaylardan yeniden kurar (uzlaştırma; sayaçlar gün içinde anında güncellenir), 90 günden eski ham veriyi siler. Favoriler tetikleyiciyle sayılır.

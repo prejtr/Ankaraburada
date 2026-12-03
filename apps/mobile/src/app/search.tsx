@@ -57,6 +57,15 @@ export default function SearchScreen() {
           <PlaceResults
             filters={{ ...filters, query: query.length >= MIN_QUERY_LENGTH ? query : undefined }}
             empty={{ title: t('search.noResultsTitle'), message: t('search.noResultsMessage') }}
+            promo={
+              query.length >= MIN_QUERY_LENGTH
+                ? {
+                    scope: 'search',
+                    categoryId: filters.categoryId,
+                    districtId: filters.districtId,
+                  }
+                : undefined
+            }
             header={
               <View style={styles.filters}>
                 <PlaceFilterBar

@@ -42,6 +42,7 @@ export default function CategoryScreen() {
     body = (
       <PlaceResults
         filters={{ ...filters, categoryId: category.id }}
+        promo={{ scope: 'category', categoryId: category.id, districtId: filters.districtId }}
         empty={{ title: t('categories.emptyTitle'), message: t('categories.emptyMessage') }}
         header={
           <View>

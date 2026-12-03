@@ -10,7 +10,7 @@
 | 6   | Kullanıcı hesapları ve favoriler                       | ✅ Tamamlandı (e-posta ile; Google/Apple girişi kapalı)      |
 | 7   | Admin ve moderatör paneli                              | ✅ Tamamlandı (yerel; Vercel yayını hesap bekliyor)          |
 | 8   | İşletme paneli                                         | ✅ Tamamlandı (yerel; ödeme yok, yalnızca ücretsiz paket)    |
-| 9   | Sponsorlu mekan ve reklam sistemi (istemci + ad-track) | ⏳ (veritabanı hazır)                                        |
+| 9   | Sponsorlu mekan ve reklam sistemi (istemci + ad-track) | ✅ Tamamlandı (doğrudan satış; ödeme yok)                    |
 | 10  | Abonelik ve ödeme entegrasyonu                         | ⏳ — gerçek sağlayıcı ayrı onay gerektirir                   |
 | 11  | Testler ve güvenlik                                    | ⏳                                                           |
 | 12  | Android ve iOS yayın hazırlığı                         | ⏳ (`eas.json` temel profilleri hazır)                       |
@@ -27,14 +27,18 @@
 - Küratörlü listeler temel düzeyde (sürükle-bırak yok, sıra numarasıyla). Yönetim panelinde yayımlanmış ama taşınamamış fotoğraflar için "Yayına taşı" düğmesi var.
 - **İşletme paneli (Aşama 8):** kayıt/giriş/şifre sıfırlama, işletme hesabı açma, mekan arayıp belgeyle sahiplik başvurusu, iletişim/saat/olanak gibi serbest alanları doğrudan güncelleme, ad/adres/konum/kategori/açıklama için onaylı düzenleme talebi (yalnızca değişen alanlar), fotoğraf yükleme (moderasyon sonrası yayına taşınır) ve kapak seçme, yorumlara yanıt, kampanya, ekip (sahip/yönetici/editör), istatistik, paket ve işletme bilgileri.
 - Paket limitleri veritabanında uygulanır (fotoğraf sayısı, aylık kampanya, istatistik, yorum yanıtı). Şu an yalnızca **ücretsiz paket** var: 5 fotoğraf, kampanya yok, istatistik yok, yorum yanıtı açık. Ücretli paketler ve ödeme Aşama 10'da, sağlayıcı onayından sonra; panelde "şu an ücret alınmaz" diye açıkça yazar.
-- İstatistik sayfası gösterim/tıklama ölçümü (Aşama 9) gelene kadar boş kalır. Kampanya görseli henüz desteklenmiyor. İşletme paneli yalnızca Türkçedir.
+- Kampanya görseli henüz desteklenmiyor. İşletme paneli yalnızca Türkçedir.
 - Onaylanan fotoğraflar `promote-photo` Edge Function'ı ile `user-uploads`'tan herkese açık `place-media`'ya taşınır; canlı Supabase'e bu fonksiyon da yüklenmelidir. Şifre sıfırlama için canlı projede yönlendirme adresi (`/auth/confirm`) tanımlanmalıdır.
 - Yönetim panelindeki fotoğraf kuyruğunun hep boş görünmesine yol açan hata (belirsiz ilişki) düzeltildi.
 - Panel Vercel'e henüz yayımlanmadı; kullanıcının Vercel hesabı ve canlı Supabase projesi gerekir.
-- Fotoğraf yükleme (yorumla birlikte) henüz yok. Reklam yerleşimleri (ad_slot) Aşama 9'da.
+- Kullanıcıların yorumla birlikte fotoğraf yüklemesi henüz yok.
+- **Reklam ve sponsorluk (Aşama 9):** yönetim panelinde reklam (görsel, TR/EN başlık, mekan/etkinlik/web hedefi, yerleşim, kategori/ilçe/dil hedefleme, ağırlık, günlük gösterim sınırı) ve sponsorlu mekan (ana sayfa/kategori/ilçe/arama) yönetimi, son 30 günlük sonuçlarla. Uygulamada ana sayfa reklam alanı, kategori üstü reklam, liste içi reklam (her N kartta bir, aralık veritabanında) ve listelerin üstünde sponsorlu mekanlar; her zaman "Reklam" / "Sponsorlu" etiketiyle ve reklamveren adıyla. Aktif reklam yoksa alan hiç görünmez.
+- Ölçüm `track` Edge Function'ı ile yapılır: uygulama rastgele bir cihaz kimliği üretir (IDFA/reklam kimliği yok, uygulamalar arası takip yok), sunucu yalnızca tuzlu karmasını saklar; IP ve kullanıcı kimliği tutulmaz. Gösterim/görüntüleme cihaz başına 30 dakikada, tıklama 10 saniyede bir sayılır. İşletme istatistikleri (görüntülenme, yol tarifi, arama, web sitesi, favori) artık gerçek veriyle dolar. Canlıda `TRACK_SALT` gizli değeri tanımlanmalı ve iOS gizlilik etiketi/KVKK metnine bu ölçüm yazılmalıdır (Aşama 12).
+- Reklam satışı ve faturalama şimdilik panel dışında yürütülür; online ödeme Aşama 10'da, sağlayıcı onayından sonra. Gösterim başına fiyat, reklam paketleri gibi ticari kararlar kullanıcıdadır.
+- Önceki sürümde günlük gösterim sınırı ziyaretçi yetkisiyle sayaçları okuyamadığı için hiç uygulanmıyordu; düzeltildi.
 - Harita (react-native-maps) gerçek cihazda/simülatörde henüz denenmedi; bu ortamda yalnızca web önizlemesi çalıştırılabildi. Android yayın derlemesi için Google Maps API anahtarı gerekir (Aşama 12).
 - Paylaşım bağlantısı şimdilik `ankaraburada://` uygulama şemasını kullanır; alan adı alınınca evrensel bağlantıya (https) geçilecek.
-- Edge Functions (fotoğraf işleme, reklam ölçümü, bildirim gönderimi) — ilgili aşamalarda. Hesap silme Edge Function yerine yetkisi sınırlı bir veritabanı fonksiyonuyla (`delete_my_account`) yapıldı.
+- Edge Functions: `promote-photo` ve `track` hazır; bildirim gönderimi ilgili aşamada. Hesap silme Edge Function yerine yetkisi sınırlı bir veritabanı fonksiyonuyla (`delete_my_account`) yapıldı.
 - İlçe merkez koordinatları/sınırları — admin panelinden girilecek (uydurma koordinat eklenmedi).
 - Ücretli paket fiyatları — işletme kararı; admin panelinden tanımlanacak.
 - Gerçek fotoğraf yok: görseli olmayan mekanlarda markalı yer tutucu (degrade + kategori ikonu) gösterilir.
@@ -51,9 +55,9 @@
 
 | Katman           | Araç                       | Durum                                                                                                            |
 | ---------------- | -------------------------- | ---------------------------------------------------------------------------------------------------------------- |
-| Veritabanı / RLS | pgTAP (`supabase test db`) | ✅ 176 test                                                                                                      |
-| Ortak paketler   | Vitest                     | ✅ 24 test (+ panel 18, işletme 11)                                                                              |
+| Veritabanı / RLS | pgTAP (`supabase test db`) | ✅ 201 test                                                                                                      |
+| Ortak paketler   | Vitest                     | ✅ 24 test (+ panel 24, işletme 11)                                                                              |
 | Mobil bileşen    | jest-expo + RNTL           | ✅ 43 test                                                                                                       |
 | Mobil uçtan uca  | Playwright (web önizleme)  | ✅ kayıt → favori → yorum → bildirim → hesap silme (`apps/mobile/e2e/web-account.cjs`; cihazda Maestro Aşama 11) |
-| Web uçtan uca    | Playwright                 | ✅ yönetim akışı (`apps/admin/e2e/admin-flow.cjs`) ve işletme akışı (`apps/business/e2e/business-flow.cjs`)      |
+| Web uçtan uca    | Playwright                 | ✅ yönetim (`admin-flow.cjs`), reklam (`ads-flow.cjs`) ve işletme (`business-flow.cjs`) akışları                 |
 | Yük              | k6                         | Aşama 11                                                                                                         |

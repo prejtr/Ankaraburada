@@ -18,7 +18,10 @@
     "back": "Back",
     "all": "All",
     "clear": "Clear",
-    "close": "Close"
+    "close": "Close",
+    "ad": "Ad",
+    "adBy": "Advertiser: {name}",
+    "learnMore": "Learn more"
   },
   "tabs": {
     "explore": "Explore",

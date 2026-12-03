@@ -1001,6 +1001,26 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"place_events_raw": {
+                  Row: {
+                    "created_at": string,"device_hash": string,"id": number,"kind": string,"place_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"device_hash": string,"id"?: never,"kind": string,"place_id": string
+                  }
+                  Update: {
+                    "created_at"?: string,"device_hash"?: string,"id"?: never,"kind"?: string,"place_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "place_events_raw_place_id_fkey"
+      columns: ["place_id"]
+isOneToOne: false
+      referencedRelation: "places"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"place_photos": {
                   Row: {
                     "attribution": string | null,"blurhash": string | null,"caption": string | null,"created_at": string,"height": number | null,"id": string,"place_id": string,"review_id": string | null,"sort_order": number,"source": Database["public"]['Enums']["photo_source"],"status": Database["public"]['Enums']["moderation_status"],"storage_bucket": string,"storage_path": string,"uploaded_by": string | null,"width": number | null
@@ -1709,6 +1729,9 @@ isOneToOne: true
               "business_id": string,"district_id": string,"id": string,"is_demo": boolean,"last_verified_at": string,"name": string,"primary_category_id": string,"slug": string,"status": Database["public"]['Enums']["content_status"],"total_count": number,"updated_at": string
             }[]
                            },
+"admin_list_promotions":
+{ Args: { "p_kind"?: string,"p_status"?: string }; Returns: Json
+                           },
 "admin_list_users":
 { Args: { "p_limit"?: number,"p_offset"?: number,"p_query"?: string }; Returns: {
               "ban_reason": string,"banned_until": string,"created_at": string,"display_name": string,"email": string,"id": string,"is_banned": boolean,"last_sign_in_at": string,"roles": (string)[],"total_count": number
@@ -1717,10 +1740,19 @@ isOneToOne: true
 "admin_place_editor":
 { Args: { "p_id": string }; Returns: Json
                            },
+"admin_promotion_editor":
+{ Args: { "p_id": string,"p_kind": string }; Returns: Json
+                           },
+"admin_save_ad":
+{ Args: { "p": Json }; Returns: string
+                           },
 "admin_save_event":
 { Args: { "p": Json }; Returns: string
                            },
 "admin_save_place":
+{ Args: { "p": Json }; Returns: string
+                           },
+"admin_save_sponsorship":
 { Args: { "p": Json }; Returns: string
                            },
 "admin_set_permission_override":
@@ -1753,6 +1785,9 @@ isOneToOne: true
                            },
 "business_place_editor":
 { Args: { "p_place": string }; Returns: Json
+                           },
+"business_promotions":
+{ Args: { "p_business": string }; Returns: Json
                            },
 "business_remove_member":
 { Args: { "p_business": string,"p_user": string }; Returns: undefined
@@ -1794,10 +1829,18 @@ isOneToOne: true
 "delete_my_account":
 { Args: { "p_reason"?: string }; Returns: undefined
                            },
+"get_ad_placements":
+{ Args: Record<PropertyKey, never>; Returns: {
+              "format": string,"inline_every": number,"key": string
+            }[]
+                           },
 "get_ads":
 { Args: { "p_category"?: string,"p_district"?: string,"p_limit"?: number,"p_locale"?: string,"p_placement": string }; Returns: {
               "ad_id": string,"advertiser_name": string,"cta_label": string,"event_id": string,"image_path": string,"link_type": string,"place_id": string,"title": string,"url": string
             }[]
+                           },
+"get_ads_json":
+{ Args: { "p_category"?: string,"p_district"?: string,"p_limit"?: number,"p_locale"?: string,"p_placement": string }; Returns: Json
                            },
 "get_event_detail":
 { Args: { "p_locale"?: string,"p_slug": string }; Returns: Json
@@ -1818,6 +1861,9 @@ isOneToOne: true
                            },
 "get_place_detail":
 { Args: { "p_locale"?: string,"p_slug": string }; Returns: Json
+                           },
+"get_sponsored_cards":
+{ Args: { "p_category"?: string,"p_district"?: string,"p_limit"?: number,"p_locale"?: string,"p_scope": string }; Returns: Json
                            },
 "get_sponsored_places":
 { Args: { "p_category"?: string,"p_district"?: string,"p_limit"?: number,"p_scope": string }; Returns: {
@@ -1853,6 +1899,11 @@ isOneToOne: true
               "cover_blurhash": string,"cover_path": string,"district_id": string,"id": string,"is_demo": boolean,"is_free": boolean,"is_open": boolean,"lat": number,"lng": number,"name": string,"primary_category_id": string,"rating_avg": number,"rating_count": number,"short_description": string,"slug": string
             }[]
                            },
+"promotion_stats":
+{ Args: { "p_days"?: number,"p_id": string,"p_kind": string }; Returns: {
+              "clicks": number,"day": string,"impressions": number
+            }[]
+                           },
 "review_claim":
 { Args: { "p_approve": boolean,"p_claim": string,"p_method"?: string,"p_note"?: string }; Returns: undefined
                            },
@@ -1866,6 +1917,9 @@ isOneToOne: true
 { Args: { "p_category"?: string,"p_district"?: string,"p_free_only"?: boolean,"p_lat"?: number,"p_limit"?: number,"p_lng"?: number,"p_locale"?: string,"p_offset"?: number,"p_open_now"?: boolean,"p_query"?: string,"p_radius_m"?: number,"p_sort"?: string,"p_tag"?: string }; Returns: {
               "cover_blurhash": string,"cover_path": string,"cover_photo_id": string,"distance_m": number,"district_id": string,"id": string,"is_demo": boolean,"is_free": boolean,"is_open": boolean,"last_verified_at": string,"lat": number,"lng": number,"name": string,"primary_category_id": string,"rating_avg": number,"rating_count": number,"relevance": number,"short_description": string,"slug": string,"translation_status": Database["public"]['Enums']["translation_status"]
             }[]
+                           },
+"track_events":
+{ Args: { "p_device_hash": string,"p_events": Json }; Returns: number
                            }
           }
           Enums: {

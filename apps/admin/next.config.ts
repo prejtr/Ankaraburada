@@ -12,6 +12,8 @@ const nextConfig: NextConfig = {
     '@ab/db-types',
   ],
   poweredByHeader: false,
+  // Reklam görseli yüklemesi (en fazla 10 MB) sunucu eylemiyle yapılır.
+  experimental: { serverActions: { bodySizeLimit: '12mb' } },
   turbopack: {
     rules: {
       '*.css': {
