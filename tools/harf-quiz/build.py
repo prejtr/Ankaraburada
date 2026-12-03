@@ -21,15 +21,15 @@ FPS = 30
 
 # --- zamanlama (saniye) ---
 INTRO_LEAD = 0.3         # video başı → giriş cümlesi
-INTRO_TAIL = 0.3         # giriş cümlesi sonrası
-Q_LEAD = 0.05            # soru ekrana gelir → seslendirme başlar
-GAP_BEFORE_CD = 0.1     # seslendirme biter → geri sayım başlar
+INTRO_TAIL = 0.5         # giriş cümlesi sonrası
+Q_LEAD = 0.3             # soru ekrana gelir → seslendirme başlar
+GAP_BEFORE_CD = 0.35    # seslendirme biter → geri sayım başlar
 TICK_EVERY = 0.5         # tik-tak aralığı
-REVEAL_DELAY = 0.05      # süre biter (uyarı sesi) → cevap kartı
+REVEAL_DELAY = 0.15      # süre biter (uyarı sesi) → cevap kartı
 ANS_LEAD = 0.0          # cevap kartı → cevabın seslendirilmesi
-HOLD_AFTER_ANS = 0.18     # cevap seslendirmesi sonrası bekleme
-OUTRO_TAIL = 0.6
-MIN_ANS_SHOW = 0.95       # cevap kartı (görsel) en az bu kadar ekranda kalır
+HOLD_AFTER_ANS = 0.5      # cevap seslendirmesi sonrası bekleme
+OUTRO_TAIL = 0.7
+MIN_ANS_SHOW = 1.9        # cevap kartı (görsel) en az bu kadar ekranda kalır
 
 LETTERS = ['A','B','C','Ç','D','E','F','G','H','I','İ','J','K','L','M','N','O','Ö','P','R','S','Ş','T','U','Ü','V','Y','Z']
 
@@ -41,19 +41,44 @@ def tr_lower(s):
     return s.replace('İ', 'i').replace('I', 'ı').lower()
 
 
+_BIR = ['', 'bir', 'iki', 'üç', 'dört', 'beş', 'altı', 'yedi', 'sekiz', 'dokuz']
+_ON = ['', 'on', 'yirmi', 'otuz', 'kırk', 'elli', 'altmış', 'yetmiş', 'seksen', 'doksan']
+
+def tr_number(n):
+    """1923 -> 'bin dokuz yüz yirmi üç' (seslendirme sayıları rakamla okuyamıyor)."""
+    if n == 0:
+        return 'sıfır'
+    def uc(k):
+        y, o, b = k // 100, k // 10 % 10, k % 10
+        return ' '.join(w for w in [('' if y == 1 else _BIR[y]) + (' yüz' if y else ''), _ON[o], _BIR[b]] if w).strip()
+    parts = []
+    for val, name in ((10**9, 'milyar'), (10**6, 'milyon'), (1000, 'bin')):
+        if n >= val:
+            k, n = divmod(n, val)
+            parts.append('bin' if (val == 1000 and k == 1) else f'{uc(k)} {name}')
+    if n:
+        parts.append(uc(n))
+    return ' '.join(parts).replace('  ', ' ')
+
+def speakable(text):
+    """Seslendirilecek metindeki rakamları yazıya çevirir: "1222'de" -> 'bin iki yüz yirmi ikide'."""
+    import re
+    return re.sub(r"(\d+)(?:['’](\w+))?", lambda m: tr_number(int(m.group(1))) + (m.group(2) or ''), text)
+
+
 def parse_questions(path):
     items = []
     for line in Path(path).read_text(encoding='utf-8').splitlines():
         line = line.strip()
         if not line or line.startswith('#'):
             continue
-        parts = [p.strip() for p in line.split('|')] + [''] * 6
-        letter, q, ans, desc, img, spoken = parts[:6]
+        parts = [p.strip() for p in line.split('|')] + [''] * 7
+        letter, q, ans, desc, img, spoken, spoken_q = parts[:7]
         if not (q and ans):
             continue
         img, _, focus = img.partition('#')  # 'gorseller/01.jpg#25,50' -> odak noktası % x,y
         pos = ' '.join(f'{v.strip()}%' for v in focus.split(',')) if focus else 'center'
-        items.append(dict(letter=tr_upper(letter), q=q, ans=ans, desc=desc, img=img.strip(), pos=pos, spoken=spoken))
+        items.append(dict(letter=tr_upper(letter), q=q, ans=ans, desc=desc, img=img.strip(), pos=pos, spoken=spoken, spoken_q=spoken_q))
     return items
 
 
@@ -101,12 +126,12 @@ def tts_piper(text, voice, rate):
 def tts_elevenlabs(text, voice_id, model, rate):
     """ElevenLabs: ses + karakter zamanlamaları. Kelime başlangıçlarını gerçek hizalamadan çıkarır."""
     import base64, urllib.request
-    key = hashlib.sha1(f'el|{voice_id}|{model}|{rate}|{text}'.encode()).hexdigest()[:16]
+    key = hashlib.sha1(f'el2|{voice_id}|{model}|{rate}|{text}'.encode()).hexdigest()[:16]
     cache = BUILD / 'tts'; cache.mkdir(parents=True, exist_ok=True)
     mp3, js, wav = cache / f'{key}.mp3', cache / f'{key}.json', cache / f'{key}.wav'
     if not wav.exists():
         body = json.dumps(dict(text=text, model_id=model, language_code='tr',
-                               voice_settings=dict(stability=0.5, similarity_boost=0.75, style=0.35, speed=rate))).encode()
+                               voice_settings=dict(stability=0.32, similarity_boost=0.8, style=0.55, use_speaker_boost=True, speed=rate))).encode()
         req = urllib.request.Request(
             f'https://api.elevenlabs.io/v1/text-to-speech/{voice_id}/with-timestamps?output_format=mp3_44100_128',
             data=body, method='POST',
@@ -128,6 +153,40 @@ def tts_elevenlabs(text, voice_id, model, rate):
             starts.append(t0)
         prev_space = c.isspace()
     return _trim(_load_wav(wav), starts if starts else None)
+
+
+def align_words(shown, spoken, real, start, dur):
+    """Ekrandaki kelimeleri seslendirilen metnin gerçek kelime zamanlarına eşler.
+    Eşleşmeyen kelimeler (ör. yazıya çevrilmiş sayılar) komşuları arasında paylaştırılır."""
+    import re
+    sw = shown.split()
+    if not real:
+        return word_times(shown, start, dur)
+    norm = lambda w: re.sub(r"[^\wçğıöşü]", '', tr_lower(w))
+    pw = spoken.split()
+    if len(pw) != len(real):
+        return word_times(shown, start, dur)
+    out, j = [None] * len(sw), 0
+    for i, w in enumerate(sw):
+        for k in range(j, len(pw)):
+            if norm(pw[k]) == norm(w) and norm(w):
+                out[i], j = real[k], k + 1
+                break
+    # boşlukları doldur
+    known = [(i, v) for i, v in enumerate(out) if v is not None]
+    if not known:
+        return word_times(shown, start, dur)
+    end = dur
+    for i in range(len(sw)):
+        if out[i] is None:
+            prev = next(((a, v) for a, v in reversed(known) if a < i), None)
+            nxt = next(((a, v) for a, v in known if a > i), (len(sw), end))
+            if prev is None:   # baştaki eşleşmeyen kelimeler: ilk konuşulan kelimeden başlar
+                prev = (0, real[0])
+                if i == 0:
+                    out[i] = real[0]; known.insert(0, (0, real[0])); continue
+            out[i] = prev[1] + (nxt[1] - prev[1]) * (i - prev[0]) / (nxt[0] - prev[0])
+    return [round(start + v, 3) for v in out]
 
 
 def word_times(text, start, dur):
@@ -218,7 +277,7 @@ def main():
     clips = []        # (başlangıç sn, sinyal, konuşma mı)
     last_words = [None]
     def say(text, at):
-        x, starts = speak_fn(text)
+        x, starts = speak_fn(speakable(text))
         clips.append((at, x, True))
         last_words[0] = starts
         return len(x) / SR
@@ -228,7 +287,7 @@ def main():
     t = 0.0
     intro_t0 = t
     t += INTRO_LEAD
-    t += say('Gerçek Ankaralı bu testi geçer!' if lo == 1 else 'Kaldığımız yerden devam ediyoruz!', t) + INTRO_TAIL
+    t += say('Selam! Bakalım Ankara\'yı ne kadar tanıyorsun? Hadi başlayalım!' if lo == 1 else 'Kaldığımız yerden devam ediyoruz!', t) + INTRO_TAIL
 
     questions = []
     for i in sel:
@@ -239,12 +298,10 @@ def main():
             q['img'] = ''
         q['tQ'] = round(t, 3)
         s0 = t + Q_LEAD
-        d = say(it['q'], s0)
+        sq = it['spoken_q'] or it['q']
+        d = say(sq, s0)
         q['sQ'] = [round(s0, 3), round(s0 + d, 3)]
-        real = last_words[0]
-        nw = len(it['q'].split())
-        q['words'] = ([round(s0 + x, 3) for x in real] if real and len(real) == nw
-                      else word_times(it['q'], s0, d))
+        q['words'] = align_words(it['q'], speakable(sq), last_words[0], s0, d)
         tcd = s0 + d + GAP_BEFORE_CD
         q['tCd'], q['tEnd'] = round(tcd, 3), round(tcd + D, 3)
         n = int(round(D / TICK_EVERY))
@@ -258,6 +315,8 @@ def main():
         fx(chime(), trev + 0.15)
         sa = trev + ANS_LEAD
         spoken = it['spoken'] or (tr_lower(it['ans']).capitalize() + '.')
+        spoken = speakable(spoken)
+        spoken = spoken[:1].upper() + spoken[1:]
         da = say(spoken, sa)
         q['sA'] = [round(sa, 3), round(sa + da, 3)]
         t = max(sa + da + HOLD_AFTER_ANS, trev + MIN_ANS_SHOW)
@@ -266,7 +325,7 @@ def main():
 
     last_part = hi >= len(allq)
     outro_t0 = t
-    outro_text = 'Kaçını bildin? Puanını yorumlara yaz!' if last_part else 'Devamı diğer videoda! Takipte kal!'
+    outro_text = 'Eee, kaçını bildin? Puanını yorumlara yaz, görelim!' if last_part else 'Devamı diğer videoda! Takipte kal!'
     t += 0.4
     t += say(outro_text, t) + OUTRO_TAIL
     duration = round(t, 3)

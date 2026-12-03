@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ankara Harf Quiz – Video</title>
-<link rel="stylesheet" href="fonts/poppins.css">
+<link rel="stylesheet" href="fonts/baloo2.css">
 <style>
   :root{
     --navy-900:#0B1326; --navy-800:#14213D; --navy-700:#1A2647;
@@ -14,7 +14,7 @@
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html,body{height:100%}
-  body{font-family:Poppins,"Segoe UI",system-ui,sans-serif;background:#05080F;color:#eee;
+  body{font-family:"Baloo 2","Segoe UI",system-ui,sans-serif;background:#05080F;color:#eee;
        display:flex;align-items:center;justify-content:center;gap:24px;overflow:hidden}
   body.render{display:block;background:none}
   body.render .panel{display:none}
@@ -48,7 +48,7 @@
   .face{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 54px;text-align:center}
   .badge{width:64px;height:64px;border-radius:50%;background:var(--terra-500);color:#fff;font-weight:900;font-size:34px;
          display:flex;align-items:center;justify-content:center;margin-bottom:16px;box-shadow:0 4px 0 var(--terra-600)}
-  .q{font-weight:800;font-size:31px;line-height:1.28;color:var(--ink)}
+  .q{font-weight:800;font-size:35px;line-height:1.15;color:var(--ink)}
   .q .w{color:#B9B4AA}
   .q .w.read{color:var(--ink)}
   .q .w.now{color:var(--terra-500);text-decoration:underline;text-decoration-thickness:4px;text-underline-offset:6px}
@@ -154,7 +154,7 @@
         <ellipse id="mouthOpen" cx="165" cy="243" rx="17" ry="13" fill="#7A2F27" opacity="0"/>
         <g id="armUp"><path d="M228 300 L268 245 L254 235 L212 318z" fill="#B5584A"/><circle cx="262" cy="236" r="15" fill="#F2C9A5"/></g>
         <g id="think" opacity="0"><circle cx="270" cy="120" r="7" fill="#fff"/><circle cx="288" cy="96" r="11" fill="#fff"/>
-          <circle cx="304" cy="58" r="22" fill="#fff"/><text x="304" y="68" text-anchor="middle" font-size="28" font-weight="900" fill="#B5584A" font-family="Poppins,sans-serif">?</text></g>
+          <circle cx="304" cy="58" r="22" fill="#fff"/><text x="304" y="68" text-anchor="middle" font-size="28" font-weight="900" fill="#B5584A" font-family="Baloo 2,sans-serif">?</text></g>
       </g>
     </svg>
   </div>
@@ -228,7 +228,7 @@ function popLines(t,t0){
   });
 }
 function drawIntro(t){
-  setFace('intro',`<div>${TL.part?`<span class="ln small" style="margin:0 0 8px;color:var(--terra-500)">${TL.part}</span>`:''}<span class="ln big2">GERÇEK</span><span class="ln big">ANKARALI</span><span class="ln big2">BU TESTİ GEÇER!</span></div>`);
+  setFace('intro',`<div>${TL.part?`<span class="ln small" style="margin:0 0 8px;color:var(--terra-500)">${TL.part}</span>`:''}<span class="ln big2">ANKARA'YI</span><span class="ln big">NE KADAR</span><span class="ln big2">TANIYORSUN?</span></div>`);
   popLines(t,TL.intro.t0);
 }
 function drawOutro(t){
@@ -239,7 +239,7 @@ function drawOutro(t){
 }
 function drawQuestion(q,t){
   setFace('q'+q.index,`<div class="badge">${q.letter}</div>
-    <div class="q" style="font-size:${q.q.length>95?25:q.q.length>75?27:q.q.length>55?29:31}px">${q.q.split(/\s+/).filter(Boolean).map((w,i)=>`<span class="w" data-i="${i}">${w}</span>`).join(' ')}</div>
+    <div class="q" style="font-size:${q.q.length>95?28:q.q.length>75?30:q.q.length>55?32:35}px">${q.q.split(/\s+/).filter(Boolean).map((w,i)=>`<span class="w" data-i="${i}">${w}</span>`).join(' ')}</div>
     <div class="count">${q.index} / ${TL.total}</div>`);
   const k=easeOut((t-q.tQ)/0.35);
   $('face').querySelectorAll('.badge,.q').forEach(el=>{ el.style.opacity=k; el.style.transform=`translateY(${12*(1-k)}px)`; });
