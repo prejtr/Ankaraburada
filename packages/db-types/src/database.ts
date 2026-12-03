@@ -1693,6 +1693,36 @@ isOneToOne: true
 "ab_slugify":
 { Args: { "input": string }; Returns: string
                            },
+"admin_dashboard_counts":
+{ Args: Record<PropertyKey, never>; Returns: Json
+                           },
+"admin_event_editor":
+{ Args: { "p_id": string }; Returns: Json
+                           },
+"admin_list_events":
+{ Args: { "p_limit"?: number,"p_offset"?: number,"p_query"?: string,"p_status"?: Database["public"]['Enums']["content_status"] }; Returns: {
+              "ends_at": string,"id": string,"is_demo": boolean,"place_id": string,"slug": string,"starts_at": string,"status": Database["public"]['Enums']["content_status"],"title": string,"total_count": number
+            }[]
+                           },
+"admin_list_places":
+{ Args: { "p_limit"?: number,"p_offset"?: number,"p_query"?: string,"p_status"?: Database["public"]['Enums']["content_status"] }; Returns: {
+              "business_id": string,"district_id": string,"id": string,"is_demo": boolean,"last_verified_at": string,"name": string,"primary_category_id": string,"slug": string,"status": Database["public"]['Enums']["content_status"],"total_count": number,"updated_at": string
+            }[]
+                           },
+"admin_list_users":
+{ Args: { "p_limit"?: number,"p_offset"?: number,"p_query"?: string }; Returns: {
+              "ban_reason": string,"banned_until": string,"created_at": string,"display_name": string,"email": string,"id": string,"is_banned": boolean,"last_sign_in_at": string,"roles": (string)[],"total_count": number
+            }[]
+                           },
+"admin_place_editor":
+{ Args: { "p_id": string }; Returns: Json
+                           },
+"admin_save_event":
+{ Args: { "p": Json }; Returns: string
+                           },
+"admin_save_place":
+{ Args: { "p": Json }; Returns: string
+                           },
 "admin_set_permission_override":
 { Args: { "p_granted": boolean,"p_permission": string,"p_user": string }; Returns: undefined
                            },
@@ -1723,6 +1753,9 @@ isOneToOne: true
 { Args: { "p_locale"?: string }; Returns: {
               "cover_blurhash": string,"cover_path": string,"district_id": string,"favorited_at": string,"id": string,"is_demo": boolean,"is_free": boolean,"is_open": boolean,"lat": number,"lng": number,"name": string,"primary_category_id": string,"rating_avg": number,"rating_count": number,"short_description": string,"slug": string
             }[]
+                           },
+"get_my_staff_context":
+{ Args: Record<PropertyKey, never>; Returns: Json
                            },
 "get_place_detail":
 { Args: { "p_locale"?: string,"p_slug": string }; Returns: Json

@@ -10,6 +10,8 @@
   --primary: #b5584a;
   --primary-foreground: #ffffff;
   --accent: #d9a441;
+  --success: #2f7d5b;
+  --danger: #b8372b;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -21,6 +23,8 @@
     --muted: #abb6cf;
     --primary: #c97464;
     --accent: #e5bc5e;
+    --success: #4faf85;
+    --danger: #e0675b;
   }
 }
 
@@ -33,6 +37,8 @@
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
   --color-accent: var(--accent);
+  --color-success: var(--success);
+  --color-danger: var(--danger);
   --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-display: 'Fraunces', ui-serif, Georgia, serif;
 }
