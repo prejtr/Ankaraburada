@@ -47,7 +47,20 @@ export const STATUS_LABELS: Record<string, string> = {
   active: 'Aktif',
   paused: 'Duraklatıldı',
   ended: 'Bitti',
+  trialing: 'Deneme',
+  past_due: 'Ek süre (ödeme bekleniyor)',
+  canceled: 'Kapatıldı',
+  expired: 'Süresi doldu',
+  succeeded: 'Ödendi',
+  failed: 'Başarısız',
+  refunded: 'İade edildi',
+  issued: 'Kesildi',
 };
+
+/** Para tutarı (ör. 1.497,00 ₺) */
+export function fmtMoney(amount: number | string, currency = 'TRY') {
+  return new Intl.NumberFormat('tr-TR', { style: 'currency', currency }).format(Number(amount));
+}
 
 /** datetime-local değerini İstanbul saatiyle (Türkiye sabit UTC+3) ISO'ya çevirir. */
 export function fromIstanbulLocal(value: string) {
@@ -68,6 +81,14 @@ const MOD_VERBS: Record<string, string> = {
   ban: 'yasaklandı',
   unban: 'yasağı kaldırıldı',
   deleted: 'silindi',
+  assign: 'başlatıldı',
+  extend: 'uzatıldı',
+  cancel: 'kapatıldı',
+  cancel_at_end: 'dönem sonunda kapanacak',
+  succeeded: 'ödendi olarak işaretlendi',
+  failed: 'başarısız olarak işaretlendi',
+  refunded: 'iade edildi',
+  issued: 'kesildi',
 };
 const MOD_SUBJECTS: Record<string, string> = {
   review: 'Yorum',
@@ -80,6 +101,10 @@ const MOD_SUBJECTS: Record<string, string> = {
   user: 'Kullanıcı',
   account: 'Hesap',
   role: 'Rol',
+  subscription: 'Abonelik',
+  plan_request: 'Paket talebi',
+  payment: 'Ödeme',
+  invoice: 'Fatura',
 };
 export function modActionLabel(code: string): string {
   const [subject, verb] = code.split('.');

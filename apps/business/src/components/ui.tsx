@@ -78,6 +78,14 @@ const badgeTones: Record<string, string> = {
   removed: 'bg-danger/15 text-danger',
   hidden: 'bg-danger/15 text-danger',
   dismissed: 'bg-border text-muted',
+  trialing: 'bg-success/15 text-success',
+  succeeded: 'bg-success/15 text-success',
+  issued: 'bg-success/15 text-success',
+  past_due: 'bg-accent/20 text-foreground',
+  canceled: 'bg-border text-muted',
+  expired: 'bg-border text-muted',
+  refunded: 'bg-border text-muted',
+  failed: 'bg-danger/15 text-danger',
   demo: 'bg-[#4f618d]/15 text-[#4f618d] dark:text-[#abb6cf]',
 };
 

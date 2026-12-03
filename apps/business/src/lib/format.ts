@@ -47,7 +47,18 @@ export const STATUS_LABELS: Record<string, string> = {
   active: 'Aktif',
   paused: 'Duraklatıldı',
   ended: 'Bitti',
+  trialing: 'Deneme',
+  past_due: 'Ek süre (ödeme bekleniyor)',
+  canceled: 'Kapandı',
+  expired: 'Süresi doldu',
+  succeeded: 'Ödendi',
+  failed: 'Başarısız',
+  refunded: 'İade edildi',
 };
+
+export function fmtMoney(amount: number | string, currency = 'TRY') {
+  return new Intl.NumberFormat('tr-TR', { style: 'currency', currency }).format(Number(amount));
+}
 
 /** datetime-local değerini İstanbul saatiyle (Türkiye sabit UTC+3) ISO'ya çevirir. */
 export function fromIstanbulLocal(value: string) {

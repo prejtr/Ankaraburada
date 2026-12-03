@@ -1297,6 +1297,50 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"plan_requests": {
+                  Row: {
+                    "business_id": string,"created_at": string,"id": string,"note": string | null,"plan_id": string,"requested_by": string | null,"review_note": string | null,"reviewed_at": string | null,"reviewed_by": string | null,"status": Database["public"]['Enums']["request_status"],"subscription_id": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "business_id": string,"created_at"?: string,"id"?: string,"note"?: string | null,"plan_id": string,"requested_by"?: string | null,"review_note"?: string | null,"reviewed_at"?: string | null,"reviewed_by"?: string | null,"status"?: Database["public"]['Enums']["request_status"],"subscription_id"?: string | null
+                  }
+                  Update: {
+                    "business_id"?: string,"created_at"?: string,"id"?: string,"note"?: string | null,"plan_id"?: string,"requested_by"?: string | null,"review_note"?: string | null,"reviewed_at"?: string | null,"reviewed_by"?: string | null,"status"?: Database["public"]['Enums']["request_status"],"subscription_id"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "plan_requests_business_id_fkey"
+      columns: ["business_id"]
+isOneToOne: false
+      referencedRelation: "business_accounts"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "plan_requests_plan_id_fkey"
+      columns: ["plan_id"]
+isOneToOne: false
+      referencedRelation: "subscription_plans"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "plan_requests_requested_by_fkey"
+      columns: ["requested_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "plan_requests_reviewed_by_fkey"
+      columns: ["reviewed_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "plan_requests_subscription_id_fkey"
+      columns: ["subscription_id"]
+isOneToOne: false
+      referencedRelation: "business_subscriptions"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"profiles": {
                   Row: {
                     "avatar_path": string | null,"bio": string | null,"created_at": string,"display_name": string,"id": string,"is_deleted": boolean,"updated_at": string
@@ -1713,35 +1757,65 @@ isOneToOne: true
 "ab_slugify":
 { Args: { "input": string }; Returns: string
                            },
+"admin_assign_subscription":
+{ Args: { "p_amount"?: number,"p_business": string,"p_months": number,"p_note"?: string,"p_plan": string,"p_status"?: Database["public"]['Enums']["subscription_status"] }; Returns: string
+                           },
+"admin_cancel_subscription":
+{ Args: { "p_immediate"?: boolean,"p_note"?: string,"p_subscription": string }; Returns: undefined
+                           },
 "admin_dashboard_counts":
 { Args: Record<PropertyKey, never>; Returns: Json
                            },
 "admin_event_editor":
 { Args: { "p_id": string }; Returns: Json
                            },
+"admin_extend_subscription":
+{ Args: { "p_amount"?: number,"p_months": number,"p_note"?: string,"p_subscription": string }; Returns: undefined
+                           },
 "admin_list_events":
 { Args: { "p_limit"?: number,"p_offset"?: number,"p_query"?: string,"p_status"?: Database["public"]['Enums']["content_status"] }; Returns: {
               "ends_at": string,"id": string,"is_demo": boolean,"place_id": string,"slug": string,"starts_at": string,"status": Database["public"]['Enums']["content_status"],"title": string,"total_count": number
             }[]
+                           },
+"admin_list_payments":
+{ Args: { "p_status"?: string }; Returns: Json
                            },
 "admin_list_places":
 { Args: { "p_limit"?: number,"p_offset"?: number,"p_query"?: string,"p_status"?: Database["public"]['Enums']["content_status"] }; Returns: {
               "business_id": string,"district_id": string,"id": string,"is_demo": boolean,"last_verified_at": string,"name": string,"primary_category_id": string,"slug": string,"status": Database["public"]['Enums']["content_status"],"total_count": number,"updated_at": string
             }[]
                            },
+"admin_list_plan_requests":
+{ Args: { "p_status"?: string }; Returns: Json
+                           },
+"admin_list_plans":
+{ Args: Record<PropertyKey, never>; Returns: Json
+                           },
 "admin_list_promotions":
 { Args: { "p_kind"?: string,"p_status"?: string }; Returns: Json
+                           },
+"admin_list_subscriptions":
+{ Args: { "p_status"?: string }; Returns: Json
                            },
 "admin_list_users":
 { Args: { "p_limit"?: number,"p_offset"?: number,"p_query"?: string }; Returns: {
               "ban_reason": string,"banned_until": string,"created_at": string,"display_name": string,"email": string,"id": string,"is_banned": boolean,"last_sign_in_at": string,"roles": (string)[],"total_count": number
             }[]
                            },
+"admin_mark_payment":
+{ Args: { "p_note"?: string,"p_payment": string,"p_reference"?: string,"p_status": Database["public"]['Enums']["payment_status"] }; Returns: undefined
+                           },
 "admin_place_editor":
 { Args: { "p_id": string }; Returns: Json
                            },
 "admin_promotion_editor":
 { Args: { "p_id": string,"p_kind": string }; Returns: Json
+                           },
+"admin_record_invoice":
+{ Args: { "p_invoice_number": string,"p_issued_at"?: string,"p_payment": string }; Returns: string
+                           },
+"admin_review_plan_request":
+{ Args: { "p_decision": string,"p_months"?: number,"p_note"?: string,"p_request": string }; Returns: string
                            },
 "admin_save_ad":
 { Args: { "p": Json }; Returns: string
@@ -1750,6 +1824,9 @@ isOneToOne: true
 { Args: { "p": Json }; Returns: string
                            },
 "admin_save_place":
+{ Args: { "p": Json }; Returns: string
+                           },
+"admin_save_plan":
 { Args: { "p": Json }; Returns: string
                            },
 "admin_save_sponsorship":
@@ -1767,8 +1844,14 @@ isOneToOne: true
 "business_add_photo":
 { Args: { "p_caption"?: string,"p_path": string,"p_place": string }; Returns: string
                            },
+"business_billing":
+{ Args: { "p_business": string }; Returns: Json
+                           },
 "business_cancel_edit_request":
 { Args: { "p_id": string }; Returns: undefined
+                           },
+"business_cancel_plan_request":
+{ Args: { "p_request": string }; Returns: undefined
                            },
 "business_dashboard":
 { Args: { "p_business": string }; Returns: Json
@@ -1798,6 +1881,9 @@ isOneToOne: true
 "business_request_edit":
 { Args: { "p_changes": Json,"p_place": string }; Returns: string
                            },
+"business_request_plan":
+{ Args: { "p_business": string,"p_note"?: string,"p_plan": string }; Returns: string
+                           },
 "business_save_campaign":
 { Args: { "p": Json }; Returns: string
                            },
@@ -1808,6 +1894,9 @@ isOneToOne: true
 { Args: { "p_business": string,"p_limit"?: number,"p_query": string }; Returns: {
               "address": string,"district": string,"id": string,"is_claimed": boolean,"my_claim_status": Database["public"]['Enums']["request_status"],"name": string,"slug": string
             }[]
+                           },
+"business_set_cancel_at_period_end":
+{ Args: { "p_business": string,"p_cancel": boolean }; Returns: undefined
                            },
 "business_set_member_role":
 { Args: { "p_business": string,"p_role": Database["public"]['Enums']["business_member_role"],"p_user": string }; Returns: undefined

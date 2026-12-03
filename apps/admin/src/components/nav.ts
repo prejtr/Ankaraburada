@@ -66,7 +66,23 @@ export const NAV: { title: string; items: NavItem[] }[] = [
   },
   {
     title: 'Gelir',
-    items: [{ href: '/ads', label: 'Reklam ve sponsorluk', permission: 'ads.manage' }],
+    items: [
+      { href: '/ads', label: 'Reklam ve sponsorluk', permission: 'ads.manage' },
+      {
+        href: '/billing/requests',
+        label: 'Paket talepleri',
+        permission: 'billing.manage',
+        countKey: 'pending_plan_requests',
+      },
+      { href: '/billing/subscriptions', label: 'Abonelikler', permission: 'billing.manage' },
+      {
+        href: '/billing/payments',
+        label: 'Ödemeler',
+        permission: 'billing.manage',
+        countKey: 'pending_payments',
+      },
+      { href: '/billing/plans', label: 'Paketler', permission: 'billing.manage' },
+    ],
   },
   {
     title: 'Yönetim',
