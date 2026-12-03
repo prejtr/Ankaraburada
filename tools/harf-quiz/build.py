@@ -5,6 +5,7 @@ Kullanım:
   python3 build.py                     # sorular.txt, 5 sn geri sayım, tüm sorular
   python3 build.py --sure 3            # 3 sn geri sayım
   python3 build.py --aralik 1-14       # yalnızca 1-14. sorular (çok bölümlü seri için)
+  python3 build.py --motor elevenlabs --ses <voice_id>   # ElevenLabs seslendirmesi
   python3 build.py --sadece-ses        # MP4 üretmeden ses + zaman çizelgesi (önizleme için)
 
 Çıktı: build/harf-quiz.mp4 (1080x1920, 30 fps, H.264 + AAC — Instagram Reels uyumlu)
@@ -63,11 +64,27 @@ def find_voice(arg):
     sys.exit('Türkçe Piper sesi bulunamadı. voices/ klasörüne tr_TR-dfki-medium.onnx(+.json) koyun '
              'veya --ses ile yol verin.')
 
-def tts(text, voice, rate):
-    """Metni seslendirir, baş/son sessizliği kırpılmış 44.1 kHz mono float dizi döner (önbellekli)."""
+def _load_wav(path):
+    with wave.open(str(path)) as w:
+        return np.frombuffer(w.readframes(w.getnframes()), dtype=np.int16).astype(np.float32) / 32768
+
+
+def _trim(x, starts=None):
+    """Baş/son sessizliği kırpar; kelime zamanlarını da aynı miktarda kaydırır."""
+    idx = np.where(np.abs(x) > 0.02)[0]
+    off = 0
+    if len(idx):
+        off = max(0, idx[0] - int(0.02 * SR))
+        x = x[off: idx[-1] + int(0.06 * SR)]
+    peak = np.max(np.abs(x)) or 1
+    if starts is not None:
+        starts = [max(0.0, s - off / SR) for s in starts]
+    return x * (0.8 / peak), starts
+
+
+def tts_piper(text, voice, rate):
     key = hashlib.sha1(f'{voice.name}|{rate}|{text}'.encode()).hexdigest()[:16]
-    cache = BUILD / 'tts'
-    cache.mkdir(parents=True, exist_ok=True)
+    cache = BUILD / 'tts'; cache.mkdir(parents=True, exist_ok=True)
     raw, wav = cache / f'{key}.raw.wav', cache / f'{key}.wav'
     if not wav.exists():
         subprocess.run([sys.executable, '-m', 'piper', '-m', str(voice), '-f', str(raw),
@@ -75,14 +92,39 @@ def tts(text, voice, rate):
                        input=text.encode('utf-8'), check=True, capture_output=True)
         subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(raw), '-ac', '1', '-ar', str(SR), str(wav)], check=True)
         raw.unlink()
-    with wave.open(str(wav)) as w:
-        x = np.frombuffer(w.readframes(w.getnframes()), dtype=np.int16).astype(np.float32) / 32768
-    env = np.abs(x)
-    idx = np.where(env > 0.02)[0]
-    if len(idx):
-        x = x[max(0, idx[0] - int(0.02 * SR)): idx[-1] + int(0.06 * SR)]
-    peak = np.max(np.abs(x)) or 1
-    return x * (0.8 / peak)
+    return _trim(_load_wav(wav))[0], None
+
+
+def tts_elevenlabs(text, voice_id, model, rate):
+    """ElevenLabs: ses + karakter zamanlamaları. Kelime başlangıçlarını gerçek hizalamadan çıkarır."""
+    import base64, urllib.request
+    key = hashlib.sha1(f'el|{voice_id}|{model}|{rate}|{text}'.encode()).hexdigest()[:16]
+    cache = BUILD / 'tts'; cache.mkdir(parents=True, exist_ok=True)
+    mp3, js, wav = cache / f'{key}.mp3', cache / f'{key}.json', cache / f'{key}.wav'
+    if not wav.exists():
+        body = json.dumps(dict(text=text, model_id=model, language_code='tr',
+                               voice_settings=dict(stability=0.5, similarity_boost=0.75, style=0.35, speed=rate))).encode()
+        req = urllib.request.Request(
+            f'https://api.elevenlabs.io/v1/text-to-speech/{voice_id}/with-timestamps?output_format=mp3_44100_128',
+            data=body, method='POST',
+            # Anahtar: ELEVENLABS_API_KEY değişkeni ya da ortamın ağ sırrı (proxy bu başlığı gerçek anahtarla değiştirir)
+            headers={'Content-Type': 'application/json', 'xi-api-key': os.environ.get('ELEVENLABS_API_KEY', 'placeholder')})
+        try:
+            with urllib.request.urlopen(req, timeout=120) as r:
+                res = json.load(r)
+        except urllib.error.HTTPError as e:
+            sys.exit(f'ElevenLabs hatası {e.code}: {e.read().decode(errors="replace")[:400]}')
+        mp3.write_bytes(base64.b64decode(res['audio_base64']))
+        js.write_text(json.dumps(res.get('alignment') or {}, ensure_ascii=False))
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(mp3), '-ac', '1', '-ar', str(SR), str(wav)], check=True)
+    al = json.loads(js.read_text())
+    chars, st = al.get('characters', []), al.get('character_start_times_seconds', [])
+    starts, prev_space = [], True
+    for c, t0 in zip(chars, st):
+        if not c.isspace() and prev_space:
+            starts.append(t0)
+        prev_space = c.isspace()
+    return _trim(_load_wav(wav), starts if starts else None)
 
 
 def word_times(text, start, dur):
@@ -140,7 +182,9 @@ def main():
     ap.add_argument('--sorular', default=str(HERE / 'sorular.txt'))
     ap.add_argument('--sure', type=int, choices=[3, 5], default=5, help='cevaplama süresi (sn)')
     ap.add_argument('--aralik', default='', help='örn. 1-14 (bölümlü seri)')
-    ap.add_argument('--ses', default='', help='Piper .onnx ses dosyası')
+    ap.add_argument('--motor', choices=['piper', 'elevenlabs'], default='piper', help='seslendirme motoru')
+    ap.add_argument('--ses', default='', help='Piper: .onnx dosyası · ElevenLabs: voice_id')
+    ap.add_argument('--model', default='eleven_multilingual_v2', help='ElevenLabs modeli')
     ap.add_argument('--hiz', type=float, default=1.05, help='konuşma hızı (1.0 = normal)')
     ap.add_argument('--cikti', default=str(BUILD / 'harf-quiz.mp4'))
     ap.add_argument('--isci', type=int, default=4, help='paralel render sayısı')
@@ -155,13 +199,21 @@ def main():
     if a.aralik:
         lo, hi = (int(x) for x in a.aralik.split('-'))
     sel = list(range(lo - 1, hi))
-    voice = find_voice(a.ses)
+    if a.motor == 'elevenlabs':
+        if not a.ses:
+            sys.exit('ElevenLabs için --ses <voice_id> verin (ElevenLabs > Voices > ID).')
+        speak_fn = lambda text: tts_elevenlabs(text, a.ses, a.model, a.hiz)
+    else:
+        voice = find_voice(a.ses)
+        speak_fn = lambda text: tts_piper(text, voice, a.hiz)
     D = a.sure
 
     clips = []        # (başlangıç sn, sinyal, konuşma mı)
+    last_words = [None]
     def say(text, at):
-        x = tts(text, voice, a.hiz)
+        x, starts = speak_fn(text)
         clips.append((at, x, True))
+        last_words[0] = starts
         return len(x) / SR
     def fx(sig, at):
         clips.append((at, sig, False))
@@ -179,7 +231,10 @@ def main():
         s0 = t + Q_LEAD
         d = say(it['q'], s0)
         q['sQ'] = [round(s0, 3), round(s0 + d, 3)]
-        q['words'] = word_times(it['q'], s0, d)
+        real = last_words[0]
+        nw = len(it['q'].split())
+        q['words'] = ([round(s0 + x, 3) for x in real] if real and len(real) == nw
+                      else word_times(it['q'], s0, d))
         tcd = s0 + d + GAP_BEFORE_CD
         q['tCd'], q['tEnd'] = round(tcd, 3), round(tcd + D, 3)
         n = int(round(D / TICK_EVERY))

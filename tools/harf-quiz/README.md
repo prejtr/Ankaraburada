@@ -28,3 +28,11 @@ HARF | Soru metni | CEVAP | kısa açıklama | görsel (isteğe bağlı)
 Görsel, bu klasöre göre yerel bir yol (`gorseller/atakule.jpg`) veya bir adres olabilir.
 
 `index.html` önizleme sayfasıdır (son üretilen sesle birlikte oynar); video dosyası `render.js` ile kare kare çizilir.
+
+## ElevenLabs seslendirmesi
+Anahtar, bulut ortamında `api.elevenlabs.io` için `xi-api-key` başlıklı ağ sırrı olarak ya da
+`ELEVENLABS_API_KEY` ortam değişkeniyle verilir. Ardından:
+```bash
+python3 build.py --motor elevenlabs --ses <voice_id>
+```
+ElevenLabs karakter zamanlamalarını da döndürdüğü için kelime vurgusu seslendirmeyle birebir eşleşir.
