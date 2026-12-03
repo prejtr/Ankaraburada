@@ -59,12 +59,24 @@ type Paths<T> = T extends string
 /** "home.featured" gibi tipli anahtar */
 export type MessageKey = Paths<Messages>;
 
-/** Basit, bağımlılıksız çeviri fonksiyonu (sunucu bileşenleri ve testler için). */
-export function translate(locale: Locale, key: MessageKey): string {
+export type TranslateParams = Record<string, string | number>;
+
+/**
+ * Basit, bağımlılıksız çeviri fonksiyonu. `{ad}` biçimindeki yer tutucular
+ * `params` ile doldurulur; eksik parametre olduğu gibi bırakılır.
+ */
+export function translate(locale: Locale, key: MessageKey, params?: TranslateParams): string {
   const parts = (key as string).split('.');
   let node: unknown = resources[locale];
   for (const p of parts) node = (node as Record<string, unknown> | undefined)?.[p];
-  if (typeof node === 'string') return node;
-  if (locale !== DEFAULT_LOCALE) return translate(DEFAULT_LOCALE, key);
+  if (typeof node === 'string') return interpolate(node, params);
+  if (locale !== DEFAULT_LOCALE) return translate(DEFAULT_LOCALE, key, params);
   return key as string;
+}
+
+function interpolate(text: string, params?: TranslateParams): string {
+  if (!params) return text;
+  return text.replace(/\{(\w+)\}/g, (match, name: string) =>
+    name in params ? String(params[name]) : match,
+  );
 }

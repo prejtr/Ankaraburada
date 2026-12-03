@@ -13,3 +13,5 @@ export * from './section-header';
 export * from './skeleton';
 export * from './state-views';
 export * from './text';
+export * from './event-card';
+export * from './top-bar';

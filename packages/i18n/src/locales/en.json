@@ -14,7 +14,11 @@
     "sponsored": "Sponsored",
     "demoContent": "Demo content",
     "machineTranslated": "Machine translated",
-    "filter": "Filter"
+    "filter": "Filter",
+    "back": "Back",
+    "all": "All",
+    "clear": "Clear",
+    "close": "Close"
   },
   "tabs": {
     "explore": "Explore",
@@ -29,7 +33,14 @@
     "weekend": "Weekend picks",
     "upcomingEvents": "Upcoming events",
     "popular": "Popular places",
-    "newlyAdded": "Newly added"
+    "newlyAdded": "Newly added",
+    "greeting": "Discover Ankara",
+    "categories": "Categories",
+    "openToday": "Open right now",
+    "kids": "With kids",
+    "sponsoredNote": "Paid promotion",
+    "emptyTitle": "No content yet",
+    "emptyMessage": "Places will appear here as they are published."
   },
   "place": {
     "address": "Address",
@@ -53,6 +64,34 @@
     "generic": "Something went wrong. Please try again.",
     "network": "No internet connection.",
     "notAuthorized": "You are not allowed to do this.",
-    "notFound": "We couldn't find what you were looking for."
+    "notFound": "We couldn't find what you were looking for.",
+    "notConfigured": "Server connection is not configured (Supabase URL and key in .env)."
+  },
+  "categories": {
+    "title": "Categories",
+    "allDistricts": "All districts",
+    "district": "District",
+    "sortRecommended": "Recommended",
+    "sortRating": "Top rated",
+    "sortNewest": "Newest",
+    "emptyTitle": "No places match these filters",
+    "emptyMessage": "Try changing the filters.",
+    "notFound": "Category not found"
+  },
+  "search": {
+    "title": "Search",
+    "hint": "Type a place name, category or neighbourhood.",
+    "noResultsTitle": "No results",
+    "noResultsMessage": "Try another word or remove filters.",
+    "browseCategories": "Browse categories",
+    "resultsFor": "Results"
+  },
+  "events": {
+    "free": "Free",
+    "fromPrice": "From {price}"
+  },
+  "dev": {
+    "comingSoonTitle": "This screen is under construction",
+    "comingSoonPhase": "Coming in phase {phase}."
   }
 }

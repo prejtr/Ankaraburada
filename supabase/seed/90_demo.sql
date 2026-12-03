@@ -105,5 +105,24 @@ begin
   insert into public.curated_list_items (list_id, place_id, sort_order)
   select l.id, x.pid, x.ord from public.curated_lists l, (values (p2, 1), (p3, 2), (p6, 3)) as x(pid, ord)
   where l.slug = 'demo-hafta-sonu';
+
+  insert into public.curated_lists (slug, status, is_demo) values ('demo-one-cikanlar', 'published', true);
+  insert into public.curated_list_translations (list_id, locale, title)
+  select id, 'tr', 'Demo: Öne çıkanlar' from public.curated_lists where slug = 'demo-one-cikanlar'
+  union all
+  select id, 'en', 'Demo: Featured' from public.curated_lists where slug = 'demo-one-cikanlar';
+  insert into public.curated_list_items (list_id, place_id, sort_order)
+  select l.id, x.pid, x.ord from public.curated_lists l, (values (p1, 1), (p4, 2), (p2, 3)) as x(pid, ord)
+  where l.slug = 'demo-one-cikanlar';
+
+  -- Ana sayfa bölümlerini demo listelere bağla (canlıda admin panelinden yapılır)
+  update public.home_sections set curated_list_id = (select id from public.curated_lists where slug = 'demo-one-cikanlar')
+  where key = 'featured';
+  update public.home_sections set curated_list_id = (select id from public.curated_lists where slug = 'demo-hafta-sonu')
+  where key = 'weekend';
+
+  -- Demo sponsorlu yerleşim (ödeme kaydı yok; yalnızca arayüzde "Sponsorlu" etiketini görmek için)
+  insert into public.sponsored_places (place_id, scope, starts_at, ends_at, priority, status)
+  values (p4, 'home', now() - interval '1 day', now() + interval '365 days', 1, 'active');
 end;
 $$;

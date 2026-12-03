@@ -7,6 +7,7 @@ import Animated, {
   withRepeat,
   withTiming,
 } from 'react-native-reanimated';
+import { useI18n } from '@/i18n';
 import { radius as r, spacing, useAppTheme } from '@/theme';
 
 export function Skeleton({
@@ -42,8 +43,9 @@ export function Skeleton({
 
 /** Kutucuk kart yüklenirken */
 export function PlaceCardSkeleton() {
+  const { t } = useI18n();
   return (
-    <View style={{ width: 220, gap: spacing[2] }} accessibilityLabel="Yükleniyor">
+    <View style={{ width: 220, gap: spacing[2] }} accessibilityLabel={t('common.loading')}>
       <Skeleton height={150} radius={r.lg} />
       <Skeleton width="70%" height={16} />
       <Skeleton width="45%" height={12} />

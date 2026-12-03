@@ -72,16 +72,18 @@ erDiagram
 
 ## Önemli RPC'ler
 
-| Fonksiyon                                                                 | Kim             | Ne yapar                                                                                                        |
-| ------------------------------------------------------------------------- | --------------- | --------------------------------------------------------------------------------------------------------------- |
-| `search_places(...)`                                                      | herkes          | Metin (Türkçe duyarsız), kategori (sanal dahil), ilçe, etiket, ücretsiz, şu an açık, yakınlık; dil geri düşmeli |
-| `is_place_open(place, at)`                                                | herkes          | Europe/Istanbul saatine göre; gece yarısı taşması ve tatil istisnaları; bilgi yoksa `null`                      |
-| `get_ads`, `get_sponsored_places`                                         | herkes          | Reklam/sponsorluk sunumu                                                                                        |
-| `create_business_account`                                                 | kullanıcı       | İşletme açar, owner yapar, `business` rolü verir                                                                |
-| `review_claim`, `review_edit_request`, `review_suggestion`                | izinli personel | Başvuru/talep sonuçlandırma + bildirim + log                                                                    |
-| `moderate_review`, `moderate_photo`, `moderate_campaign`, `handle_report` | izinli personel | Moderasyon + log                                                                                                |
-| `moderate_ban_user`, `moderate_unban_user`                                | `users.ban`     | Moderatör yalnızca sıradan kullanıcıları yasaklar                                                               |
-| `admin_set_role`, `admin_set_permission_override`                         | admin           | Rol ve kişi bazlı izin yönetimi (audit'li)                                                                      |
+| Fonksiyon                                                                 | Kim             | Ne yapar                                                                                                                                                   |
+| ------------------------------------------------------------------------- | --------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `search_places(...)`                                                      | herkes          | Metin (Türkçe duyarsız), kategori (sanal dahil), ilçe, etiket, ücretsiz, şu an açık, yakınlık; dil geri düşmeli; onaylı kapak fotoğrafı yolunu da döndürür |
+| `get_home_feed(locale)`                                                   | herkes          | Ana sayfa bölümleri (`home_sections` sırasıyla) tek JSON olarak; boş bölümler dönmez, `ad_slot` Aşama 9'da etkinleşir                                      |
+| `place_cards(ids[], locale)`                                              | herkes          | Mekan id listesini sırasını koruyarak kart verisine çevirir (en fazla 100)                                                                                 |
+| `is_place_open(place, at)`                                                | herkes          | Europe/Istanbul saatine göre; gece yarısı taşması ve tatil istisnaları; bilgi yoksa `null`                                                                 |
+| `get_ads`, `get_sponsored_places`                                         | herkes          | Reklam/sponsorluk sunumu                                                                                                                                   |
+| `create_business_account`                                                 | kullanıcı       | İşletme açar, owner yapar, `business` rolü verir                                                                                                           |
+| `review_claim`, `review_edit_request`, `review_suggestion`                | izinli personel | Başvuru/talep sonuçlandırma + bildirim + log                                                                                                               |
+| `moderate_review`, `moderate_photo`, `moderate_campaign`, `handle_report` | izinli personel | Moderasyon + log                                                                                                                                           |
+| `moderate_ban_user`, `moderate_unban_user`                                | `users.ban`     | Moderatör yalnızca sıradan kullanıcıları yasaklar                                                                                                          |
+| `admin_set_role`, `admin_set_permission_override`                         | admin           | Rol ve kişi bazlı izin yönetimi (audit'li)                                                                                                                 |
 
 ## Zamanlanmış işler (pg_cron)
 

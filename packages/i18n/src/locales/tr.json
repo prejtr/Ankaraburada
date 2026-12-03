@@ -14,7 +14,11 @@
     "sponsored": "Sponsorlu",
     "demoContent": "Demo içerik",
     "machineTranslated": "Otomatik çevrilmiştir",
-    "filter": "Filtrele"
+    "filter": "Filtrele",
+    "back": "Geri",
+    "all": "Tümü",
+    "clear": "Temizle",
+    "close": "Kapat"
   },
   "tabs": {
     "explore": "Keşfet",
@@ -29,7 +33,14 @@
     "weekend": "Hafta sonu önerileri",
     "upcomingEvents": "Yaklaşan etkinlikler",
     "popular": "Popüler yerler",
-    "newlyAdded": "Yeni eklenenler"
+    "newlyAdded": "Yeni eklenenler",
+    "greeting": "Ankara'yı keşfet",
+    "categories": "Kategoriler",
+    "openToday": "Şu an açık olanlar",
+    "kids": "Çocuklarla",
+    "sponsoredNote": "Ücretli tanıtım",
+    "emptyTitle": "Henüz içerik yok",
+    "emptyMessage": "Mekanlar yayımlandıkça burada görünecek."
   },
   "place": {
     "address": "Adres",
@@ -53,6 +64,34 @@
     "generic": "Bir şeyler ters gitti. Lütfen tekrar deneyin.",
     "network": "İnternet bağlantısı yok.",
     "notAuthorized": "Bu işlem için yetkiniz yok.",
-    "notFound": "Aradığınız içerik bulunamadı."
+    "notFound": "Aradığınız içerik bulunamadı.",
+    "notConfigured": "Sunucu bağlantısı yapılandırılmamış (.env dosyasındaki Supabase adresi ve anahtarı)."
+  },
+  "categories": {
+    "title": "Kategoriler",
+    "allDistricts": "Tüm ilçeler",
+    "district": "İlçe",
+    "sortRecommended": "Önerilen",
+    "sortRating": "En yüksek puan",
+    "sortNewest": "En yeni",
+    "emptyTitle": "Bu filtrelerle mekan yok",
+    "emptyMessage": "Filtreleri değiştirmeyi deneyin.",
+    "notFound": "Kategori bulunamadı"
+  },
+  "search": {
+    "title": "Arama",
+    "hint": "Mekan adı, kategori veya semt yazın.",
+    "noResultsTitle": "Sonuç bulunamadı",
+    "noResultsMessage": "Farklı bir kelime deneyin veya filtreleri kaldırın.",
+    "browseCategories": "Kategorilere göz at",
+    "resultsFor": "Sonuçlar"
+  },
+  "events": {
+    "free": "Ücretsiz",
+    "fromPrice": "{price} başlayan"
+  },
+  "dev": {
+    "comingSoonTitle": "Bu ekran yapım aşamasında",
+    "comingSoonPhase": "Aşama {phase} ile gelecek."
   }
 }

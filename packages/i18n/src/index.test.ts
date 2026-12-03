@@ -38,3 +38,13 @@ describe('i18n', () => {
     expect(translate('en', 'tabs.explore')).toBe('Explore');
   });
 });
+
+describe('translate parametreleri', () => {
+  it('yer tutucuları doldurur', () => {
+    expect(translate('tr', 'dev.comingSoonPhase', { phase: 5 })).toBe('Aşama 5 ile gelecek.');
+    expect(translate('en', 'events.fromPrice', { price: '₺100' })).toBe('From ₺100');
+  });
+  it('eksik parametreyi olduğu gibi bırakır', () => {
+    expect(translate('tr', 'dev.comingSoonPhase')).toBe('Aşama {phase} ile gelecek.');
+  });
+});

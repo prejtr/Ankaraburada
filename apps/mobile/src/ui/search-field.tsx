@@ -1,4 +1,4 @@
-import { Pressable, StyleSheet, TextInput, View } from 'react-native';
+import { Platform, Pressable, StyleSheet, TextInput, View } from 'react-native';
 import { useI18n } from '@/i18n';
 import { elevation, minTouchTarget, radius, spacing, typography, useAppTheme } from '@/theme';
 import { Icon } from './icon';
@@ -57,7 +57,7 @@ export function SearchField({
           autoCorrect={false}
           autoFocus={autoFocus}
           accessibilityRole="search"
-          style={[styles.flex, typography.body, { color: colors.text }]}
+          style={[styles.flex, styles.input, typography.body, { color: colors.text }]}
         />
       )}
       {onPressFilter ? (
@@ -87,6 +87,9 @@ const styles = StyleSheet.create({
     borderWidth: 1,
   },
   flex: { flex: 1, justifyContent: 'center', minHeight: minTouchTarget },
+  // Web: tarayıcının odak çerçevesi yerine kapsayıcı çerçeve kullanılır
+  input: Platform.select({ web: { outlineWidth: 0, outlineStyle: 'none' } as object, default: {} }),
+
   filter: {
     width: 38,
     height: 38,
