@@ -3,3 +3,4 @@ packages/db-types/src/database.ts
 supabase/**/*.sql
 **/.next
 **/.expo
+**/next-env.d.ts

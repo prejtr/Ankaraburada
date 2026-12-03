@@ -13,7 +13,8 @@
     "closed": "Closed",
     "sponsored": "Sponsored",
     "demoContent": "Demo content",
-    "machineTranslated": "Machine translated"
+    "machineTranslated": "Machine translated",
+    "filter": "Filter"
   },
   "tabs": {
     "explore": "Explore",

@@ -125,12 +125,74 @@ export const radius = {
   pill: 999,
 } as const;
 
+/**
+ * Yazı tipleri. React Native'de özel fontlarda `fontWeight` güvenilir çalışmadığı
+ * (özellikle Android) için her ağırlık ayrı bir aile adıyla yüklenir.
+ * Mobil: @expo-google-fonts, Web: @fontsource (self-host).
+ */
 export const fontFamily = {
-  /** Arayüz metinleri – Türkçe glif desteği tam */
-  sans: 'PlusJakartaSans',
-  /** Editoryal başlıklar */
-  display: 'Fraunces',
+  sans: {
+    regular: 'PlusJakartaSans_400Regular',
+    medium: 'PlusJakartaSans_500Medium',
+    semibold: 'PlusJakartaSans_600SemiBold',
+    bold: 'PlusJakartaSans_700Bold',
+    extrabold: 'PlusJakartaSans_800ExtraBold',
+  },
+  display: {
+    semibold: 'Fraunces_600SemiBold',
+    bold: 'Fraunces_700Bold',
+  },
 } as const;
+
+/** Tipografi ölçeği: [aile, boyut, satır yüksekliği, harf aralığı] */
+export const typography = {
+  display: {
+    fontFamily: fontFamily.display.bold,
+    fontSize: 34,
+    lineHeight: 40,
+    letterSpacing: -0.5,
+  },
+  title1: {
+    fontFamily: fontFamily.display.semibold,
+    fontSize: 28,
+    lineHeight: 34,
+    letterSpacing: -0.3,
+  },
+  title2: { fontFamily: fontFamily.sans.bold, fontSize: 22, lineHeight: 28, letterSpacing: -0.2 },
+  title3: { fontFamily: fontFamily.sans.bold, fontSize: 18, lineHeight: 24, letterSpacing: -0.1 },
+  body: { fontFamily: fontFamily.sans.regular, fontSize: 16, lineHeight: 24, letterSpacing: 0 },
+  bodyStrong: {
+    fontFamily: fontFamily.sans.semibold,
+    fontSize: 16,
+    lineHeight: 24,
+    letterSpacing: 0,
+  },
+  callout: { fontFamily: fontFamily.sans.medium, fontSize: 14, lineHeight: 20, letterSpacing: 0 },
+  caption: { fontFamily: fontFamily.sans.medium, fontSize: 12, lineHeight: 16, letterSpacing: 0.1 },
+  label: { fontFamily: fontFamily.sans.bold, fontSize: 11, lineHeight: 14, letterSpacing: 0.6 },
+} as const;
+export type TypographyVariant = keyof typeof typography;
+
+/** Gölgeler (iOS shadow* + Android elevation) */
+export const elevation = {
+  card: {
+    shadowColor: '#14213D',
+    shadowOpacity: 0.08,
+    shadowRadius: 12,
+    shadowOffset: { width: 0, height: 4 },
+    elevation: 3,
+  },
+  floating: {
+    shadowColor: '#14213D',
+    shadowOpacity: 0.16,
+    shadowRadius: 20,
+    shadowOffset: { width: 0, height: 8 },
+    elevation: 8,
+  },
+} as const;
+
+/** Animasyon süreleri (ms) */
+export const motion = { fast: 120, normal: 220, slow: 360 } as const;
 
 export const fontSize = {
   xs: 12,

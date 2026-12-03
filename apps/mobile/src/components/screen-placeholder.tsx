@@ -1,6 +1,7 @@
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { fontSize, radius, spacing, useAppTheme } from '@/theme';
+import { radius, spacing, useAppTheme } from '@/theme';
+import { LogoMark, Text } from '@/ui';
 
 /**
  * Henüz geliştirilmemiş ekranlar için açıkça işaretlenmiş yer tutucu.
@@ -10,11 +11,12 @@ export function ScreenPlaceholder({ title, phase }: { title: string; phase: numb
   const { colors } = useAppTheme();
   return (
     <SafeAreaView style={[styles.root, { backgroundColor: colors.background }]}>
-      <Text style={[styles.title, { color: colors.text }]}>{title}</Text>
+      <LogoMark size={56} />
+      <Text variant="title1">{title}</Text>
       <View
         style={[styles.badge, { backgroundColor: colors.surfaceMuted, borderColor: colors.border }]}
       >
-        <Text style={{ color: colors.textMuted, fontSize: fontSize.sm }}>
+        <Text variant="callout" tone="textMuted">
           Geliştirme aşamasında · Aşama {phase}
         </Text>
       </View>
@@ -30,7 +32,6 @@ const styles = StyleSheet.create({
     gap: spacing[3],
     padding: spacing[6],
   },
-  title: { fontSize: fontSize['2xl'], fontWeight: '700' },
   badge: {
     paddingHorizontal: spacing[3],
     paddingVertical: spacing[1],

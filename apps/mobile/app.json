@@ -8,7 +8,7 @@
     "scheme": "ankaraburada",
     "userInterfaceStyle": "automatic",
     "ios": {
-      "icon": "./assets/expo.icon",
+      "icon": "./assets/images/icon.png",
       "bundleIdentifier": "com.ankaraburada.app",
       "supportsTablet": false,
       "infoPlist": {
@@ -37,7 +37,7 @@
         {
           "backgroundColor": "#F4EFE6",
           "image": "./assets/images/splash-icon.png",
-          "imageWidth": 76,
+          "imageWidth": 120,
           "dark": {
             "backgroundColor": "#0B1326"
           }
