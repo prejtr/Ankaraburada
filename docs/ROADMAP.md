@@ -8,7 +8,7 @@
 | 4   | Ana sayfa ve kategoriler                               | ✅ Tamamlandı (gerçek veri: yerel Supabase)                  |
 | 5   | Mekan detayları ve harita                              | ✅ Tamamlandı (harita yalnızca iOS/Android'de; web'de liste) |
 | 6   | Kullanıcı hesapları ve favoriler                       | ✅ Tamamlandı (e-posta ile; Google/Apple girişi kapalı)      |
-| 7   | Admin ve moderatör paneli                              | ⏳                                                           |
+| 7   | Admin ve moderatör paneli                              | ✅ Tamamlandı (yerel; Vercel yayını hesap bekliyor)          |
 | 8   | İşletme paneli                                         | ⏳                                                           |
 | 9   | Sponsorlu mekan ve reklam sistemi (istemci + ad-track) | ⏳ (veritabanı hazır)                                        |
 | 10  | Abonelik ve ödeme entegrasyonu                         | ⏳ — gerçek sağlayıcı ayrı onay gerektirir                   |
@@ -22,6 +22,10 @@
 - **E-posta doğrulama** yerelde kapalı; canlı Supabase projesinde açılmalı ve SMTP (ör. kurumsal alan adı) ayarlanmalı.
 - **Koşullar ve KVKK aydınlatma metni TASLAKTIR** (uygulamada "Taslak" bandıyla gösterilir). Şirket unvanı, adres, VERBİS, yurtdışı aktarım bilgileri hukukçu tarafından doldurulmalı.
 - Hesap silindiğinde veritabanındaki kişisel veriler (profil, favoriler, yorumlar, bildirimler) silinir; kullanıcının yüklediği dosyaların Storage'dan temizlenmesi fotoğraf yükleme ile birlikte (Aşama 7–8) eklenecek. İşletme sahibi hesabını silemez, önce sahipliği devretmelidir.
+- **Yönetim paneli (Aşama 7):** özet; mekan ve etkinlik ekleme/düzenleme/yayımlama/arşivleme (TR/EN içerik, makine çevirisi işareti, haftalık saatler, etiket/olanak, kaynak ve doğrulama kaydı); yorum, şikayet, fotoğraf, mekan önerisi, sahiplik başvurusu, düzenleme talebi ve kampanya kuyrukları; kullanıcı yasaklama ve rol verme; ana sayfa düzeni ve küratörlü listeler; değişmez işlem kayıtları. Her işlem veritabanında izinle denetlenir (RLS + `admin_*` RPC'leri); panel yalnızca publishable anahtar kullanır, gizli anahtar tanımlanırsa açılmaz.
+- Panel yalnızca Türkçedir. İlk yönetici hesabı `supabase/scripts/grant-admin.sql` ile atanır (`psql -v email=... -f`).
+- Panelden fotoğraf yükleme arayüzü henüz yok (moderasyon var; yükleme Aşama 8'de işletme paneliyle). Küratörlü listeler temel düzeyde (sürükle-bırak yok, sıra numarasıyla).
+- Panel Vercel'e henüz yayımlanmadı; kullanıcının Vercel hesabı ve canlı Supabase projesi gerekir.
 - Fotoğraf yükleme (yorumla birlikte) henüz yok. Reklam yerleşimleri (ad_slot) Aşama 9'da.
 - Harita (react-native-maps) gerçek cihazda/simülatörde henüz denenmedi; bu ortamda yalnızca web önizlemesi çalıştırılabildi. Android yayın derlemesi için Google Maps API anahtarı gerekir (Aşama 12).
 - Paylaşım bağlantısı şimdilik `ankaraburada://` uygulama şemasını kullanır; alan adı alınınca evrensel bağlantıya (https) geçilecek.
@@ -42,9 +46,9 @@
 
 | Katman           | Araç                       | Durum                                                                                                            |
 | ---------------- | -------------------------- | ---------------------------------------------------------------------------------------------------------------- |
-| Veritabanı / RLS | pgTAP (`supabase test db`) | ✅ 120 test                                                                                                      |
-| Ortak paketler   | Vitest                     | ✅ 24 test                                                                                                       |
+| Veritabanı / RLS | pgTAP (`supabase test db`) | ✅ 140 test                                                                                                      |
+| Ortak paketler   | Vitest                     | ✅ 24 test (+ panel 18 test)                                                                                     |
 | Mobil bileşen    | jest-expo + RNTL           | ✅ 43 test                                                                                                       |
 | Mobil uçtan uca  | Playwright (web önizleme)  | ✅ kayıt → favori → yorum → bildirim → hesap silme (`apps/mobile/e2e/web-account.cjs`; cihazda Maestro Aşama 11) |
-| Web uçtan uca    | Playwright                 | Aşama 7                                                                                                          |
+| Web uçtan uca    | Playwright                 | ✅ yönetim akışı (`apps/admin/e2e/admin-flow.cjs`, test verisi `fixtures.sql`)                                   |
 | Yük              | k6                         | Aşama 11                                                                                                         |

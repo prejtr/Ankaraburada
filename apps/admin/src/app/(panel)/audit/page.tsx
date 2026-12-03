@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { Badge, Button, EmptyState, PageHeader, Pagination, Select, Table } from '@/components/ui';
 import { requireStaff } from '@/lib/auth';
-import { fmtDateTime } from '@/lib/format';
+import { fmtDateTime, modActionLabel } from '@/lib/format';
 import { createClient } from '@/lib/supabase/server';
 
 export const metadata: Metadata = { title: 'İşlem kayıtları' };
@@ -81,7 +81,7 @@ export default async function AuditPage({ searchParams }: PageProps<'/audit'>) {
                 <tr key={r.id}>
                   <td className="whitespace-nowrap text-muted">{fmtDateTime(r.created_at)}</td>
                   <td>{r.profiles?.display_name ?? 'Sistem / silinmiş'}</td>
-                  <td className="font-mono text-xs">{r.action}</td>
+                  <td title={r.action}>{modActionLabel(r.action)}</td>
                   <td className="font-mono text-xs">
                     {r.target_type}:{r.target_id.slice(0, 8)}
                   </td>

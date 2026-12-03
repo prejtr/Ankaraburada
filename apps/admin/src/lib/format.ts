@@ -53,3 +53,37 @@ export const STATUS_LABELS: Record<string, string> = {
 export function fromIstanbulLocal(value: string) {
   return value ? `${value}:00+03:00` : '';
 }
+
+/** moderation_logs.action kodlarının okunur karşılıkları (bilinmeyen kod olduğu gibi gösterilir). */
+const MOD_VERBS: Record<string, string> = {
+  approve: 'onaylandı',
+  approved: 'onaylandı',
+  reject: 'reddedildi',
+  rejected: 'reddedildi',
+  published: 'yayımlandı',
+  hidden: 'gizlendi',
+  removed: 'kaldırıldı',
+  resolved: 'çözüldü',
+  dismissed: 'geçersiz sayıldı',
+  ban: 'yasaklandı',
+  unban: 'yasağı kaldırıldı',
+  deleted: 'silindi',
+};
+const MOD_SUBJECTS: Record<string, string> = {
+  review: 'Yorum',
+  photo: 'Fotoğraf',
+  campaign: 'Kampanya',
+  report: 'Şikayet',
+  claim: 'Sahiplik başvurusu',
+  edit_request: 'Düzenleme talebi',
+  suggestion: 'Mekan önerisi',
+  user: 'Kullanıcı',
+  account: 'Hesap',
+  role: 'Rol',
+};
+export function modActionLabel(code: string): string {
+  const [subject, verb] = code.split('.');
+  const s = subject ? MOD_SUBJECTS[subject] : undefined;
+  const v = verb ? MOD_VERBS[verb] : undefined;
+  return s && v ? `${s} ${v}` : code;
+}

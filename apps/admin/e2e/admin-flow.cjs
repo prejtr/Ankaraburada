@@ -86,7 +86,8 @@ const SHOTS = process.env.SHOTS_DIR || 'shots-admin';
   await admin.fill('input[name=lng]', '29.0');
   await admin.click('button:has-text("Değişiklikleri kaydet")');
   await expectText(admin, 'Ankara il sınırları dışında');
-  if ((await admin.inputValue('input[name=lat]')) !== '41.5') throw new Error('hatadan sonra form sıfırlandı');
+  if ((await admin.inputValue('input[name=lat]')) !== '41.5')
+    throw new Error('hatadan sonra form sıfırlandı');
 
   step('etkinlik oluştur');
   await admin.goto(B + '/events/new', { waitUntil: 'networkidle' });
@@ -160,7 +161,7 @@ const SHOTS = process.env.SHOTS_DIR || 'shots-admin';
 
   step('işlem kayıtları');
   await admin.goto(B + '/audit?tab=moderation', { waitUntil: 'networkidle' });
-  await expectText(admin, 'claim.approved');
+  await expectText(admin, 'Sahiplik başvurusu onaylandı');
   await shot(admin, '06-audit');
 
   step('moderatör: rol yönetimi ve işlem kayıtları görünmez');

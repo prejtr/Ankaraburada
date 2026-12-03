@@ -4,7 +4,13 @@ const nextConfig: NextConfig = {
   // Panelin tüm sayfaları oturuma ve yetkiye bağlı, kişiye özeldir; önbelleğe alınacak
   // ortak içerik yoktur. Bu yüzden Cache Components kapalı, her istek dinamik çalışır.
   // Ortak paketler TypeScript kaynağı olarak tüketilir.
-  transpilePackages: ['@ab/design-tokens', '@ab/i18n', '@ab/utils', '@ab/validation', '@ab/db-types'],
+  transpilePackages: [
+    '@ab/design-tokens',
+    '@ab/i18n',
+    '@ab/utils',
+    '@ab/validation',
+    '@ab/db-types',
+  ],
   poweredByHeader: false,
   turbopack: {
     rules: {

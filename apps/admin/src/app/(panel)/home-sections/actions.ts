@@ -107,14 +107,12 @@ export async function addListItem(fd: FormData) {
     .from('curated_list_items')
     .select('id', { count: 'exact', head: true })
     .eq('list_id', id);
-  const { error } = await supabase
-    .from('curated_list_items')
-    .insert({
-      list_id: id,
-      place_id: placeId,
-      event_id: placeId ? null : eventId,
-      sort_order: (count ?? 0) + 1,
-    });
+  const { error } = await supabase.from('curated_list_items').insert({
+    list_id: id,
+    place_id: placeId,
+    event_id: placeId ? null : eventId,
+    sort_order: (count ?? 0) + 1,
+  });
   go(`/home-sections/lists/${id}`, error, 'Öğe eklendi.');
 }
 
