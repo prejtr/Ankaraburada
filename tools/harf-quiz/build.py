@@ -126,12 +126,12 @@ def tts_piper(text, voice, rate):
 def tts_elevenlabs(text, voice_id, model, rate):
     """ElevenLabs: ses + karakter zamanlamaları. Kelime başlangıçlarını gerçek hizalamadan çıkarır."""
     import base64, urllib.request
-    key = hashlib.sha1(f'el2|{voice_id}|{model}|{rate}|{text}'.encode()).hexdigest()[:16]
+    key = hashlib.sha1(f'el3|{voice_id}|{model}|{rate}|{text}'.encode()).hexdigest()[:16]
     cache = BUILD / 'tts'; cache.mkdir(parents=True, exist_ok=True)
     mp3, js, wav = cache / f'{key}.mp3', cache / f'{key}.json', cache / f'{key}.wav'
     if not wav.exists():
         body = json.dumps(dict(text=text, model_id=model, language_code='tr',
-                               voice_settings=dict(stability=0.32, similarity_boost=0.8, style=0.55, use_speaker_boost=True, speed=rate))).encode()
+                               voice_settings=dict(stability=0.5, similarity_boost=0.9, style=0.2, use_speaker_boost=True, speed=rate))).encode()
         req = urllib.request.Request(
             f'https://api.elevenlabs.io/v1/text-to-speech/{voice_id}/with-timestamps?output_format=mp3_44100_128',
             data=body, method='POST',
