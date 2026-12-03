@@ -27,7 +27,7 @@ GAP_BEFORE_CD = 0.15     # seslendirme biter → geri sayım başlar
 TICK_EVERY = 0.5         # tik-tak aralığı
 REVEAL_DELAY = 0.25      # süre biter (uyarı sesi) → cevap kartı
 ANS_LEAD = 0.35          # cevap kartı → cevabın seslendirilmesi
-HOLD_AFTER_ANS = 1.1     # cevap seslendirmesi sonrası bekleme
+HOLD_AFTER_ANS = 0.9     # cevap seslendirmesi sonrası bekleme
 OUTRO_TAIL = 1.8
 
 LETTERS = ['A','B','C','Ç','D','E','F','G','H','I','İ','J','K','L','M','N','O','Ö','P','R','S','Ş','T','U','Ü','V','Y','Z']
