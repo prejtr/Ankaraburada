@@ -20,15 +20,15 @@ SR = 44100
 FPS = 30
 
 # --- zamanlama (saniye) ---
-INTRO_LEAD = 0.5         # video başı → giriş cümlesi
-INTRO_TAIL = 0.6         # giriş cümlesi sonrası
-Q_LEAD = 0.45            # soru ekrana gelir → seslendirme başlar
-GAP_BEFORE_CD = 0.15     # seslendirme biter → geri sayım başlar
+INTRO_LEAD = 0.3         # video başı → giriş cümlesi
+INTRO_TAIL = 0.3         # giriş cümlesi sonrası
+Q_LEAD = 0.05            # soru ekrana gelir → seslendirme başlar
+GAP_BEFORE_CD = 0.1     # seslendirme biter → geri sayım başlar
 TICK_EVERY = 0.5         # tik-tak aralığı
-REVEAL_DELAY = 0.25      # süre biter (uyarı sesi) → cevap kartı
-ANS_LEAD = 0.35          # cevap kartı → cevabın seslendirilmesi
-HOLD_AFTER_ANS = 0.9     # cevap seslendirmesi sonrası bekleme
-OUTRO_TAIL = 1.8
+REVEAL_DELAY = 0.12      # süre biter (uyarı sesi) → cevap kartı
+ANS_LEAD = 0.0          # cevap kartı → cevabın seslendirilmesi
+HOLD_AFTER_ANS = 0.18     # cevap seslendirmesi sonrası bekleme
+OUTRO_TAIL = 0.9
 
 LETTERS = ['A','B','C','Ç','D','E','F','G','H','I','İ','J','K','L','M','N','O','Ö','P','R','S','Ş','T','U','Ü','V','Y','Z']
 
