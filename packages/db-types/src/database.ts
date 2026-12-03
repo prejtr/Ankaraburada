@@ -1710,13 +1710,22 @@ isOneToOne: true
               "ad_id": string,"advertiser_name": string,"cta_label": string,"event_id": string,"image_path": string,"link_type": string,"place_id": string,"title": string,"url": string
             }[]
                            },
+"get_event_detail":
+{ Args: { "p_locale"?: string,"p_slug": string }; Returns: Json
+                           },
 "get_home_feed":
 { Args: { "p_locale"?: string }; Returns: Json
+                           },
+"get_place_detail":
+{ Args: { "p_locale"?: string,"p_slug": string }; Returns: Json
                            },
 "get_sponsored_places":
 { Args: { "p_category"?: string,"p_district"?: string,"p_limit"?: number,"p_scope": string }; Returns: {
               "place_id": string,"sponsorship_id": string
             }[]
+                           },
+"get_upcoming_events":
+{ Args: { "p_district"?: string,"p_free_only"?: boolean,"p_limit"?: number,"p_locale"?: string,"p_offset"?: number,"p_until"?: string }; Returns: Json
                            },
 "handle_report":
 { Args: { "p_note"?: string,"p_report": string,"p_status": Database["public"]['Enums']["report_status"] }; Returns: undefined

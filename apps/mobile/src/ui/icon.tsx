@@ -44,6 +44,10 @@ import {
   Waves,
   Wifi,
   X,
+  Share2,
+  ExternalLink,
+  Info,
+  MessageSquare,
   type LucideIcon,
 } from 'lucide-react-native';
 import { useAppTheme, type SemanticColorName } from '@/theme';
@@ -97,6 +101,10 @@ const ICONS = {
   utensils: Utensils,
   waves: Waves,
   wifi: Wifi,
+  'share-2': Share2,
+  'external-link': ExternalLink,
+  info: Info,
+  'message-square': MessageSquare,
   x: X,
 } satisfies Record<string, LucideIcon>;
 

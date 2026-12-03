@@ -1,6 +1,7 @@
 import { ScrollView, StyleSheet, View } from 'react-native';
 import type { PlaceFilters, PlaceSort } from '@/data/places';
 import type { District } from '@/data/taxonomy';
+import { useUserLocation } from '@/hooks/use-user-location';
 import { useI18n } from '@/i18n';
 import { spacing } from '@/theme';
 import { Chip } from '@/ui';
@@ -27,6 +28,17 @@ export function PlaceFilterBar({
   showFree?: boolean;
 }) {
   const { t } = useI18n();
+  const { location, request, refetch } = useUserLocation();
+  const toggleNearby = async () => {
+    if (filters.near) {
+      onChange({ ...filters, near: undefined, sort: 'relevance' });
+      return;
+    }
+    let coords = location?.coords ?? null;
+    if (!coords && (await request())) coords = (await refetch()).data?.coords ?? null;
+    if (coords)
+      onChange({ ...filters, near: { lat: coords.lat, lng: coords.lng }, sort: 'distance' });
+  };
   return (
     <View style={styles.root}>
       <ScrollView
@@ -34,6 +46,14 @@ export function PlaceFilterBar({
         showsHorizontalScrollIndicator={false}
         contentContainerStyle={styles.row}
       >
+        {location?.permission !== 'denied' ? (
+          <Chip
+            label={t('map.nearby')}
+            icon="navigation"
+            selected={!!filters.near}
+            onPress={() => void toggleNearby()}
+          />
+        ) : null}
         <Chip
           label={t('common.openNow')}
           icon="clock"
@@ -53,7 +73,7 @@ export function PlaceFilterBar({
             key={s.value}
             label={t(s.key)}
             selected={(filters.sort ?? 'relevance') === s.value}
-            onPress={() => onChange({ ...filters, sort: s.value })}
+            onPress={() => onChange({ ...filters, sort: s.value, near: undefined })}
           />
         ))}
       </ScrollView>

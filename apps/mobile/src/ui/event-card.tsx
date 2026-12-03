@@ -20,7 +20,15 @@ export interface EventCardData {
 
 const TZ = 'Europe/Istanbul';
 
-export function EventCard({ event, onPress }: { event: EventCardData; onPress?: () => void }) {
+export function EventCard({
+  event,
+  onPress,
+  fullWidth,
+}: {
+  event: EventCardData;
+  onPress?: () => void;
+  fullWidth?: boolean;
+}) {
   const { colors } = useAppTheme();
   const { t, locale } = useI18n();
   const tag = locale === 'tr' ? 'tr-TR' : 'en-US';
@@ -46,10 +54,14 @@ export function EventCard({ event, onPress }: { event: EventCardData; onPress?: 
       accessibilityLabel={[event.title, `${day} ${month}`, when, event.venueName, price]
         .filter(Boolean)
         .join(', ')}
-      style={styles.root}
+      style={[styles.root, fullWidth && styles.full]}
     >
       <View>
-        <PlaceMedia uri={event.imageUri} fallbackIcon="calendar-days" style={styles.media} />
+        <PlaceMedia
+          uri={event.imageUri}
+          fallbackIcon="calendar-days"
+          style={[styles.media, fullWidth && styles.mediaFull]}
+        />
         <View style={[styles.date, { backgroundColor: colors.surface }]}>
           <Text variant="title3" style={styles.center}>
             {day}
@@ -83,7 +95,9 @@ export function EventCard({ event, onPress }: { event: EventCardData; onPress?: 
 
 const styles = StyleSheet.create({
   root: { width: 240, gap: spacing[2] },
+  full: { width: '100%' },
   media: { height: 130, borderRadius: radius.lg },
+  mediaFull: { height: 170 },
   date: {
     position: 'absolute',
     left: spacing[2],

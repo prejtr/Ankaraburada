@@ -1,7 +1,5 @@
-import { ScreenPlaceholder } from '@/components/screen-placeholder';
-import { useI18n } from '@/i18n';
+import { PlacesMap } from '@/components/places-map';
 
 export default function MapScreen() {
-  const { t } = useI18n();
-  return <ScreenPlaceholder title={t('tabs.map')} phase={5} />;
+  return <PlacesMap />;
 }

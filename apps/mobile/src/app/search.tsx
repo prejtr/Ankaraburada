@@ -30,7 +30,11 @@ export default function SearchScreen() {
   const query = useDebounced(text.trim(), 300);
 
   const hasFilter =
-    !!filters.openNow || !!filters.freeOnly || !!filters.districtId || filters.sort !== 'relevance';
+    !!filters.openNow ||
+    !!filters.freeOnly ||
+    !!filters.districtId ||
+    !!filters.near ||
+    filters.sort !== 'relevance';
   const active = query.length >= MIN_QUERY_LENGTH || hasFilter;
   const back = () => (router.canGoBack() ? router.back() : router.replace('/'));
 
