@@ -52,6 +52,7 @@
         background:var(--cream);box-shadow:0 0 0 10px rgba(255,255,255,.08),0 18px 40px rgba(0,0,0,.45);overflow:hidden}
   .ringsvg{position:absolute;left:360px;top:505px;width:500px;height:500px;margin:-250px 0 0 -250px;overflow:visible}
 
+  .cdnum{position:absolute;left:0;right:0;bottom:62px;text-align:center;font-weight:800;font-size:64px;line-height:1;color:var(--terra-500);opacity:0;pointer-events:none}
   .face{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 54px;text-align:center}
   .badge{width:64px;height:64px;border-radius:50%;background:var(--terra-500);color:#fff;font-weight:900;font-size:34px;
          display:flex;align-items:center;justify-content:center;margin-bottom:16px;box-shadow:0 4px 0 var(--terra-600)}
@@ -142,6 +143,7 @@
 
     <div class="disc">
       <div class="face" id="face"></div>
+      <div class="cdnum" id="cdNum"></div>
       <div class="answer" id="answer">
         <div class="bg" id="ansBg"></div>
         <div class="bigletter" id="ansLetter"></div>
@@ -285,7 +287,7 @@ function drawIntro(t){
 function drawOutro(t){
   const o=TL.outro;
   if(o.kind==='devam') setFace('outro',`<div><span class="ln big">DEVAMI</span><span class="ln big2">DİĞER VİDEODA!</span><span class="ln small">Kaçını bildin? Yorumlara yaz,<br>takipte kal!</span></div>`);
-  else setFace('outro',`<div><span class="ln big">KAÇINI<br>BİLDİN?</span><span class="ln small">Puanını yorumlara yaz,<br>takipte kal!</span></div>`);
+  else setFace('outro',`<div><span class="ln big2">KAÇ TANESİNİ</span><span class="ln big">BİLDİN?</span><span class="ln small">Yorumlara yaz!</span></div>`);
   popLines(t,o.t0);
 }
 function drawQuestion(q,t){
@@ -364,7 +366,17 @@ function draw(t){
   if(q) drawQuestion(q,t);
   else if(t>=TL.outro.t0) drawOutro(t);
   else drawIntro(t);
-  drawRing(q,t); drawAnswer(q,t); drawWheel(t); drawHost(t);
+  drawRing(q,t); drawCount(q,t); drawAnswer(q,t); drawWheel(t); drawHost(t);
+}
+/* geri sayım rakamı (referans videodaki gibi soru altında) */
+function drawCount(q,t){
+  const el=$('cdNum');
+  if(!q || t<q.tCd || t>=q.tEnd){ el.style.opacity=0; return; }
+  const left=q.tEnd-t, n=Math.ceil(left-1e-6), k=(Math.ceil(left)-left);   // k: o saniyenin içindeki ilerleme
+  el.textContent=n;
+  el.style.opacity=1;
+  el.style.color = n<=1 ? '#E3412F' : 'var(--terra-500)';
+  el.style.transform=`scale(${lerp(1.35,1,easeOut(Math.min(1,k/0.25)))})`;
 }
 
 /* ---- render (Playwright) ve önizleme ---- */

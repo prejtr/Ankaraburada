@@ -326,7 +326,7 @@ def main():
 
     last_part = hi >= len(allq)
     outro_t0 = t
-    outro_text = 'Eee, kaçını bildin? Puanını yorumlara yaz, görelim!' if last_part else 'Devamı diğer videoda! Takipte kal!'
+    outro_text = 'Kaç tanesini bildin? Yorumlara yaz!' if last_part else 'Devamı diğer videoda! Takipte kal!'
     t += 0.4
     t += say(outro_text, t) + OUTRO_TAIL
     duration = round(t, 3)
