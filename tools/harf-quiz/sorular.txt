@@ -11,4 +11,4 @@
 9 | Ankaralılardan sonra Ankara'da en çok nereli var? | ÇORUMLU | TÜİK · yaklaşık 440 bin kişi | gorseller/q2-09.jpg#30,45 | Cevap Çorumlu! | Bakalım bunu bilen var mı: Ankaralılardan sonra Ankara'da en çok nereli var?
 10 | Şehir merkezine en uzak ilçe? | EVREN | Merkeze yaklaşık 177 km | gorseller/12.jpg | Cevap Evren! | Ankara'nın şehir merkezine en uzak ilçesi hangisi?
 11 | Dünyanın en büyük ikinci tümülüsü hangi ilçede? | POLATLI | Gordion · Midas Tümülüsü | gorseller/13.jpg | Cevap Polatlı! | Dünyanın en büyük ikinci tümülüsü Ankara'nın hangi ilçesinde?
-12 | 1997'de Avrupa'da Yılın Müzesi seçilen müze? | ANADOLU MEDENİYETLERİ MÜZESİ | 1997 Avrupa Yılın Müzesi Ödülü | gorseller/q2-12.jpg | Doğru cevap Anadolu Medeniyetleri Müzesi! | Son soru geliyor! 1997'de Avrupa'da Yılın Müzesi seçilen Ankara müzesi hangisi?
+12 | 1997'de Avrupa'da Yılın Müzesi seçilen müze? | ANADOLU MEDENİYETLERİ MÜZESİ | 1997 Avrupa Yılın Müzesi Ödülü | gorseller/q2-12.jpg#55,50 | Doğru cevap Anadolu Medeniyetleri Müzesi! | Son soru geliyor! 1997'de Avrupa'da Yılın Müzesi seçilen Ankara müzesi hangisi?
