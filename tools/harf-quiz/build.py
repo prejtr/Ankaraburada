@@ -26,7 +26,7 @@ Q_LEAD = 0.15             # soru ekrana gelir → seslendirme başlar
 GAP_BEFORE_CD = 0.2    # seslendirme biter → geri sayım başlar
 TICK_EVERY = 0.5         # tik-tak aralığı
 REVEAL_DELAY = 0.1      # süre biter (uyarı sesi) → cevap kartı
-ANS_LEAD = 0.0          # cevap kartı → cevabın seslendirilmesi
+ANS_LEAD = 0.4          # cevap kartı → cevabın seslendirilmesi
 HOLD_AFTER_ANS = 0.3      # cevap seslendirmesi sonrası bekleme
 OUTRO_TAIL = 0.8
 MIN_ANS_SHOW = 1.5        # cevap kartı (görsel) en az bu kadar ekranda kalır
@@ -311,8 +311,8 @@ def main():
         fx(buzzer(), tcd + D)
         trev = tcd + D + REVEAL_DELAY
         q['tRev'] = round(trev, 3)
-        fx(whoosh(), trev - 0.05)
-        fx(chime(), trev + 0.15)
+        fx(whoosh(), trev - 0.1)
+        fx(chime(), trev)          # cevap seslendirmesi efektlerden sonra (ANS_LEAD) başlar
         sa = trev + ANS_LEAD
         spoken = it['spoken'] or (tr_lower(it['ans']).capitalize() + '.')
         spoken = speakable(spoken)
@@ -334,11 +334,15 @@ def main():
     total = int(duration * SR) + SR
     mix = np.zeros(total, np.float32)
     voice_track = np.zeros(total, np.float32)
+    fx_track = np.zeros(total, np.float32)
     for at, sig, is_voice in clips:
         s = int(at * SR)
-        mix[s:s + len(sig)] += sig[:max(0, total - s)]
-        if is_voice:
-            voice_track[s:s + len(sig)] += sig[:max(0, total - s)]
+        (voice_track if is_voice else fx_track)[s:s + len(sig)] += sig[:max(0, total - s)]
+    # konuşma sürerken efektleri kıs (ducking): ses hiçbir efektin altında kalmasın
+    win = int(0.08 * SR)
+    env = np.convolve(np.abs(voice_track), np.ones(win) / win, mode='same')
+    env = np.clip(env / 0.05, 0, 1)
+    mix = voice_track + fx_track * (1 - 0.8 * env)
     mix = np.tanh(mix * 1.1) * 0.95
     pcm = (mix[:int(duration * SR)] * 32767).astype(np.int16)
     with wave.open(str(BUILD / 'audio.wav'), 'wb') as w:
