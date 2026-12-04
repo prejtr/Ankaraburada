@@ -13,6 +13,7 @@ Kullanıcının beğendiği sürüm (2026-12-04) bu ayarlarla üretildi; `build.
 - Sayılar seslendirmede otomatik yazıya çevrilir (`speakable()`), ekranda rakam kalır.
 - Cevap seslendirmesi efektlerden 0.4 sn sonra başlar; konuşma sırasında efektler kısılır.
 - Yazı tipi Baloo 2.
+- Testin adı her zaman **"Ne kadar Ankaralısın?"**; giriş: "Ne kadar Ankaralısın testi! Hazır mısın? Başlıyoruz!"
 
 ## Video üretme
 ```bash
@@ -28,8 +29,8 @@ NO | Ekrandaki soru | EKRANDAKİ CEVAP | kısa açıklama | görsel[#x,y] | okun
 ```
 - Ekrandaki soru kısa olur; **okunacak soru** doğal, samimi cümledir
   ("Leblebisiyle meşhur Ankara ilçesi hangisi?", ilk soruda "İlk sorumuz geliyor!", sonda "Son soru geliyor!").
-- **Okunacak cevap** tek kelime değil, kısa bir cümledir: "Cevap Güdül!", "Tabii ki üzüm!",
-  "Doğru cevap: 13 Ekim 1923!". Kısaltmalar açık yazılır (ODTÜ → "Orta Doğu Teknik Üniversitesi!").
+- **Okunacak cevap** yalnızca kısa yanıttır, "Cevap..." denmez: "Güdül!", "Kuş Cenneti!".
+  Kısaltmalar açık yazılır (ODTÜ → "Orta Doğu Teknik Üniversitesi!").
 - Görsel `gorseller/NN.jpg`; `#25,50` eklenirse daire içinde o noktaya (yüzde x,y) odaklanır.
 - `#` ile başlayan satırlar atlanır.
 

@@ -18,6 +18,13 @@
        display:flex;align-items:center;justify-content:center;gap:24px;overflow:hidden}
   body.render{display:block;background:none}
   body.render .panel{display:none}
+  @media (max-aspect-ratio: 1/1){
+    body:not(.render){flex-direction:column;gap:8px;padding:6px 0}
+    body:not(.render) .stage-wrap{height:min(calc(100dvh - 76px), calc(100vw * 16 / 9))}
+    body:not(.render) .panel{width:min(100vw - 16px, 520px);padding:8px 12px;display:flex;gap:10px;align-items:center}
+    body:not(.render) .panel h2, body:not(.render) .panel .hint{display:none}
+    body:not(.render) .panel input[type=range]{margin-top:0;flex:1}
+  }
 
   /* ---------- 9:16 sahne (720x1280, videoda 1080x1920) ---------- */
   .stage-wrap{height:100vh;aspect-ratio:9/16;position:relative;flex:none}
@@ -211,7 +218,7 @@
   <div class="hint" id="info"></div>
   <div class="hint">Bu sayfa yalnızca önizleme içindir. Asıl video <code>build.py</code> ile
     <code>build/harf-quiz.mp4</code> olarak üretilir.</div>
-  <audio id="audio" src="build/audio.m4a" preload="auto"></audio>
+  <audio id="audio" src="build/audio.mp3" preload="auto"></audio>
 </div>
 
 <script src="build/timeline.js"></script>
@@ -272,7 +279,7 @@ function popLines(t,t0){
   });
 }
 function drawIntro(t){
-  setFace('intro',`<div>${TL.part?`<span class="ln small" style="margin:0 0 8px;color:var(--terra-500)">${TL.part}</span>`:''}<span class="ln big2">ANKARA'YI</span><span class="ln big">NE KADAR</span><span class="ln big2">TANIYORSUN?</span></div>`);
+  setFace('intro',`<div>${TL.part?`<span class="ln small" style="margin:0 0 8px;color:var(--terra-500)">${TL.part}</span>`:''}<span class="ln big2">NE KADAR</span><span class="ln big">ANKARALISIN?</span><span class="ln big2">TESTİ</span></div>`);
   popLines(t,TL.intro.t0);
 }
 function drawOutro(t){
@@ -376,6 +383,8 @@ if(!TL){
     const au=$('audio'), seek=$('seek');
     seek.max=TL.duration; $('info').textContent=`Süre: ${TL.duration.toFixed(1)} sn · ${TL.questions.length} soru · geri sayım ${TL.countdown} sn`;
     $('btnPlay').onclick=()=>{ if(au.paused){ au.play(); $('btnPlay').textContent='❚❚ Duraklat'; } else { au.pause(); $('btnPlay').textContent='▶ Oynat'; } };
+    $('wrap').onclick=()=>$('btnPlay').click();
+    au.onended=()=>{ $('btnPlay').textContent='▶ Oynat'; };
     seek.oninput=()=>{ au.currentTime=+seek.value; draw(+seek.value); };
     const loop=()=>{ if(!au.paused){ draw(au.currentTime); seek.value=au.currentTime; } requestAnimationFrame(loop); };
     loop();

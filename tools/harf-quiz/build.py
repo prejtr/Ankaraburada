@@ -249,7 +249,7 @@ def main():
     ap.add_argument('--ses', default='Md4RAnfKt9kVIbvqUxly', help='Piper: .onnx dosyası · ElevenLabs: voice_id')
     ap.add_argument('--model', default='eleven_multilingual_v2', help='ElevenLabs modeli')
     ap.add_argument('--hiz', type=float, default=1.08, help='konuşma hızı (1.0 = normal)')
-    ap.add_argument('--baslik', default="ANKARA'YI NE KADAR TANIYORSUN?", help='üstteki etiket yazısı')
+    ap.add_argument('--baslik', default='NE KADAR ANKARALISIN?', help='üstteki etiket yazısı')
     ap.add_argument('--cikti', default=str(BUILD / 'harf-quiz.mp4'))
     ap.add_argument('--isci', type=int, default=4, help='paralel render sayısı')
     ap.add_argument('--sadece-ses', action='store_true')
@@ -288,7 +288,7 @@ def main():
     t = 0.0
     intro_t0 = t
     t += INTRO_LEAD
-    t += say('Ankara\'yı ne kadar tanıyorsun? Teste hazır mısın? Başlıyoruz!' if lo == 1 else 'Kaldığımız yerden devam ediyoruz!', t) + INTRO_TAIL
+    t += say('Ne kadar Ankaralısın testi! Hazır mısın? Başlıyoruz!' if lo == 1 else 'Kaldığımız yerden devam ediyoruz!', t) + INTRO_TAIL
 
     questions = []
     for i in sel:
@@ -350,6 +350,8 @@ def main():
         w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes(pcm.tobytes())
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(BUILD / 'audio.wav'), '-c:a', 'aac', '-b:a', '192k',
                     '-ar', '48000', '-ac', '2', str(BUILD / 'audio.m4a')], check=True)
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(BUILD / 'audio.wav'), '-c:a', 'libmp3lame', '-b:a', '160k',
+                    str(BUILD / 'audio.mp3')], check=True)   # önizleme sayfası için
 
     # --- ağız hareketi: kare başına ses genliği ---
     hop = SR // FPS
