@@ -1,6 +1,6 @@
 # NO | Soru | Ekrandaki cevap | kısa açıklama | görsel (isteğe bağlı odak: dosya.jpg#x,y yüzde) | sunucunun okuyacağı cevap | okunacak soru (boşsa ekrandaki soru)
 # Quiz 2 — önceki quiz: quizler/quiz1-sorular.txt
-1 | Ankara'nın en kalabalık ilçesi? | ÇANKAYA | 2024 · yaklaşık 947 bin kişi | gorseller/q2-01.jpg | Cevap Çankaya! | İlk sorumuz geliyor! Ankara'nın en kalabalık ilçesi hangisi?
+1 | Ankara'nın en kalabalık ilçesi? | ÇANKAYA | 2024 · yaklaşık 947 bin kişi | gorseller/q2-01.jpg#50,45 | Cevap Çankaya! | İlk sorumuz geliyor! Ankara'nın en kalabalık ilçesi hangisi?
 2 | Üzümüyle meşhur Ankara ilçesi? | KALECİK | Kalecik Karası | gorseller/04.jpg | Tabii ki Kalecik! | Üzümüyle meşhur Ankara ilçesi hangisi?
 3 | Kuğulu Park hangi yıl açıldı? | 1958 | Kavaklıdere · Çankaya | gorseller/q2-03.jpg | Doğru cevap: 1958! | Kuğulu Park hangi yıl açıldı?
 4 | Tarihi Roma Hamamı hangi ilçede? | ALTINDAĞ | Ulus · Roma dönemi | gorseller/q2-04.jpg | Cevap Altındağ! | Tarihi Roma Hamamı hangi ilçede?
