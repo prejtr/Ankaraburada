@@ -6,7 +6,7 @@ kelime kelime vurgulama, dairesel geri sayım halkası, tik-tak ve süre bitiş 
 ## Onaylı ayarlar (varsayılan)
 Kullanıcının beğendiği sürüm (2026-12-04) bu ayarlarla üretildi; `build.py` varsayılanları bunlar:
 
-- Seslendirme: ElevenLabs, "Cihan" sesi (`Md4RAnfKt9kVIbvqUxly`), `eleven_multilingual_v2`,
+- Seslendirme: ElevenLabs, "Doğa - Upbeat and Rich" sesi (`IuRRIAcbQK5AQk1XevPj`; 2026-12-04 Cihan yerine seçildi), `eleven_multilingual_v2`,
   stability 0.5 / similarity 0.9 / style 0.2, hız 1.08. Ses ayarlarını zorlamak aksanı bozuyor.
 - Geri sayım 3 sn; tek video, 3 dakikanın altında (20 soru ≈ 2:45). Gerekirse soru sayısı azaltılır,
   tempo hızlandırılmaz.

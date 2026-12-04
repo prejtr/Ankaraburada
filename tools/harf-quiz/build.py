@@ -246,7 +246,7 @@ def main():
     ap.add_argument('--sure', type=int, choices=[3, 5], default=3, help='cevaplama süresi (sn)')
     ap.add_argument('--aralik', default='', help='örn. 1-14 (bölümlü seri)')
     ap.add_argument('--motor', choices=['piper', 'elevenlabs'], default='elevenlabs', help='seslendirme motoru')
-    ap.add_argument('--ses', default='Md4RAnfKt9kVIbvqUxly', help='Piper: .onnx dosyası · ElevenLabs: voice_id')
+    ap.add_argument('--ses', default='IuRRIAcbQK5AQk1XevPj', help='Piper: .onnx dosyası · ElevenLabs: voice_id')
     ap.add_argument('--model', default='eleven_multilingual_v2', help='ElevenLabs modeli')
     ap.add_argument('--hiz', type=float, default=1.08, help='konuşma hızı (1.0 = normal)')
     ap.add_argument('--baslik', default='NE KADAR ANKARALISIN?', help='üstteki etiket yazısı')
