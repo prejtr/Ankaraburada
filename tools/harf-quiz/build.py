@@ -2,7 +2,8 @@
 """Harf quiz videosu üretir: Türkçe seslendirme (Piper) + efektler + zaman çizelgesi + MP4.
 
 Kullanım:
-  python3 build.py                     # sorular.txt, 5 sn geri sayım, tüm sorular
+  ELEVENLABS_API_KEY=... python3 build.py   # onaylı ayarlar: Cihan sesi, hız 1.08, 3 sn geri sayım
+  python3 build.py --motor piper --ses voices/x.onnx   # ElevenLabs yerine Piper
   python3 build.py --sure 3            # 3 sn geri sayım
   python3 build.py --aralik 1-14       # yalnızca 1-14. sorular (çok bölümlü seri için)
   python3 build.py --motor elevenlabs --ses <voice_id>   # ElevenLabs seslendirmesi
@@ -242,13 +243,13 @@ def chime():
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--sorular', default=str(HERE / 'sorular.txt'))
-    ap.add_argument('--sure', type=int, choices=[3, 5], default=5, help='cevaplama süresi (sn)')
+    ap.add_argument('--sure', type=int, choices=[3, 5], default=3, help='cevaplama süresi (sn)')
     ap.add_argument('--aralik', default='', help='örn. 1-14 (bölümlü seri)')
-    ap.add_argument('--motor', choices=['piper', 'elevenlabs'], default='piper', help='seslendirme motoru')
-    ap.add_argument('--ses', default='', help='Piper: .onnx dosyası · ElevenLabs: voice_id')
+    ap.add_argument('--motor', choices=['piper', 'elevenlabs'], default='elevenlabs', help='seslendirme motoru')
+    ap.add_argument('--ses', default='Md4RAnfKt9kVIbvqUxly', help='Piper: .onnx dosyası · ElevenLabs: voice_id')
     ap.add_argument('--model', default='eleven_multilingual_v2', help='ElevenLabs modeli')
-    ap.add_argument('--hiz', type=float, default=1.05, help='konuşma hızı (1.0 = normal)')
-    ap.add_argument('--baslik', default='ANKARA QUIZ', help='üstteki etiket yazısı')
+    ap.add_argument('--hiz', type=float, default=1.08, help='konuşma hızı (1.0 = normal)')
+    ap.add_argument('--baslik', default="ANKARA'YI NE KADAR TANIYORSUN?", help='üstteki etiket yazısı')
     ap.add_argument('--cikti', default=str(BUILD / 'harf-quiz.mp4'))
     ap.add_argument('--isci', type=int, default=4, help='paralel render sayısı')
     ap.add_argument('--sadece-ses', action='store_true')

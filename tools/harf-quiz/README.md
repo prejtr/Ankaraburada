@@ -1,38 +1,40 @@
 # Harf Quiz – Instagram videosu üretici
 
 `sorular.txt` dosyasındaki sorulardan 1080×1920 (9:16) MP4 video üretir: Türkçe seslendirme,
-kelime kelime vurgulama, dairesel geri sayım halkası, tik-tak ve süre bitiş sesi, animasyonlu cevap.
+kelime kelime vurgulama, dairesel geri sayım halkası, tik-tak ve süre bitiş sesi, fotoğraflı animasyonlu cevap.
 
-## Kurulum (bir kez)
-```bash
-pip install piper-tts numpy
-mkdir -p voices && cd voices
-curl -LO https://huggingface.co/rhasspy/piper-voices/resolve/main/tr/tr_TR/dfki/medium/tr_TR-dfki-medium.onnx
-curl -LO https://huggingface.co/rhasspy/piper-voices/resolve/main/tr/tr_TR/dfki/medium/tr_TR-dfki-medium.onnx.json
-```
-Ayrıca `ffmpeg`, Node ve Playwright (Chromium) gerekir.
+## Onaylı ayarlar (varsayılan)
+Kullanıcının beğendiği sürüm (2026-12-04) bu ayarlarla üretildi; `build.py` varsayılanları bunlar:
+
+- Seslendirme: ElevenLabs, "Cihan" sesi (`Md4RAnfKt9kVIbvqUxly`), `eleven_multilingual_v2`,
+  stability 0.5 / similarity 0.9 / style 0.2, hız 1.08. Ses ayarlarını zorlamak aksanı bozuyor.
+- Geri sayım 3 sn; tek video, 3 dakikanın altında (20 soru ≈ 2:45). Gerekirse soru sayısı azaltılır,
+  tempo hızlandırılmaz.
+- Sayılar seslendirmede otomatik yazıya çevrilir (`speakable()`), ekranda rakam kalır.
+- Cevap seslendirmesi efektlerden 0.4 sn sonra başlar; konuşma sırasında efektler kısılır.
+- Yazı tipi Baloo 2.
 
 ## Video üretme
 ```bash
-python3 build.py                  # 5 sn geri sayım → build/harf-quiz.mp4
-python3 build.py --sure 3         # 3 sn geri sayım
-python3 build.py --aralik 1-14 --cikti build/bolum1.mp4   # bölümlü seri
-python3 build.py --aralik 15-28 --cikti build/bolum2.mp4
+ELEVENLABS_API_KEY=... python3 build.py        # → build/harf-quiz.mp4
+python3 build.py --sadece-ses                  # yalnızca ses + zaman çizelgesi (süre kontrolü)
+python3 build.py --motor piper --ses voices/tr_TR-dfki-medium.onnx   # anahtarsız yedek
 ```
-Bölüm 2'de önceki harfler çarkta yeşil başlar; son bölüm dışındaki videolar "Devamı diğer videoda" ile biter.
+Gerekenler: `ffmpeg`, Node ve Playwright (Chromium), `numpy`.
 
-## Soru biçimi
+## Soru biçimi (`sorular.txt`)
 ```
-HARF | Soru metni | CEVAP | kısa açıklama | görsel (isteğe bağlı)
+NO | Ekrandaki soru | EKRANDAKİ CEVAP | kısa açıklama | görsel[#x,y] | okunacak cevap | okunacak soru
 ```
-Görsel, bu klasöre göre yerel bir yol (`gorseller/atakule.jpg`) veya bir adres olabilir.
+- Ekrandaki soru kısa olur; **okunacak soru** doğal, samimi cümledir
+  ("Leblebisiyle meşhur Ankara ilçesi hangisi?", ilk soruda "İlk sorumuz geliyor!", sonda "Son soru geliyor!").
+- **Okunacak cevap** tek kelime değil, kısa bir cümledir: "Cevap Güdül!", "Tabii ki üzüm!",
+  "Doğru cevap: 13 Ekim 1923!". Kısaltmalar açık yazılır (ODTÜ → "Orta Doğu Teknik Üniversitesi!").
+- Görsel `gorseller/NN.jpg`; `#25,50` eklenirse daire içinde o noktaya (yüzde x,y) odaklanır.
+- `#` ile başlayan satırlar atlanır.
 
-`index.html` önizleme sayfasıdır (son üretilen sesle birlikte oynar); video dosyası `render.js` ile kare kare çizilir.
+## Göndermeden önce ses kontrolü
+Son sesi yerel Whisper ile yazıya döküp her soru ve cevabın gerçekten duyulduğunu kontrol edin
+(`pip install faster-whisper scipy`; model indirmede `HF_HUB_DISABLE_XET=1`).
 
-## ElevenLabs seslendirmesi
-Anahtar, bulut ortamında `api.elevenlabs.io` için `xi-api-key` başlıklı ağ sırrı olarak ya da
-`ELEVENLABS_API_KEY` ortam değişkeniyle verilir. Ardından:
-```bash
-python3 build.py --motor elevenlabs --ses <voice_id>
-```
-ElevenLabs karakter zamanlamalarını da döndürdüğü için kelime vurgusu seslendirmeyle birebir eşleşir.
+`index.html` önizleme sayfasıdır; video dosyası `render.js` ile kare kare çizilir.
