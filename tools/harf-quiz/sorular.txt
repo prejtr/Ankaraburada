@@ -4,7 +4,7 @@
 2 | Üzümüyle meşhur Ankara ilçesi? | KALECİK | Kalecik Karası | gorseller/04.jpg | Tabii ki Kalecik! | Üzümüyle meşhur Ankara ilçesi hangisi?
 3 | Kuğulu Park hangi yıl açıldı? | 1958 | Kavaklıdere · Çankaya | gorseller/q2-03.jpg#40,70 | Doğru cevap: 1958! | Kuğulu Park hangi yıl açıldı?
 4 | Tarihi Roma Hamamı hangi ilçede? | ALTINDAĞ | Ulus · Roma dönemi | gorseller/q2-04.jpg | Cevap Altındağ! | Tarihi Roma Hamamı hangi ilçede?
-5 | Cumhuriyet tarihinin ilk müzesi? | ETNOGRAFYA MÜZESİ | Cumhuriyet'in ilk müzesi | gorseller/q2-05.jpg | Doğru cevap Etnografya Müzesi! | Cumhuriyet tarihinin ilk müzesi hangisi?
+5 | Cumhuriyet tarihinin ilk müzesi? | ETNOGRAFYA MÜZESİ | Cumhuriyet'in ilk müzesi | gorseller/q2-05.jpg#52,60 | Doğru cevap Etnografya Müzesi! | Cumhuriyet tarihinin ilk müzesi hangisi?
 6 | Nallıhan'daki renkli kaya oluşumlarının adı? | GÖKKUŞAĞI TEPELERİ | Nallıhan | gorseller/q2-06.jpg | Cevap Gökkuşağı Tepeleri! | Nallıhan'daki rengârenk tepelerin adı ne?
 7 | Ankara'nın en yüksek dağı? | IŞIK DAĞI | Kızılcahamam · yaklaşık 2015 m | gorseller/q2-07.jpg | Cevap Işık Dağı! | Peki, Ankara'nın en yüksek dağı hangisi?
 8 | Sarması, kurusu ve güveciyle meşhur ilçe? | BEYPAZARI | Sarma, kuru ve güveç | gorseller/23.jpg | Tabii ki Beypazarı! | Sarması, kurusu ve güveciyle meşhur ilçe hangisi?
