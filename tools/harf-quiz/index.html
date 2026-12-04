@@ -302,7 +302,7 @@ function drawAnswer(q,t){
     if(q.img){ bg.className='bg'; bg.style.backgroundImage=`url("${q.img}")`; bg.style.backgroundPosition=q.pos||'center'; $('ansLetter').textContent=''; }
     else { bg.className='bg gen'; bg.style.backgroundImage=''; $('ansLetter').textContent=q.letter; }
     $('ansLabel').textContent=q.ans; $('ansDesc').textContent=q.desc||'';
-    const n=q.ans.length; $('ansLabel').style.fontSize=(n>20?26:n>16?30:n>12?36:44)+'px';
+    const n=q.ans.length; $('ansLabel').style.fontSize=(n>24?21:n>20?26:n>16?30:n>12?36:44)+'px';
   }
   const a=t-q.tRev, out=clamp((q.tNext-t)/0.2);
   el.style.opacity=clamp(a/0.3)*out;
