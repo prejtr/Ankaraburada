@@ -124,14 +124,15 @@ def tts_piper(text, voice, rate):
     return _trim(_load_wav(wav))[0], None
 
 
-def tts_elevenlabs(text, voice_id, model, rate):
+def tts_elevenlabs(text, voice_id, model, rate, prev='', seed=None):
     """ElevenLabs: ses + karakter zamanlamaları. Kelime başlangıçlarını gerçek hizalamadan çıkarır."""
     import base64, urllib.request
-    key = hashlib.sha1(f'el3|{voice_id}|{model}|{rate}|{text}'.encode()).hexdigest()[:16]
+    ctx = (f'|prev={prev}' if prev else '') + (f'|seed={seed}' if seed is not None else '')
+    key = hashlib.sha1(f'el3|{voice_id}|{model}|{rate}|{text}{ctx}'.encode()).hexdigest()[:16]
     cache = BUILD / 'tts'; cache.mkdir(parents=True, exist_ok=True)
     mp3, js, wav = cache / f'{key}.mp3', cache / f'{key}.json', cache / f'{key}.wav'
     if not wav.exists():
-        body = json.dumps(dict(text=text, model_id=model, language_code='tr',
+        body = json.dumps(dict(text=text, model_id=model, language_code='tr', **({'previous_text': prev} if prev else {}), **({'seed': seed} if seed is not None else {}),
                                voice_settings=dict(stability=0.5, similarity_boost=0.9, style=0.2, use_speaker_boost=True, speed=rate))).encode()
         req = urllib.request.Request(
             f'https://api.elevenlabs.io/v1/text-to-speech/{voice_id}/with-timestamps?output_format=mp3_44100_128',
@@ -154,6 +155,25 @@ def tts_elevenlabs(text, voice_id, model, rate):
             starts.append(t0)
         prev_space = c.isspace()
     return _trim(_load_wav(wav), starts if starts else None)
+
+
+PITCH_OK = (100, 140)   # cevap okunuşunda kabul edilen ortalama perde (Hz), Doğa sesi için
+
+
+def pitch_median(x):
+    """Konuşmanın ortalama perdesi (YIN benzeri, kaba)."""
+    y = x[: len(x) // 3 * 3].reshape(-1, 3).mean(1)          # 44.1k -> 14.7k
+    sr = SR / 3; n = 512; lo, hi = int(sr / 320), int(sr / 70); out = []
+    for i in range(0, len(y) - n - hi, 128):
+        fr = y[i:i + n + hi]
+        if np.sqrt((fr[:n] ** 2).mean()) < 0.03:
+            continue
+        d = np.array([((fr[:n] - fr[t:t + n]) ** 2).sum() for t in range(lo, hi)])
+        cm = d * np.arange(1, len(d) + 1) / np.maximum(np.cumsum(d), 1e-9)
+        k = int(np.argmin(cm))
+        if cm[k] < 0.25:
+            out.append(sr / (lo + k))
+    return float(np.median(out)) if out else 120.0
 
 
 def align_words(shown, spoken, real, start, dur):
@@ -269,16 +289,34 @@ def main():
     if a.motor == 'elevenlabs':
         if not a.ses:
             sys.exit('ElevenLabs için --ses <voice_id> verin (ElevenLabs > Voices > ID).')
-        speak_fn = lambda text: tts_elevenlabs(text, a.ses, a.model, a.hiz)
+        speak_fn = lambda text, prev='', seed=None: tts_elevenlabs(text, a.ses, a.model, a.hiz, prev, seed)
     else:
         voice = find_voice(a.ses)
-        speak_fn = lambda text: tts_piper(text, voice, a.hiz)
+        speak_fn = lambda text, prev='', seed=None: tts_piper(text, voice, a.hiz)
     D = a.sure
 
     clips = []        # (başlangıç sn, sinyal, konuşma mı)
     last_words = [None]
-    def say(text, at):
-        x, starts = speak_fn(speakable(text))
+    def say_answer(text, at, prev):
+        """Kısa cevaplarda ton bazen aşırı neşeli/tiz ya da tok çıkıyor: perdesi normal aralıkta
+        olan okunuşu seç (birkaç deneme, en yakını)."""
+        best = None
+        for seed in (None, 101, 202, 303, 404, 505):
+            x, starts = speak_fn(speakable(text), speakable(prev), seed)
+            f = pitch_median(x)
+            score = 0 if PITCH_OK[0] <= f <= PITCH_OK[1] else min(abs(f - PITCH_OK[0]), abs(f - PITCH_OK[1]))
+            if best is None or score < best[0]:
+                best = (score, x, starts, f)
+            if score == 0 or a.motor != 'elevenlabs':
+                break
+        _, x, starts, f = best
+        clips.append((at, x, True))
+        last_words[0] = starts
+        return len(x) / SR
+
+    def say(text, at, prev=''):
+        # prev: önceki cümle; tek kelimelik cevaplar bağlamsız okununca tonu abartılı çıkıyor
+        x, starts = speak_fn(speakable(text), speakable(prev) if prev else '')
         clips.append((at, x, True))
         last_words[0] = starts
         return len(x) / SR
@@ -318,7 +356,7 @@ def main():
         spoken = it['spoken'] or (tr_lower(it['ans']).capitalize() + '.')
         spoken = speakable(spoken)
         spoken = spoken[:1].upper() + spoken[1:]
-        da = say(spoken, sa)
+        da = say_answer(spoken, sa, sq)
         q['sA'] = [round(sa, 3), round(sa + da, 3)]
         t = max(sa + da + HOLD_AFTER_ANS, trev + MIN_ANS_SHOW)
         q['tNext'] = round(t, 3)

@@ -16,6 +16,8 @@ Kullanıcının beğendiği sürüm (2026-12-04) bu ayarlarla üretildi; `build.
 - Geri sayımda soru altında büyük sayaç (3-2-1) görünür, referans videodaki gibi. Kapanış: "Kaç tanesini bildin? Yorumlara yaz!"
 - Yıl gibi sayılar okunacak soruda yazıyla yazılır ("Bin dokuz yüz doksan yedi yılında"); tek kelimelik
   cevapta ünlem tonu fazla neşeli gelirse nokta kullanılır ("Kalecik.").
+- Cevaplar soru bağlamıyla (previous_text) seslendirilir; perdesi 100-140 Hz dışında kalan (aşırı neşeli/tiz
+  ya da tok) okunuşlar otomatik yeniden üretilir ve en dengelisi seçilir (`say_answer`, `PITCH_OK`).
 - Testin adı her zaman **"Ne kadar Ankaralısın?"**; giriş: "Ne kadar Ankaralısın testi! Hazır mısın? Başlıyoruz!"
 
 ## Video üretme
