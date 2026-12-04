@@ -22,6 +22,10 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm format:check
+      - name: Gizli anahtar taraması
+        run: pnpm check:secrets
+      - name: Bağımlılık güvenlik denetimi (yüksek/kritik)
+        run: pnpm audit:deps
       - run: pnpm lint
       - run: pnpm typecheck
       - run: pnpm test
@@ -42,3 +46,32 @@ jobs:
         run: |
           supabase gen types typescript --local --schema public > /tmp/database.ts
           diff -q /tmp/database.ts packages/db-types/src/database.ts || (echo "::error::packages/db-types güncel değil, 'pnpm db:types' çalıştırın" && exit 1)
+
+  e2e:
+    name: Panel uçtan uca testleri (Playwright)
+    runs-on: ubuntu-latest
+    needs: [database]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - uses: supabase/setup-cli@v1
+        with:
+          version: latest
+      - run: pnpm install --frozen-lockfile
+      - run: supabase start -x studio,imgproxy,vector,logflare,realtime,mailpit,supavisor
+      - name: Playwright
+        run: |
+          npm i -g playwright@1.63.0
+          npx -y playwright@1.63.0 install --with-deps chromium
+      - name: Akışlar
+        run: NODE_PATH=$(npm root -g) bash scripts/e2e-panels.sh
+      - if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: e2e-shots
+          path: e2e-shots
+          retention-days: 7

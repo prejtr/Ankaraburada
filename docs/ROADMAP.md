@@ -12,7 +12,7 @@
 | 8   | İşletme paneli                                         | ✅ Tamamlandı (yerel; ödeme yok, yalnızca ücretsiz paket)    |
 | 9   | Sponsorlu mekan ve reklam sistemi (istemci + ad-track) | ✅ Tamamlandı (doğrudan satış; ödeme yok)                    |
 | 10  | Abonelik ve ödeme entegrasyonu                         | ✅ Elle faturalama (havale/EFT); online ödeme onay bekliyor  |
-| 11  | Testler ve güvenlik                                    | ⏳                                                           |
+| 11  | Testler ve güvenlik                                    | ✅ Tamamlandı (cihaz testleri ve k6 burada çalıştırılamadı)  |
 | 12  | Android ve iOS yayın hazırlığı                         | ⏳ (`eas.json` temel profilleri hazır)                       |
 
 ## Henüz yapılmayanlar (bilinçli olarak)
@@ -46,6 +46,8 @@
 - Gerçek fotoğraf yok: görseli olmayan mekanlarda markalı yer tutucu (degrade + kategori ikonu) gösterilir.
 - Tasarım galerisi (`/dev/design`) yalnızca geliştirme derlemesinde açılır; örnek veriler "Demo içerik" etiketlidir.
 
+- **Güvenlik (Aşama 11):** RLS/yetki denetimi otomatik testlere bağlandı, açık yönlendirme açığı kapatıldı, panellere CSP/HSTS eklendi, ölçüm uç noktasına kaynak başına sınır kondu, gizli anahtar taraması ve bağımlılık denetimi CI'de. Ayrıntı ve canlı öncesi liste: [SECURITY.md](SECURITY.md).
+
 ## Kullanıcıdan gelmesi gerekenler
 
 - Supabase (Frankfurt), Apple Developer, Google Play, Vercel hesapları; alan adı.
@@ -55,11 +57,11 @@
 
 ## Test planı
 
-| Katman           | Araç                       | Durum                                                                                                                             |
-| ---------------- | -------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
-| Veritabanı / RLS | pgTAP (`supabase test db`) | ✅ 235 test                                                                                                                       |
-| Ortak paketler   | Vitest                     | ✅ 24 test (+ panel 28, işletme 11)                                                                                               |
-| Mobil bileşen    | jest-expo + RNTL           | ✅ 43 test                                                                                                                        |
-| Mobil uçtan uca  | Playwright (web önizleme)  | ✅ kayıt → favori → yorum → bildirim → hesap silme (`apps/mobile/e2e/web-account.cjs`; cihazda Maestro Aşama 11)                  |
-| Web uçtan uca    | Playwright                 | ✅ yönetim (`admin-flow.cjs`), reklam (`ads-flow.cjs`), işletme (`business-flow.cjs`) ve faturalama (`billing-flow.cjs`) akışları |
-| Yük              | k6                         | Aşama 11                                                                                                                          |
+| Katman           | Araç                       | Durum                                                                                                                                                                                  |
+| ---------------- | -------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Veritabanı / RLS | pgTAP (`supabase test db`) | ✅ 267 test                                                                                                                                                                            |
+| Ortak paketler   | Vitest                     | ✅ 36 test (+ panel 28, işletme 11)                                                                                                                                                    |
+| Mobil bileşen    | jest-expo + RNTL           | ✅ 43 test                                                                                                                                                                             |
+| Mobil uçtan uca  | Playwright (web önizleme)  | ✅ kayıt → favori → yorum → bildirim → hesap silme (`apps/mobile/e2e/web-account.cjs`; cihazda Maestro Aşama 11)                                                                       |
+| Web uçtan uca    | Playwright                 | ✅ yönetim (`admin-flow.cjs`), reklam (`ads-flow.cjs`), işletme (`business-flow.cjs`) ve faturalama (`billing-flow.cjs`) akışları; CI'de üretim derlemesiyle (`scripts/e2e-panels.sh`) |
+| Yük              | k6                         | Betik hazır (`tests/load/public-api.js`, elle tetiklenen CI işi); bu ortamda **çalıştırılmadı**, canlı öncesi koşulmalı                                                                |

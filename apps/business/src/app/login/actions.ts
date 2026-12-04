@@ -1,13 +1,14 @@
 'use server';
 
 import { headers } from 'next/headers';
+import { safeRedirectPath } from '@ab/utils';
 import { redirect } from 'next/navigation';
 import { errorMessage, type ActionState } from '@/lib/errors';
 import { createClient } from '@/lib/supabase/server';
 
-function safeNext(value: FormDataEntryValue | null) {
-  const next = typeof value === 'string' ? value : '';
-  return next.startsWith('/') && !next.startsWith('//') ? next : '/';
+/** Bağlantılardaki site adresi: yapılandırılmışsa sabit adres, değilse isteğin kökeni. */
+async function siteOrigin() {
+  return process.env.NEXT_PUBLIC_SITE_URL || ((await headers()).get('origin') ?? '');
 }
 
 export async function signIn(_prev: ActionState, formData: FormData): Promise<ActionState> {
@@ -17,7 +18,7 @@ export async function signIn(_prev: ActionState, formData: FormData): Promise<Ac
   const supabase = await createClient();
   const { error } = await supabase.auth.signInWithPassword({ email, password });
   if (error) return { ok: false, message: errorMessage(error) };
-  redirect(safeNext(formData.get('next')));
+  redirect(safeRedirectPath(formData.get('next')));
 }
 
 export async function signUp(_prev: ActionState, formData: FormData): Promise<ActionState> {
@@ -34,7 +35,7 @@ export async function signUp(_prev: ActionState, formData: FormData): Promise<Ac
     return { ok: false, message: 'Devam etmek için koşulları ve aydınlatma metnini onaylayın.' };
 
   const supabase = await createClient();
-  const origin = (await headers()).get('origin') ?? '';
+  const origin = await siteOrigin();
   const { data, error } = await supabase.auth.signUp({
     email,
     password,
@@ -57,7 +58,7 @@ export async function requestReset(_prev: ActionState, formData: FormData): Prom
   const email = String(formData.get('email') ?? '').trim();
   if (!email) return { ok: false, message: 'E-posta girin.' };
   const supabase = await createClient();
-  const origin = (await headers()).get('origin') ?? '';
+  const origin = await siteOrigin();
   await supabase.auth.resetPasswordForEmail(email, {
     redirectTo: `${origin}/auth/confirm?next=/account/password`,
   });

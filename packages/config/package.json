@@ -3,6 +3,15 @@
   "version": "0.0.0",
   "private": true,
   "files": [
-    "tsconfig.base.json"
-  ]
+    "tsconfig.base.json",
+    "next-security.mjs",
+    "next-security.d.mts"
+  ],
+  "exports": {
+    "./tsconfig.base.json": "./tsconfig.base.json",
+    "./next-security": {
+      "types": "./next-security.d.mts",
+      "default": "./next-security.mjs"
+    }
+  }
 }

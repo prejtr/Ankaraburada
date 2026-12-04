@@ -16,7 +16,9 @@
     "db:start": "supabase start",
     "db:reset": "supabase db reset",
     "db:test": "supabase test db",
-    "db:types": "supabase gen types typescript --local --schema public > packages/db-types/src/database.ts"
+    "db:types": "supabase gen types typescript --local --schema public > packages/db-types/src/database.ts",
+    "check:secrets": "node scripts/check-secrets.mjs",
+    "audit:deps": "pnpm audit --prod --audit-level high"
   },
   "devDependencies": {
     "prettier": "^3.6.0",

@@ -1,0 +1,40 @@
+appId: com.ankaraburada.app
+name: Üyelik — kayıt, favori, yorum, hesap silme
+---
+- launchApp:
+    clearState: true
+- openLink: ankaraburada://auth/sign-up
+- tapOn: 'Adınız'
+- inputText: 'Maestro Deneme'
+- tapOn: 'E-posta'
+- inputRandomEmail
+- tapOn: 'Şifre'
+- inputText: 'Deneme123'
+- tapOn:
+    text: 'Kullanım Koşullarını okudum.*'
+- tapOn:
+    text: 'KVKK Aydınlatma Metnini okudum.*'
+- tapOn: 'Üye ol'
+- waitForAnimationToEnd
+- openLink: ankaraburada://place/demo-kent-muzesi
+- tapOn: 'Favorilere ekle'
+- assertVisible: 'Favorilerden çıkar'
+- openLink: ankaraburada://review/demo-kent-muzesi
+- tapOn:
+    id: star-4
+- tapOn:
+    id: review-body
+- inputText: 'Maestro: çok güzel bir müze, personel ilgiliydi.'
+- tapOn: 'Gönder'
+- assertVisible: 'Yorumunuz yayımlandı.'
+- openLink: ankaraburada://account/delete
+- tapOn:
+    below: 'Onaylamak için SİL yazın'
+- inputText: 'SİL'
+- hideKeyboard
+- tapOn:
+    text: 'Hesabı kalıcı olarak sil'
+    index: 1
+- extendedWaitUntil:
+    visible: 'Ankara Burada hesabı'
+    timeout: 15000

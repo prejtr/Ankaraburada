@@ -1,0 +1,8 @@
+# Maestro cihaz testleri (iOS simülatör / Android emülatör, geliştirme derlemesi + yerel Supabase).
+#   maestro test apps/mobile/.maestro
+# DURUM: akışlar yazıldı, bu ortamda simülatör olmadığı için HENÜZ ÇALIŞTIRILMADI.
+# Aynı senaryolar web önizlemesinde Playwright ile doğrulanıyor (apps/mobile/e2e/).
+flows:
+  - '*.yaml'
+excludeFlows:
+  - config.yaml

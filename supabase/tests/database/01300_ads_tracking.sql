@@ -1,5 +1,5 @@
 begin;
-select plan(25);
+select plan(28);
 
 select tests.as_postgres();
 select tests.create_user('reklam-admin@example.com', array['admin']) as admin \gset
@@ -73,6 +73,15 @@ select is(public.track_events(repeat('b', 64), jsonb_build_array(
   'tekrar, taslak reklam, bozuk kimlik ve yayında olmayan mekan sayılmaz');
 select is(public.track_events(repeat('c', 64), jsonb_build_array(
   jsonb_build_object('kind', 'impression', 'subject_type', 'advertisement', 'subject_id', :'ad'))), 1, 'başka cihaz ayrı sayılır');
+-- Kaynak başına oran sınırı
+select throws_ok($$ select public.track_events_limited(repeat('d', 64), '[]', 'bozuk') $$, '22023', null, 'geçersiz kaynak anahtarı reddedilir');
+reset role;
+insert into private.track_rate values (repeat('e', 64), date_bin('10 minutes', now(), timestamptz '2000-01-01'), 1200);
+set local role service_role;
+select is(public.track_events_limited(repeat('d', 64), jsonb_build_array(
+  jsonb_build_object('kind', 'impression', 'subject_type', 'advertisement', 'subject_id', :'ad')), repeat('e', 64)), 0,
+  'sınırı aşan kaynaktan gelen olay sayılmaz');
+select is(public.track_events_limited(repeat('d', 64), '[]', repeat('f', 64)), 0, 'boş toplu istek sınır sayacını şişirmez');
 reset role;
 select is((select impressions from public.ad_stats_daily where subject_id = :'ad'), 2, 'gösterim günlük sayaca anında yazılır');
 select is((select phone_clicks from public.place_stats_daily where place_id = tests.place_id('demo-kent-muzesi')

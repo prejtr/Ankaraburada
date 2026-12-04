@@ -36,6 +36,8 @@ Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response(null, { headers: cors });
   if (req.method !== 'POST') return json(405, { error: 'method_not_allowed' });
 
+  if (Number(req.headers.get('content-length') ?? 0) > MAX_BODY)
+    return json(413, { error: 'too_large' });
   const raw = await req.text();
   if (raw.length > MAX_BODY) return json(413, { error: 'too_large' });
   let body: { device_id?: unknown; events?: unknown };
@@ -63,7 +65,12 @@ Deno.serve(async (req) => {
     }));
   if (events.length === 0) return json(200, { accepted: 0 });
 
-  const res = await fetch(`${SUPABASE_URL}/rest/v1/rpc/track_events`, {
+  // Kaynak başına oran sınırı: IP günlük değişen tuzla karmalanır, ham hali hiçbir yere yazılmaz.
+  const ip = (req.headers.get('x-forwarded-for') ?? '').split(',')[0].trim() || 'unknown';
+  const day = new Date().toISOString().slice(0, 10);
+  const rateKey = await sha256(`${SALT}:rate:${day}:${ip}`);
+
+  const res = await fetch(`${SUPABASE_URL}/rest/v1/rpc/track_events_limited`, {
     method: 'POST',
     headers: {
       apikey: SERVICE_KEY,
@@ -73,6 +80,7 @@ Deno.serve(async (req) => {
     body: JSON.stringify({
       p_device_hash: await sha256(`${SALT}:${body.device_id}`),
       p_events: events,
+      p_rate_key: rateKey,
     }),
   });
   if (!res.ok) return json(502, { error: 'ingest_failed' });

@@ -2009,6 +2009,9 @@ isOneToOne: true
                            },
 "track_events":
 { Args: { "p_device_hash": string,"p_events": Json }; Returns: number
+                           },
+"track_events_limited":
+{ Args: { "p_device_hash": string,"p_events": Json,"p_rate_key": string }; Returns: number
                            }
           }
           Enums: {

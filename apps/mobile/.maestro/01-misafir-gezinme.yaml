@@ -1,0 +1,24 @@
+appId: com.ankaraburada.app
+name: Misafir — ana sayfa, arama, mekan detayı
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    notVisible:
+      id: home-loading
+    timeout: 30000
+- assertVisible: 'Keşfet'
+- tapOn: 'Mekan, müze, park ara…'
+- inputText: 'müze'
+- extendedWaitUntil:
+    visible: 'Demo Kent Müzesi'
+    timeout: 15000
+- tapOn: 'Demo Kent Müzesi'
+- extendedWaitUntil:
+    notVisible:
+      id: place-loading
+    timeout: 15000
+- assertVisible: 'Bilgi hatalı mı?'
+- tapOn: 'Favorilere ekle'
+# Misafir favori eklemek isteyince girişe yönlendirilir
+- assertVisible: 'Giriş yap'

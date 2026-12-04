@@ -1,0 +1,48 @@
+name: Yük testi (elle)
+
+# Yalnızca elle tetiklenir. Varsayılan: geçici yerel Supabase'e karşı duman yükü.
+# Canlı projeye karşı çalıştırmak için `target_url` verin ve depo sırlarına
+# LOAD_SUPABASE_KEY (publishable anahtar) ekleyin; planlı bir zamanda çalıştırın.
+on:
+  workflow_dispatch:
+    inputs:
+      target_url:
+        description: 'Supabase URL (boş = yerel)'
+        required: false
+      vus:
+        description: 'Eşzamanlı kullanıcı'
+        default: '20'
+      duration:
+        description: 'Süre (ör. 1m, 5m)'
+        default: '1m'
+
+jobs:
+  k6:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: supabase/setup-cli@v1
+        if: ${{ !inputs.target_url }}
+        with:
+          version: latest
+      - name: Yerel Supabase
+        if: ${{ !inputs.target_url }}
+        run: |
+          supabase start -x studio,imgproxy,vector,logflare,realtime,mailpit,supavisor
+          eval "$(supabase status -o env | grep -E '^(API_URL|PUBLISHABLE_KEY)=')"
+          echo "SUPABASE_URL=$API_URL" >> "$GITHUB_ENV"
+          echo "SUPABASE_KEY=$PUBLISHABLE_KEY" >> "$GITHUB_ENV"
+      - name: Canlı hedef
+        if: ${{ inputs.target_url }}
+        # Girdiler kabuğa ifade olarak değil ortam değişkeni olarak verilir (komut enjeksiyonu yok)
+        env:
+          TARGET: ${{ inputs.target_url }}
+          KEY: ${{ secrets.LOAD_SUPABASE_KEY }}
+        run: |
+          echo "SUPABASE_URL=$TARGET" >> "$GITHUB_ENV"
+          echo "SUPABASE_KEY=$KEY" >> "$GITHUB_ENV"
+      - uses: grafana/setup-k6-action@v1
+      - run: k6 run tests/load/public-api.js
+        env:
+          VUS: ${{ inputs.vus }}
+          DURATION: ${{ inputs.duration }}

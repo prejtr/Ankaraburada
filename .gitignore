@@ -18,3 +18,4 @@ supabase/.branches/
 supabase/.temp/
 *.log
 shots6/
+e2e-shots/
