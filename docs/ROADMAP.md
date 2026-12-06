@@ -48,6 +48,8 @@
 
 - **Güvenlik (Aşama 11):** RLS/yetki denetimi otomatik testlere bağlandı, açık yönlendirme açığı kapatıldı, panellere CSP/HSTS eklendi, ölçüm uç noktasına kaynak başına sınır kondu, gizli anahtar taraması ve bağımlılık denetimi CI'de. Ayrıntı ve canlı öncesi liste: [SECURITY.md](SECURITY.md).
 
+- **Yayın hazırlığı (Aşama 12):** beyaz–kırmızı marka ve yeni ana sayfa; EAS Update (OTA), izin metinleri, iOS privacy manifest, Android izin daraltma; ortak yasal metinler (`packages/legal`) ve herkese açık site (`apps/web`: gizlilik, koşullar, hesap silme, destek); yorum bildirme + kullanıcı engelleme (App Store 1.2); mağaza metinleri ve gizlilik etiketleri. Kalan adımlar hesap gerektirir: [RELEASE.md](RELEASE.md).
+
 ## Kullanıcıdan gelmesi gerekenler
 
 - Supabase (Frankfurt), Apple Developer, Google Play, Vercel hesapları; alan adı.
@@ -59,9 +61,9 @@
 
 | Katman           | Araç                       | Durum                                                                                                                                                                                  |
 | ---------------- | -------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Veritabanı / RLS | pgTAP (`supabase test db`) | ✅ 267 test                                                                                                                                                                            |
+| Veritabanı / RLS | pgTAP (`supabase test db`) | ✅ 278 test                                                                                                                                                                            |
 | Ortak paketler   | Vitest                     | ✅ 36 test (+ panel 28, işletme 11)                                                                                                                                                    |
-| Mobil bileşen    | jest-expo + RNTL           | ✅ 43 test                                                                                                                                                                             |
+| Mobil bileşen    | jest-expo + RNTL           | ✅ 51 test                                                                                                                                                                             |
 | Mobil uçtan uca  | Playwright (web önizleme)  | ✅ kayıt → favori → yorum → bildirim → hesap silme (`apps/mobile/e2e/web-account.cjs`; cihazda Maestro Aşama 11)                                                                       |
 | Web uçtan uca    | Playwright                 | ✅ yönetim (`admin-flow.cjs`), reklam (`ads-flow.cjs`), işletme (`business-flow.cjs`) ve faturalama (`billing-flow.cjs`) akışları; CI'de üretim derlemesiyle (`scripts/e2e-panels.sh`) |
 | Yük              | k6                         | Betik hazır (`tests/load/public-api.js`, elle tetiklenen CI işi); bu ortamda **çalıştırılmadı**, canlı öncesi koşulmalı                                                                |
