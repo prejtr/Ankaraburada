@@ -37,7 +37,7 @@ export function Badge({ label, tone = 'neutral', onImage }: BadgeProps) {
     machine: { bg: colors.surfaceMuted, fg: colors.textMuted },
   };
   const c =
-    onImage && tone !== 'sponsored' ? { bg: 'rgba(11,19,38,0.62)', fg: palette.white } : map[tone];
+    onImage && tone !== 'sponsored' ? { bg: 'rgba(20,8,10,0.62)', fg: palette.white } : map[tone];
   return (
     <View style={[styles.badge, { backgroundColor: c.bg }]} accessibilityRole="text">
       <Text variant="label" style={{ color: c.fg }}>

@@ -10,7 +10,9 @@ import { useI18n } from '@/i18n';
 import { publicStorageUrl } from '@/lib/supabase';
 import { useSponsoredTracking } from '@/lib/use-sponsored-tracking';
 import { spacing } from '@/theme';
-import { CategoryTile, Chip, EventCard, PlaceCard, SearchField, SectionHeader } from '@/ui';
+import { EventCard, PlaceCard, SectionHeader } from '@/ui';
+import { CategoryGrid, type GridCategory } from './category-grid';
+import { QUICK_GRADIENTS, QuickCards, type QuickCard } from './quick-cards';
 import type { MessageKey } from '@ab/i18n';
 
 const DEFAULT_TITLES: Partial<Record<HomeSection['kind'], MessageKey>> = {
@@ -48,54 +50,84 @@ export function HomeSectionView({
     'home_sponsored',
   );
 
-  if (section.kind === 'search') {
-    return (
-      <View style={styles.pad}>
-        <SearchField onPressAsButton={() => router.push('/search')} />
-      </View>
-    );
-  }
+  // Arama kutusu ana sayfanın üst bandında (HomeHero) sabit durur.
+  if (section.kind === 'search') return null;
 
   if (section.kind === 'categories') {
     if (!taxonomy) return null;
-    const home = taxonomy.categories.filter((c) => c.showOnHome);
-    const quick = [
-      { slug: 'ucretsiz', label: t('common.free'), icon: 'badge-check' as const },
-      { slug: 'cocuklarla', label: t('home.kids'), icon: 'baby' as const },
-    ].filter((q) => taxonomy.categoryBySlug.has(q.slug));
+    const home = taxonomy.categories.filter((c) => c.showOnHome).slice(0, 7);
+    const grid: GridCategory[] = [
+      ...home.map((c) => ({
+        key: c.id,
+        label: c.name,
+        icon: c.icon,
+        onPress: () => router.push(`/category/${c.slug}`),
+      })),
+      {
+        key: 'all',
+        label: t('common.all'),
+        icon: 'layout-grid',
+        strong: true,
+        onPress: () => router.push('/categories'),
+      },
+    ];
+    const has = (slug: string) => taxonomy.categoryBySlug.has(slug);
+    const quick: QuickCard[] = [
+      {
+        key: 'open',
+        title: t('common.openNow'),
+        subtitle: t('home.quickOpen'),
+        icon: 'clock',
+        href: '/search?open=1' as Href,
+        colors: QUICK_GRADIENTS.red,
+      },
+      ...(has('ucretsiz')
+        ? [
+            {
+              key: 'free',
+              title: t('common.free'),
+              subtitle: t('home.quickFree'),
+              icon: 'badge-check',
+              href: '/category/ucretsiz' as Href,
+              colors: QUICK_GRADIENTS.dark,
+            },
+          ]
+        : []),
+      ...(has('cocuklarla')
+        ? [
+            {
+              key: 'kids',
+              title: t('home.kids'),
+              subtitle: t('home.quickKids'),
+              icon: 'baby',
+              href: '/category/cocuklarla' as Href,
+              colors: QUICK_GRADIENTS.deep,
+            },
+          ]
+        : []),
+      {
+        key: 'events',
+        title: t('tabs.events'),
+        subtitle: t('home.quickEvents'),
+        icon: 'calendar-days',
+        href: '/events' as Href,
+        colors: QUICK_GRADIENTS.coal,
+      },
+    ];
     return (
-      <View style={styles.block}>
-        <HList>
-          {home.map((c) => (
-            <CategoryTile
-              key={c.id}
-              label={c.name}
-              icon={c.icon}
-              color={c.color}
-              onPress={() => router.push(`/category/${c.slug}`)}
-            />
-          ))}
-          <CategoryTile
-            label={t('common.all')}
-            icon="layout-grid"
-            onPress={() => router.push('/categories')}
-          />
-        </HList>
-        <HList>
-          <Chip
-            label={t('common.openNow')}
-            icon="clock"
-            onPress={() => router.push('/search?open=1')}
-          />
-          {quick.map((q) => (
-            <Chip
-              key={q.slug}
-              label={q.label}
-              icon={q.icon}
-              onPress={() => router.push(`/category/${q.slug}`)}
-            />
-          ))}
-        </HList>
+      <View style={styles.sections}>
+        <View style={styles.block}>
+          <View style={styles.pad}>
+            <SectionHeader title={t('home.browseCategories')} />
+          </View>
+          <CategoryGrid items={grid} />
+        </View>
+        <View style={styles.block}>
+          <View style={styles.pad}>
+            <SectionHeader title={t('home.quickTitle')} />
+          </View>
+          <QuickCards items={quick} />
+        </View>
       </View>
     );
   }
@@ -224,4 +256,5 @@ const styles = StyleSheet.create({
   pad: { paddingHorizontal: spacing[4] },
   block: { gap: spacing[3] },
   rows: { gap: spacing[3] },
+  sections: { gap: spacing[6] },
 });

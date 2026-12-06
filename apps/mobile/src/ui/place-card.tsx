@@ -256,11 +256,11 @@ const styles = StyleSheet.create({
     borderRadius: 17,
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: 'rgba(11,19,38,0.45)',
+    backgroundColor: 'rgba(20,8,10,0.45)',
   },
 
   feature: {
-    height: 360,
+    height: 320,
     borderRadius: radius.xl,
     overflow: 'hidden',
     justifyContent: 'space-between',

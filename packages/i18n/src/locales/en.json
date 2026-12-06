@@ -43,7 +43,18 @@
     "kids": "With kids",
     "sponsoredNote": "Paid promotion",
     "emptyTitle": "No content yet",
-    "emptyMessage": "Places will appear here as they are published."
+    "emptyMessage": "Places will appear here as they are published.",
+    "morning": "Good morning",
+    "afternoon": "Good afternoon",
+    "evening": "Good evening",
+    "night": "Good night",
+    "heroTitle": "Where are we heading in Ankara today?",
+    "quickTitle": "Quick picks",
+    "quickOpen": "Places you can visit now",
+    "quickFree": "Easy on the wallet",
+    "quickKids": "Fun for the whole family",
+    "quickEvents": "What’s on the calendar",
+    "browseCategories": "What are you looking for?"
   },
   "place": {
     "address": "Address",

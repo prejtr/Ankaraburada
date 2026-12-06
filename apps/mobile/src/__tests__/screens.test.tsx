@@ -10,6 +10,7 @@ import ExploreScreen from '@/app/(tabs)/index';
 const mockPush = jest.fn();
 jest.mock('expo-router', () => ({
   usePathname: () => '/',
+  useFocusEffect: jest.fn(),
   useRouter: () => ({ push: mockPush, back: jest.fn(), canGoBack: () => true, replace: jest.fn() }),
 }));
 jest.mock('react-native-safe-area-context', () => {

@@ -1,6 +1,6 @@
 import { Pressable, StyleSheet, View } from 'react-native';
 import { useI18n } from '@/i18n';
-import { spacing } from '@/theme';
+import { spacing, useAppTheme } from '@/theme';
 import { Icon } from './icon';
 import { Text } from './text';
 
@@ -14,12 +14,16 @@ export function SectionHeader({
   onSeeAll?: () => void;
 }) {
   const { t } = useI18n();
+  const { colors } = useAppTheme();
   return (
     <View style={styles.root}>
       <View style={styles.titles}>
-        <Text variant="title2" accessibilityRole="header">
-          {title}
-        </Text>
+        <View style={styles.titleRow}>
+          <View style={[styles.accent, { backgroundColor: colors.primary }]} />
+          <Text variant="title2" accessibilityRole="header" style={styles.flex}>
+            {title}
+          </Text>
+        </View>
         {subtitle ? (
           <Text variant="callout" tone="textMuted">
             {subtitle}
@@ -52,5 +56,8 @@ const styles = StyleSheet.create({
     gap: spacing[3],
   },
   titles: { flex: 1, gap: 2 },
+  titleRow: { flexDirection: 'row', alignItems: 'center', gap: spacing[2] },
+  accent: { width: 4, height: 22, borderRadius: 2 },
+  flex: { flexShrink: 1 },
   seeAll: { flexDirection: 'row', alignItems: 'center', gap: 2, paddingVertical: spacing[1] },
 });

@@ -43,7 +43,18 @@
     "kids": "Çocuklarla",
     "sponsoredNote": "Ücretli tanıtım",
     "emptyTitle": "Henüz içerik yok",
-    "emptyMessage": "Mekanlar yayımlandıkça burada görünecek."
+    "emptyMessage": "Mekanlar yayımlandıkça burada görünecek.",
+    "morning": "Günaydın",
+    "afternoon": "İyi günler",
+    "evening": "İyi akşamlar",
+    "night": "İyi geceler",
+    "heroTitle": "Bugün Ankara’da nereye gidiyoruz?",
+    "quickTitle": "Hızlı keşif",
+    "quickOpen": "Şimdi gidilebilecek yerler",
+    "quickFree": "Cebini yormayan yerler",
+    "quickKids": "Ailece keyifli yerler",
+    "quickEvents": "Takvimde neler var",
+    "browseCategories": "Ne arıyorsun?"
   },
   "place": {
     "address": "Adres",

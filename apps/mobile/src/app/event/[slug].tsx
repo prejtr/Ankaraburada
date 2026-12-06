@@ -199,7 +199,7 @@ const styles = StyleSheet.create({
     borderRadius: minTouchTarget / 2,
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: 'rgba(11,19,38,0.5)',
+    backgroundColor: 'rgba(20,8,10,0.5)',
   },
   body: {
     marginTop: -spacing[6],
