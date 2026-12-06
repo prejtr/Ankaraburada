@@ -22,7 +22,7 @@ Kullanıcının beğendiği sürüm (2026-12-04) bu ayarlarla üretildi; `build.
 - 2026-12-06'dan itibaren her quizin bir **konusu** var (başlık sabit, konu değişir): `--konu "AVM'ler"`
   (ekranda başlık satırı ve giriş kartı), `--konu-okunus "Ankara'nın AVM'leri"` (girişte "Bugünkü konumuz: ...").
 - Renk teması varsayılan **kırmızı** (`--tema kirmizi`; eski lacivert için `--tema lacivert`).
-- "AVM" seslendirmede otomatik "a ve em" okunur (`speakable()`).
+- "AVM" seslendirmede otomatik "alışveriş merkezi" okunur (`speakable()`; ekranda AVM kalır).
 
 ## Video üretme
 ```bash

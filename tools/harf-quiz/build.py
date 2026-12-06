@@ -64,7 +64,17 @@ def tr_number(n):
 def speakable(text):
     """Seslendirilecek metindeki rakamları yazıya çevirir: "1222'de" -> 'bin iki yüz yirmi ikide'."""
     import re
-    text = re.sub(r"\bAVM(?:['’](\w+))?", lambda m: 'a ve em' + (m.group(1) or ''), text)   # "AVM'ler" -> 'a ve emler'
+    def avm(m):   # seslendirmede "AVM" yerine "alışveriş merkezi" (kullanıcı istedi, 2026-12-06)
+        suf = m.group(1) or ''
+        if suf.startswith('l'):                       # AVM'leri -> alışveriş merkezleri
+            return 'alışveriş merkez' + suf
+        if suf.startswith('s'):                       # AVM'si, AVM'sinde -> alışveriş merkezi, merkezinde
+            return 'alışveriş merkez' + suf[1:]
+        for a_, b_ in (('de', 'nde'), ('da', 'nde'), ('den', 'nden'), ('dan', 'nden'), ('ye', 'ne'), ('ya', 'ne'), ('yi', 'ni'), ('yı', 'ni')):
+            if suf == a_:
+                return 'alışveriş merkezi' + b_
+        return 'alışveriş merkezi' + suf
+    text = re.sub(r"\bAVM(?:['’](\w+))?", avm, text)
     return re.sub(r"(\d+)(?:['’](\w+))?", lambda m: tr_number(int(m.group(1))) + (m.group(2) or ''), text)
 
 
