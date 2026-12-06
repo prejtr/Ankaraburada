@@ -6,9 +6,9 @@ export const CASTLE = 'M22 34V18h4.5v3.5h3V18h5v3.5h3V18h4.5v16z';
 export const DOOR = 'M29 34v-4a3 3 0 0 1 6 0v4z';
 
 export const colors = {
-  andezit: '#B5584A',
-  gece: '#14213D',
-  travertin: '#F4EFE6',
+  kirmizi: '#E30A17',
+  koyu: '#18181B',
+  beyaz: '#FFFFFF',
 };
 
 /** İğne + kale + kapı; renkler parametrik. scale: işaretin tuvale oranı. */

@@ -90,12 +90,12 @@ export default function DesignGallery() {
         contentContainerStyle={styles.hList}
       >
         {[
-          ['compass', 'Gezilecek Yerler', '#B5584A'],
-          ['building-2', 'Müzeler', '#2E406B'],
-          ['trees', 'Parklar ve Bahçeler', '#2F7D5B'],
-          ['coffee', 'Kafeler', '#986C22'],
-          ['tent', 'Kamp Alanları', '#73511A'],
-          ['baby', 'Çocuklarla', '#D9A441'],
+          ['compass', 'Gezilecek Yerler', '#E30A17'],
+          ['building-2', 'Müzeler', '#E30A17'],
+          ['trees', 'Parklar ve Bahçeler', '#E30A17'],
+          ['coffee', 'Kafeler', '#E30A17'],
+          ['tent', 'Kamp Alanları', '#E30A17'],
+          ['baby', 'Çocuklarla', '#E30A17'],
         ].map(([icon, label, color]) => (
           <CategoryTile key={label} icon={icon!} label={label!} color={color} />
         ))}

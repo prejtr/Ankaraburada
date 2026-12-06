@@ -2,37 +2,37 @@
  * Ankara Burada tasarım token'ları.
  * Mobil (React Native) ve web (Tailwind) aynı değerleri kullanır.
  *
- * Marka paleti:
- *  - Andezit Gülü: Ankara taşının pembemsi tonu (ana vurgu)
- *  - Başkent Gecesi: koyu zemin / metin
- *  - Bozkır Altını: puan, rozet, sponsorlu etiketi
- *  - Travertin: açık zemin
+ * Marka paleti (beyaz + kırmızı ağırlıklı):
+ *  - Kırmızı: ana vurgu (Türk bayrağı kırmızısı #E30A17; üzerinde beyaz metin WCAG AA)
+ *  - Gri: nötr metin, kenarlık ve koyu tema zeminleri
+ *  - Bozkır Altını: yalnızca puan yıldızı ve "Sponsorlu" etiketi
  */
 
 export const palette = {
-  andezit: {
-    50: '#FBF3F1',
-    100: '#F5E1DD',
-    200: '#EBC2BA',
-    300: '#DC9A8E',
-    400: '#C97464',
-    500: '#B5584A',
-    600: '#9A463A',
-    700: '#7D3830',
-    800: '#5F2B25',
-    900: '#3F1D19',
+  kirmizi: {
+    50: '#FEF2F2',
+    100: '#FDE3E4',
+    200: '#FBCBCD',
+    300: '#F6A3A6',
+    400: '#EE5A5F',
+    500: '#E30A17',
+    600: '#C4161C',
+    700: '#A01217',
+    800: '#7F1115',
+    900: '#4D0A0D',
   },
-  gece: {
-    50: '#EEF1F7',
-    100: '#D5DBE8',
-    200: '#ABB6CF',
-    300: '#7C8BAF',
-    400: '#4F618D',
-    500: '#2E406B',
-    600: '#223155',
-    700: '#1A2647',
-    800: '#14213D',
-    900: '#0B1326',
+  gri: {
+    50: '#F6F6F7',
+    100: '#EDEDEF',
+    200: '#E4E4E7',
+    300: '#D4D4D8',
+    400: '#A1A1AA',
+    500: '#71717A',
+    600: '#5E5E66',
+    700: '#3F3F46',
+    800: '#27272A',
+    900: '#18181B',
+    950: '#111113',
   },
   bozkir: {
     50: '#FCF6E8',
@@ -46,58 +46,52 @@ export const palette = {
     800: '#4E3712',
     900: '#2C1F0A',
   },
-  travertin: {
-    50: '#FBF9F5',
-    100: '#F4EFE6',
-    200: '#E8DFCF',
-    300: '#D6C8B0',
-  },
   white: '#FFFFFF',
   black: '#000000',
-  success: '#2F7D5B',
-  warning: '#C98A1B',
-  danger: '#B8372B',
-  info: '#2E6CA8',
+  success: '#1F7A4D',
+  warning: '#B7791F',
+  danger: '#C4161C',
+  info: '#2563A8',
 } as const;
 
 export type ColorScheme = 'light' | 'dark';
 
 export const semanticColors = {
   light: {
-    background: palette.travertin[100],
+    background: palette.white,
     surface: palette.white,
-    surfaceMuted: palette.travertin[50],
-    border: palette.travertin[200],
-    text: palette.gece[800],
-    textMuted: palette.gece[400],
+    surfaceMuted: palette.gri[50],
+    border: palette.gri[200],
+    text: palette.gri[900],
+    textMuted: palette.gri[600],
     textInverse: palette.white,
-    primary: palette.andezit[500],
-    primaryPressed: palette.andezit[600],
+    primary: palette.kirmizi[500],
+    primaryPressed: palette.kirmizi[600],
     onPrimary: palette.white,
     accent: palette.bozkir[400],
-    onAccent: palette.gece[900],
+    onAccent: palette.gri[900],
     sponsored: palette.bozkir[400],
     success: palette.success,
     warning: palette.warning,
     danger: palette.danger,
   },
   dark: {
-    background: palette.gece[900],
-    surface: palette.gece[800],
-    surfaceMuted: palette.gece[700],
-    border: palette.gece[600],
-    text: palette.travertin[100],
-    textMuted: palette.gece[200],
-    textInverse: palette.gece[900],
-    primary: palette.andezit[400],
-    primaryPressed: palette.andezit[300],
+    background: palette.gri[950],
+    surface: '#1B1B1E',
+    surfaceMuted: palette.gri[800],
+    border: '#2E2E33',
+    text: '#FAFAFA',
+    textMuted: palette.gri[400],
+    textInverse: palette.gri[900],
+    primary: palette.kirmizi[500],
+    primaryPressed: palette.kirmizi[400],
     onPrimary: palette.white,
     accent: palette.bozkir[300],
-    onAccent: palette.gece[900],
+    onAccent: palette.gri[900],
     sponsored: palette.bozkir[300],
-    success: '#4FAF85',
-    warning: '#E3A93C',
-    danger: '#E0675B',
+    success: '#4ADE80',
+    warning: '#F5B544',
+    danger: '#F87171',
   },
 } as const satisfies Record<ColorScheme, Record<string, string>>;
 
@@ -176,14 +170,14 @@ export type TypographyVariant = keyof typeof typography;
 /** Gölgeler (iOS shadow* + Android elevation) */
 export const elevation = {
   card: {
-    shadowColor: '#14213D',
+    shadowColor: '#18181B',
     shadowOpacity: 0.08,
     shadowRadius: 12,
     shadowOffset: { width: 0, height: 4 },
     elevation: 3,
   },
   floating: {
-    shadowColor: '#14213D',
+    shadowColor: '#18181B',
     shadowOpacity: 0.16,
     shadowRadius: 20,
     shadowOffset: { width: 0, height: 8 },

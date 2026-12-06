@@ -17,10 +17,10 @@ export function Badge({ label, tone = 'neutral', onImage }: BadgeProps) {
   const { locale } = useI18n();
   const map: Record<BadgeTone, { bg: string; fg: string }> = {
     demo: {
-      bg: scheme === 'dark' ? palette.gece[600] : palette.gece[100],
-      fg: scheme === 'dark' ? palette.gece[50] : palette.gece[700],
+      bg: scheme === 'dark' ? palette.gri[600] : palette.gri[100],
+      fg: scheme === 'dark' ? palette.gri[50] : palette.gri[700],
     },
-    sponsored: { bg: colors.sponsored, fg: palette.gece[900] },
+    sponsored: { bg: colors.sponsored, fg: palette.gri[900] },
     free: {
       bg: scheme === 'dark' ? '#1E4D3A' : '#E3F1EA',
       fg: scheme === 'dark' ? '#9FDCC0' : colors.success,

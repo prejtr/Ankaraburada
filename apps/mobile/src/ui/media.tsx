@@ -46,9 +46,11 @@ export function PlaceMedia({
       ) : (
         <LinearGradient
           colors={
-            scrim || scheme === 'dark'
-              ? [palette.gece[500], palette.gece[800]]
-              : [palette.andezit[100], palette.travertin[200]]
+            scrim
+              ? [palette.kirmizi[400], palette.kirmizi[700]]
+              : scheme === 'dark'
+                ? [palette.gri[700], palette.gri[800]]
+                : [palette.kirmizi[50], palette.kirmizi[100]]
           }
           start={{ x: 0, y: 0 }}
           end={{ x: 1, y: 1 }}
@@ -57,7 +59,13 @@ export function PlaceMedia({
           <Icon
             name={fallbackIcon}
             strokeWidth={1.5}
-            color={scrim || scheme === 'dark' ? palette.gece[300] : palette.andezit[300]}
+            color={
+              scrim
+                ? palette.kirmizi[100]
+                : scheme === 'dark'
+                  ? palette.gri[400]
+                  : palette.kirmizi[300]
+            }
             size={scrim ? 56 : 36}
           />
         </LinearGradient>
@@ -75,6 +83,6 @@ export function PlaceMedia({
 }
 
 const styles = StyleSheet.create({
-  root: { overflow: 'hidden', backgroundColor: palette.travertin[200] },
+  root: { overflow: 'hidden', backgroundColor: palette.gri[100] },
   center: { alignItems: 'center', justifyContent: 'center' },
 });

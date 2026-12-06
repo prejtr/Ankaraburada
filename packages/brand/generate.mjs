@@ -9,13 +9,13 @@ const here = dirname(fileURLToPath(import.meta.url));
 const root = join(here, '..', '..');
 const mobile = join(root, 'apps/mobile/assets/images');
 
-const { andezit, gece, travertin } = colors;
+const { kirmizi, koyu, beyaz } = colors;
 
 const svgs = {
-  'mark.svg': markSvg({ pin: andezit, castle: travertin }),
-  'mark-on-dark.svg': markSvg({ pin: travertin, castle: andezit }),
-  'app-icon.svg': markSvg({ bg: andezit, pin: travertin, castle: andezit, scale: 0.62 }),
-  'mono.svg': monoSvg({ color: gece }),
+  'mark.svg': markSvg({ pin: kirmizi, castle: beyaz }),
+  'mark-on-dark.svg': markSvg({ pin: beyaz, castle: kirmizi }),
+  'app-icon.svg': markSvg({ bg: kirmizi, pin: beyaz, castle: kirmizi, scale: 0.62 }),
+  'mono.svg': monoSvg({ color: koyu }),
 };
 mkdirSync(join(here, 'svg'), { recursive: true });
 for (const [name, svg] of Object.entries(svgs)) writeFileSync(join(here, 'svg', name), svg);
@@ -33,12 +33,12 @@ async function png(svg, size, out) {
 await png(svgs['app-icon.svg'], 1024, join(mobile, 'icon.png'));
 // Android adaptive icon: ön plan güvenli alanda (~%66), arka plan düz renk
 await png(
-  markSvg({ pin: travertin, castle: andezit, scale: 0.5 }),
+  markSvg({ pin: beyaz, castle: kirmizi, scale: 0.5 }),
   512,
   join(mobile, 'android-icon-foreground.png'),
 );
 await png(
-  `<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64"><rect width="64" height="64" fill="${andezit}"/></svg>`,
+  `<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64"><rect width="64" height="64" fill="${kirmizi}"/></svg>`,
   512,
   join(mobile, 'android-icon-background.png'),
 );
@@ -54,7 +54,7 @@ await png(svgs['app-icon.svg'], 48, join(mobile, 'favicon.png'));
 // Web panelleri: Next.js app/icon.png ve app/apple-icon.png kurallarıyla otomatik kullanılır
 for (const app of ['admin', 'business']) {
   await png(
-    markSvg({ bg: andezit, pin: travertin, castle: andezit, scale: 0.7, radius: 14 }),
+    markSvg({ bg: kirmizi, pin: beyaz, castle: kirmizi, scale: 0.7, radius: 14 }),
     64,
     join(root, `apps/${app}/src/app/icon.png`),
   );

@@ -2,29 +2,29 @@
 
 /* Ankara Burada marka token'ları (@ab/design-tokens ile aynı değerler) */
 :root {
-  --background: #f4efe6;
+  --background: #f6f6f7;
   --surface: #ffffff;
-  --border: #e8dfcf;
-  --foreground: #14213d;
-  --muted: #4f618d;
-  --primary: #b5584a;
+  --border: #e4e4e7;
+  --foreground: #18181b;
+  --muted: #5e5e66;
+  --primary: #e30a17;
   --primary-foreground: #ffffff;
   --accent: #d9a441;
-  --success: #2f7d5b;
-  --danger: #b8372b;
+  --success: #1f7a4d;
+  --danger: #c4161c;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0b1326;
-    --surface: #14213d;
-    --border: #223155;
-    --foreground: #f4efe6;
-    --muted: #abb6cf;
-    --primary: #c97464;
+    --background: #111113;
+    --surface: #1b1b1e;
+    --border: #2e2e33;
+    --foreground: #fafafa;
+    --muted: #a1a1aa;
+    --primary: #e30a17;
     --accent: #e5bc5e;
-    --success: #4faf85;
-    --danger: #e0675b;
+    --success: #4ade80;
+    --danger: #f87171;
   }
 }
 

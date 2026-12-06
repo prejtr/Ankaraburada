@@ -117,8 +117,8 @@ export function PlaceCard({
       <Icon
         name="heart"
         size={18}
-        color={isFavorite ? palette.andezit[400] : palette.white}
-        fill={isFavorite ? palette.andezit[400] : 'none'}
+        color={isFavorite ? palette.kirmizi[400] : palette.white}
+        fill={isFavorite ? palette.kirmizi[400] : 'none'}
       />
     </PressableScale>
   ) : null;
@@ -174,8 +174,8 @@ export function PlaceCard({
         <Icon
           name="heart"
           size={20}
-          color={isFavorite ? palette.andezit[400] : colors.textMuted}
-          fill={isFavorite ? palette.andezit[400] : 'none'}
+          color={isFavorite ? palette.kirmizi[400] : colors.textMuted}
+          fill={isFavorite ? palette.kirmizi[400] : 'none'}
         />
       </PressableScale>
     ) : null;

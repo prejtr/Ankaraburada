@@ -1,14 +1,18 @@
 import { NativeTabs } from 'expo-router/native-tabs';
 import { useI18n } from '@/i18n';
+import { palette } from '@ab/design-tokens';
 import { useAppTheme } from '@/theme';
 
 export default function TabsLayout() {
   const { t } = useI18n();
-  const { colors } = useAppTheme();
+  const { colors, scheme } = useAppTheme();
   return (
     <NativeTabs
       backgroundColor={colors.surface}
-      labelStyle={{ selected: { color: colors.primary } }}
+      tintColor={colors.primary}
+      // Android ve web'de seçili sekmenin arkasındaki gösterge: açık kırmızı zemin
+      indicatorColor={scheme === 'dark' ? palette.kirmizi[900] : palette.kirmizi[50]}
+      labelStyle={{ selected: { color: scheme === 'dark' ? palette.white : colors.primary } }}
     >
       <NativeTabs.Trigger name="index">
         <NativeTabs.Trigger.Label>{t('tabs.explore')}</NativeTabs.Trigger.Label>

@@ -86,7 +86,7 @@ const badgeTones: Record<string, string> = {
   expired: 'bg-border text-muted',
   refunded: 'bg-border text-muted',
   failed: 'bg-danger/15 text-danger',
-  demo: 'bg-[#4f618d]/15 text-[#4f618d] dark:text-[#abb6cf]',
+  demo: 'bg-[#71717a]/15 text-[#5e5e66] dark:text-[#a1a1aa]',
 };
 
 export function Badge({ tone, children }: { tone: string; children?: ReactNode }) {

@@ -9,8 +9,8 @@ const CASTLE = 'M22 34V18h4.5v3.5h3V18h5v3.5h3V18h4.5v16z';
 const DOOR = 'M29 34v-4a3 3 0 0 1 6 0v4z';
 
 export function LogoMark({ size = 32, inverse = false }: { size?: number; inverse?: boolean }) {
-  const pin = inverse ? palette.travertin[100] : palette.andezit[500];
-  const castle = inverse ? palette.andezit[500] : palette.travertin[100];
+  const pin = inverse ? palette.white : palette.kirmizi[500];
+  const castle = inverse ? palette.kirmizi[500] : palette.white;
   return (
     <View aria-hidden importantForAccessibility="no-hide-descendants">
       <Svg width={size} height={size} viewBox="0 0 64 64">

@@ -473,8 +473,8 @@ function RoundButton({
       <Icon
         name={icon}
         size={22}
-        color={selected ? palette.andezit[400] : palette.white}
-        fill={selected ? palette.andezit[400] : 'none'}
+        color={selected ? palette.kirmizi[400] : palette.white}
+        fill={selected ? palette.kirmizi[400] : 'none'}
       />
     </Pressable>
   );
