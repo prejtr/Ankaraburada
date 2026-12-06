@@ -57,69 +57,69 @@ canvas{display:block;width:100%;height:auto;border-radius:10px;border:1px solid 
 {
 const W=1080,H=1350,ACC="#d0765a",NAVY="#22304a",GOLD="#c9a24d",GREY="#6b6258",EDGE="#ece2d2",IMDB="#f5c518",FF="Inter, system-ui, sans-serif",KEY="yilbasi-film-post-v2",PER=5;
 const CATS=["Efsane Klasikler","Ailece İzlemelik","Animasyon Şöleni","Masalsı Animasyonlar","Romantik Noel","Yılbaşı Gecesi Aşkları","Bol Kahkaha","Yılbaşında Aksiyon","Büyülü Dünyalar","Duygusal ve Derin","Karanlık Noeller","Müzikal ve Nostalji"];
-// [ad, orijinal ad (Türkçe adı varsa), süre, IMDb, tür]
+// [ad, orijinal ad (Türkçe adı varsa), süre, IMDb, tür, yıl]
 const D=[
-["Şahane Hayat","It's a Wonderful Life","130 dk","8.6","Dram, Fantastik"],
-["34. Cadde'deki Mucize","Miracle on 34th Street","96 dk","7.9","Komedi, Dram"],
-["Garsoniyer","The Apartment","125 dk","8.3","Komedi, Romantik"],
-["Köşedeki Dükkân","The Shop Around the Corner","99 dk","8.0","Romantik Komedi"],
-["Beyaz Noel","White Christmas","120 dk","7.6","Müzikal, Romantik"],
-["Evde Tek Başına","Home Alone","103 dk","7.8","Komedi, Aile"],
-["Evde Tek Başına 2: New York'ta Kayıp","Home Alone 2: Lost in New York","120 dk","6.9","Komedi, Aile"],
-["National Lampoon's Christmas Vacation","","97 dk","7.5","Komedi"],
-["The Santa Clause","","97 dk","6.6","Komedi, Aile"],
-["Noel Günlükleri","The Christmas Chronicles","104 dk","7.0","Macera, Aile"],
-["Klaus","","96 dk","8.2","Animasyon, Komedi"],
-["Kutup Ekspresi","The Polar Express","100 dk","6.6","Animasyon, Macera"],
-["Arthur Christmas","","97 dk","7.1","Animasyon, Komedi"],
-["Efsane Koruyucular","Rise of the Guardians","97 dk","7.2","Animasyon, Fantastik"],
-["Tokyo Godfathers","","92 dk","7.8","Animasyon, Dram"],
-["Noel Gecesi Kabusu","The Nightmare Before Christmas","76 dk","7.9","Animasyon, Müzikal"],
-["Noel Şarkısı","A Christmas Carol","96 dk","6.8","Animasyon, Dram"],
-["Karlar Ülkesi","Frozen","102 dk","7.4","Animasyon, Müzikal"],
-["That Christmas","","91 dk","6.8","Animasyon, Komedi"],
-["Grinç","The Grinch","85 dk","6.4","Animasyon, Komedi"],
-["Aşk Her Yerde","Love Actually","135 dk","7.5","Romantik Komedi"],
-["Aşk Tatilde","The Holiday","136 dk","7.0","Romantik Komedi"],
-["Geçen Noel","Last Christmas","103 dk","6.5","Romantik Komedi"],
-["Serendipity","","90 dk","6.8","Romantik Komedi"],
-["Happiest Season","","102 dk","6.6","Romantik Komedi"],
-["Harry Sally ile Tanışınca","When Harry Met Sally...","95 dk","7.7","Romantik Komedi"],
-["Bridget Jones'un Günlüğü","Bridget Jones's Diary","97 dk","6.8","Romantik Komedi"],
-["About a Boy","","101 dk","7.1","Komedi, Dram"],
-["Carol","","118 dk","7.2","Romantik, Dram"],
-["Yılbaşı Gecesi","New Year's Eve","118 dk","5.6","Romantik Komedi"],
-["Elf","","97 dk","7.1","Komedi, Fantastik"],
-["Scrooged","","101 dk","6.9","Komedi, Fantastik"],
-["Trading Places","","116 dk","7.5","Komedi"],
-["Kötü Noel Baba","Bad Santa","92 dk","7.0","Kara Komedi"],
-["The Night Before","","101 dk","6.4","Komedi"],
-["Zor Ölüm","Die Hard","132 dk","8.2","Aksiyon, Gerilim"],
-["Cehennem Silahı","Lethal Weapon","109 dk","7.6","Aksiyon, Polisiye"],
-["Kiss Kiss Bang Bang","","103 dk","7.5","Aksiyon, Komedi"],
-["Violent Night","","112 dk","6.7","Aksiyon, Komedi"],
-["Carry-On","","119 dk","6.5","Aksiyon, Gerilim"],
-["Harry Potter ve Felsefe Taşı","Harry Potter and the Philosopher's Stone","152 dk","7.7","Fantastik, Macera"],
-["Makas Eller","Edward Scissorhands","105 dk","7.8","Fantastik, Romantik"],
-["Narnia Günlükleri: Aslan, Cadı ve Dolap","The Chronicles of Narnia: The Lion, the Witch and the Wardrobe","143 dk","6.9","Fantastik, Macera"],
-["A Boy Called Christmas","","106 dk","6.7","Fantastik, Aile"],
-["Red One","","123 dk","6.2","Aksiyon, Fantastik"],
-["The Holdovers","","133 dk","7.9","Komedi, Dram"],
-["Küçük Kadınlar","Little Women","135 dk","7.8","Dram, Romantik"],
-["Mutlu Noeller","Joyeux Noël","116 dk","7.6","Dram, Savaş"],
-["Noel'i İcat Eden Adam","The Man Who Invented Christmas","104 dk","7.0","Biyografi, Dram"],
-["Spencer","","117 dk","6.5","Biyografi, Dram"],
-["Gremlinler","Gremlins","106 dk","7.3","Korku, Komedi"],
-["In Bruges","","107 dk","7.9","Kara Komedi, Suç"],
-["Batman Dönüyor","Batman Returns","126 dk","7.1","Aksiyon, Fantastik"],
-["Krampus","","98 dk","6.2","Korku, Komedi"],
-["Gözü Tamamen Kapalı","Eyes Wide Shut","159 dk","7.5","Gerilim, Dram"],
-["The Muppet Christmas Carol","","85 dk","7.8","Müzikal, Aile"],
-["A Christmas Story","","93 dk","7.9","Komedi, Aile"],
-["Holiday Inn","","100 dk","7.3","Müzikal, Komedi"],
-["Spirited","","127 dk","6.6","Müzikal, Komedi"],
-["Jingle Jangle: A Christmas Journey","","122 dk","6.4","Müzikal, Fantastik"]];
-const fresh=()=>({title:"YILBAŞINDA İZLENECEK 60 FİLM",ts:66,sub:"Battaniyeni al, kakaonu hazırla",cats:CATS.slice(),noPoster:false,ev:D.map(([name,orig,dur,imdb,genre],k)=>({name,orig,dur,imdb,genre,img:"",cov:`covers/${String(k+1).padStart(2,"0")}.jpg`}))});
+["Şahane Hayat","It's a Wonderful Life","130 dk","8.6","Dram, Fantastik","1946"],
+["34. Cadde'deki Mucize","Miracle on 34th Street","96 dk","7.9","Komedi, Dram","1947"],
+["Garsoniyer","The Apartment","125 dk","8.3","Komedi, Romantik","1960"],
+["Köşedeki Dükkân","The Shop Around the Corner","99 dk","8.0","Romantik Komedi","1940"],
+["Beyaz Noel","White Christmas","120 dk","7.6","Müzikal, Romantik","1954"],
+["Evde Tek Başına","Home Alone","103 dk","7.8","Komedi, Aile","1990"],
+["Evde Tek Başına 2: New York'ta Kayıp","Home Alone 2: Lost in New York","120 dk","6.9","Komedi, Aile","1992"],
+["National Lampoon's Christmas Vacation","","97 dk","7.5","Komedi","1989"],
+["The Santa Clause","","97 dk","6.6","Komedi, Aile","1994"],
+["Noel Günlükleri","The Christmas Chronicles","104 dk","7.0","Macera, Aile","2018"],
+["Klaus","","96 dk","8.2","Animasyon, Komedi","2019"],
+["Kutup Ekspresi","The Polar Express","100 dk","6.6","Animasyon, Macera","2004"],
+["Arthur Christmas","","97 dk","7.1","Animasyon, Komedi","2011"],
+["Efsane Koruyucular","Rise of the Guardians","97 dk","7.2","Animasyon, Fantastik","2012"],
+["Tokyo Godfathers","","92 dk","7.8","Animasyon, Dram","2003"],
+["Noel Gecesi Kabusu","The Nightmare Before Christmas","76 dk","7.9","Animasyon, Müzikal","1993"],
+["Noel Şarkısı","A Christmas Carol","96 dk","6.8","Animasyon, Dram","2009"],
+["Karlar Ülkesi","Frozen","102 dk","7.4","Animasyon, Müzikal","2013"],
+["That Christmas","","91 dk","6.8","Animasyon, Komedi","2024"],
+["Grinç","The Grinch","85 dk","6.4","Animasyon, Komedi","2018"],
+["Aşk Her Yerde","Love Actually","135 dk","7.5","Romantik Komedi","2003"],
+["Aşk Tatilde","The Holiday","136 dk","7.0","Romantik Komedi","2006"],
+["Geçen Noel","Last Christmas","103 dk","6.5","Romantik Komedi","2019"],
+["Serendipity","","90 dk","6.8","Romantik Komedi","2001"],
+["Happiest Season","","102 dk","6.6","Romantik Komedi","2020"],
+["Harry Sally ile Tanışınca","When Harry Met Sally...","95 dk","7.7","Romantik Komedi","1989"],
+["Bridget Jones'un Günlüğü","Bridget Jones's Diary","97 dk","6.8","Romantik Komedi","2001"],
+["About a Boy","","101 dk","7.1","Komedi, Dram","2002"],
+["Carol","","118 dk","7.2","Romantik, Dram","2015"],
+["Yılbaşı Gecesi","New Year's Eve","118 dk","5.6","Romantik Komedi","2011"],
+["Elf","","97 dk","7.1","Komedi, Fantastik","2003"],
+["Scrooged","","101 dk","6.9","Komedi, Fantastik","1988"],
+["Trading Places","","116 dk","7.5","Komedi","1983"],
+["Kötü Noel Baba","Bad Santa","92 dk","7.0","Kara Komedi","2003"],
+["The Night Before","","101 dk","6.4","Komedi","2015"],
+["Zor Ölüm","Die Hard","132 dk","8.2","Aksiyon, Gerilim","1988"],
+["Cehennem Silahı","Lethal Weapon","109 dk","7.6","Aksiyon, Polisiye","1987"],
+["Kiss Kiss Bang Bang","","103 dk","7.5","Aksiyon, Komedi","2005"],
+["Violent Night","","112 dk","6.7","Aksiyon, Komedi","2022"],
+["Carry-On","","119 dk","6.5","Aksiyon, Gerilim","2024"],
+["Harry Potter ve Felsefe Taşı","Harry Potter and the Philosopher's Stone","152 dk","7.7","Fantastik, Macera","2001"],
+["Makas Eller","Edward Scissorhands","105 dk","7.8","Fantastik, Romantik","1990"],
+["Narnia Günlükleri: Aslan, Cadı ve Dolap","The Chronicles of Narnia: The Lion, the Witch and the Wardrobe","143 dk","6.9","Fantastik, Macera","2005"],
+["A Boy Called Christmas","","106 dk","6.7","Fantastik, Aile","2021"],
+["Red One","","123 dk","6.2","Aksiyon, Fantastik","2024"],
+["The Holdovers","","133 dk","7.9","Komedi, Dram","2023"],
+["Küçük Kadınlar","Little Women","135 dk","7.8","Dram, Romantik","2019"],
+["Mutlu Noeller","Joyeux Noël","116 dk","7.6","Dram, Savaş","2005"],
+["Noel'i İcat Eden Adam","The Man Who Invented Christmas","104 dk","7.0","Biyografi, Dram","2017"],
+["Spencer","","117 dk","6.5","Biyografi, Dram","2021"],
+["Gremlinler","Gremlins","106 dk","7.3","Korku, Komedi","1984"],
+["In Bruges","","107 dk","7.9","Kara Komedi, Suç","2008"],
+["Batman Dönüyor","Batman Returns","126 dk","7.1","Aksiyon, Fantastik","1992"],
+["Krampus","","98 dk","6.2","Korku, Komedi","2015"],
+["Gözü Tamamen Kapalı","Eyes Wide Shut","159 dk","7.5","Gerilim, Dram","1999"],
+["The Muppet Christmas Carol","","85 dk","7.8","Müzikal, Aile","1992"],
+["A Christmas Story","","93 dk","7.9","Komedi, Aile","1983"],
+["Holiday Inn","","100 dk","7.3","Müzikal, Komedi","1942"],
+["Spirited","","127 dk","6.6","Müzikal, Komedi","2022"],
+["Jingle Jangle: A Christmas Journey","","122 dk","6.4","Müzikal, Fantastik","2020"]];
+const fresh=()=>({title:"YILBAŞINDA İZLENECEK 60 FİLM",ts:66,sub:"Battaniyeni al, kakaonu hazırla",cats:CATS.slice(),noPoster:false,ev:D.map(([name,orig,dur,imdb,genre,year],k)=>({name,orig,dur,imdb,genre,year,img:"",cov:`covers/${String(k+1).padStart(2,"0")}.jpg`}))});
 let S=fresh();
 try{const v=JSON.parse(localStorage.getItem(KEY));if(v&&Array.isArray(v.ev)&&v.ev.length>0)S=v}catch(e){}
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
@@ -170,9 +170,10 @@ L=L.slice(0,2);const lhN=size*1.1,blockH=L.length*lhN+(orig?30:0),top=y+(118-blo
 c.fillStyle=NAVY;L.forEach((l,m)=>{c.font=`800 ${size}px ${FF}`;c.fillText(l,tx,top+m*lhN)});
 if(orig){fit(c,orig,nmax,500,23,16);c.fillStyle="#9a9086";c.fillText(orig,tx,top+L.length*lhN-lhN/2+16)}
 const my=y+140;c.fillStyle=GOLD;c.fillRect(tx,my-15,4,30);
-const dur=e.dur||"";c.font=`600 28px ${FF}`;const dw=c.measureText(dur).width;
-const gmax=nmax-18-dw-80;fit(c,e.genre||"",gmax,600,28,18);c.fillStyle=GREY;c.fillText(e.genre||"",tx+18,my);const gw=c.measureText(e.genre||"").width;
-const dx=tx+18+gw+30;clock(c,dx,my);c.font=`600 28px ${FF}`;c.fillStyle=GREY;c.fillText(dur,dx+40,my);
+const dur=e.dur||"",yr=(e.year||"").trim();c.font=`600 28px ${FF}`;const dw=c.measureText(dur).width;
+let gx=tx+18;if(yr){c.font=`800 28px ${FF}`;c.fillStyle=NAVY;c.fillText(yr,gx,my);gx+=c.measureText(yr).width;c.font=`600 28px ${FF}`;c.fillStyle=GREY;c.fillText(" · ",gx,my);gx+=c.measureText(" · ").width}
+const gmax=tx+nmax-gx-dw-80;fit(c,e.genre||"",gmax,600,28,16);c.fillStyle=GREY;c.fillText(e.genre||"",gx,my);const gw=c.measureText(e.genre||"").width;
+const dx=gx+gw+30;clock(c,dx,my);c.font=`600 28px ${FF}`;c.fillStyle=GREY;c.fillText(dur,dx+40,my);
 c.fillStyle=IMDB;rr(c,bx,y+33,124,104,20);c.fill();c.fillStyle="#111";c.textAlign="center";
 c.font=`800 22px ${FF}`;c.fillText("IMDb",bx+62,y+60);fit(c,e.imdb||"–",110,800,44,26);c.fillText(e.imdb||"–",bx+62,y+104);c.textAlign="left";
 });
@@ -187,7 +188,7 @@ const th=k=>{const t=$("th"+k);if(!t)return;const e=S.ev[k],s=e.img||(S.noPoster
 const loadImg=url=>IMC.has(url)?Promise.resolve():new Promise(r=>{const i=new Image();i.onload=()=>{IMC.set(url,i);r()};i.onerror=()=>r();i.src=url});
 function build(){
 fix();const n=nSl();
-$("slides").innerHTML=Array.from({length:n},(_,i)=>`<section><h2>Görsel ${i+1}/${n}</h2><label class="t" for="cat${i}">Bölüm adı</label><input type="text" id="cat${i}" data-cat="${i}"><canvas id="c${i}" width="1080" height="1350" style="margin-top:10px"></canvas>${S.ev.slice(i*PER,i*PER+PER).map((_,j)=>{const k=i*PER+j;return `<div class="ev"><span class="n">${k+1}</span><div class="f"><input class="w" type="text" data-k="${k}" data-f="name" placeholder="Film adı (Türkçe)"><input class="w" type="text" data-k="${k}" data-f="orig" placeholder="Orijinal adı (Türkçe adı aynıysa boş bırak)"><input type="text" data-k="${k}" data-f="dur" placeholder="Süre (örn. 120 dk)"><input type="text" data-k="${k}" data-f="imdb" placeholder="IMDb puanı"><input class="w" type="text" data-k="${k}" data-f="genre" placeholder="Tür"></div><div class="im"><img id="th${k}" alt="" hidden><label class="btn">Kapak ekle<input type="file" accept="image/*" hidden data-k="${k}"></label><button class="btn" id="ri${k}" data-ri="${k}" hidden>Kapağı sil</button><button class="btn dng" data-rm="${k}">Kaldır</button></div></div>`}).join("")}</section>`).join("");
+$("slides").innerHTML=Array.from({length:n},(_,i)=>`<section><h2>Görsel ${i+1}/${n}</h2><label class="t" for="cat${i}">Bölüm adı</label><input type="text" id="cat${i}" data-cat="${i}"><canvas id="c${i}" width="1080" height="1350" style="margin-top:10px"></canvas>${S.ev.slice(i*PER,i*PER+PER).map((_,j)=>{const k=i*PER+j;return `<div class="ev"><span class="n">${k+1}</span><div class="f"><input class="w" type="text" data-k="${k}" data-f="name" placeholder="Film adı (Türkçe)"><input class="w" type="text" data-k="${k}" data-f="orig" placeholder="Orijinal adı (Türkçe adı aynıysa boş bırak)"><input type="text" data-k="${k}" data-f="dur" placeholder="Süre (örn. 120 dk)"><input type="text" data-k="${k}" data-f="imdb" placeholder="IMDb puanı"><input type="text" data-k="${k}" data-f="year" placeholder="Yıl" inputmode="numeric"><input type="text" data-k="${k}" data-f="genre" placeholder="Tür"></div><div class="im"><img id="th${k}" alt="" hidden><label class="btn">Kapak ekle<input type="file" accept="image/*" hidden data-k="${k}"></label><button class="btn" id="ri${k}" data-ri="${k}" hidden>Kapağı sil</button><button class="btn dng" data-rm="${k}">Kaldır</button></div></div>`}).join("")}</section>`).join("");
 document.querySelectorAll("input[data-f]").forEach(i=>{i.value=S.ev[i.dataset.k][i.dataset.f]||""});
 document.querySelectorAll("input[data-cat]").forEach(i=>{i.value=S.cats[i.dataset.cat]||""});
 S.ev.forEach((e,k)=>th(k));paint()}
@@ -201,7 +202,7 @@ let armed=false;
 document.addEventListener("click",async e=>{const d=e.target.dataset||{};
 if(d.ri!==undefined){S.ev[d.ri].img="";th(+d.ri);draw()}
 else if(d.rm!==undefined){if(S.ev.length<2){msg("En az 1 film kalmalı");return}S.ev.splice(+d.rm,1);build();msg("Film kaldırıldı")}
-else if(e.target.id==="add"){S.ev.push({name:"Yeni film",orig:"",dur:"100 dk",imdb:"7.0",genre:"Tür",img:""});build();const el=document.querySelector(`input[data-k="${S.ev.length-1}"][data-f="name"]`);if(el)el.scrollIntoView({block:"center"});msg("Film eklendi")}
+else if(e.target.id==="add"){S.ev.push({name:"Yeni film",orig:"",year:"",dur:"100 dk",imdb:"7.0",genre:"Tür",img:""});build();const el=document.querySelector(`input[data-k="${S.ev.length-1}"][data-f="name"]`);if(el)el.scrollIntoView({block:"center"});msg("Film eklendi")}
 else if(e.target.id==="reset"){if(!armed){armed=true;e.target.textContent="Emin misin? Tekrar bas (eklediğin kapaklar silinir)";setTimeout(()=>{armed=false;e.target.textContent="Varsayılan 60 filme dön"},4000);return}
 armed=false;e.target.textContent="Varsayılan 60 filme dön";S=fresh();fillTop();await Promise.all(S.ev.map(e=>loadImg(e.cov)));build();msg("Varsayılan liste yüklendi, kalıcı olması için Kaydet’e bas")}});
 document.addEventListener("change",async e=>{const t=e.target;if(t.type!=="file"||!t.files[0])return;const k=+t.dataset.k;
@@ -218,7 +219,7 @@ msg("Kaydediliyor…");let local=false,err="";
 try{localStorage.setItem(KEY,JSON.stringify(S));local=true}catch(e){}
 if(DB){try{
 for(const e of S.ev){if(e.img&&!savedImg.has(e.iid)){await ref("img_"+e.iid).set({d:e.img});savedImg.add(e.iid)}}
-await ref("state2").set({json:JSON.stringify({title:S.title,ts:S.ts,sub:S.sub,cats:S.cats,noPoster:!!S.noPoster,ev:S.ev.map(e=>({name:e.name,orig:e.orig||"",cov:e.cov||"",dur:e.dur,imdb:e.imdb,genre:e.genre,iid:e.img?e.iid:""}))})});
+await ref("state2").set({json:JSON.stringify({title:S.title,ts:S.ts,sub:S.sub,cats:S.cats,noPoster:!!S.noPoster,ev:S.ev.map(e=>({name:e.name,orig:e.orig||"",cov:e.cov||"",dur:e.dur,imdb:e.imdb,year:e.year||"",genre:e.genre,iid:e.img?e.iid:""}))})});
 msg("Kaydedildi ✓");return}catch(e){err=(e&&e.message)||String(e)}}
 msg(local?"Sadece bu cihazda kaydedildi"+(err?" (hesaba kaydedilemedi: "+err+")":""):"Kaydedilemedi"+(err?": "+err:""))};
 $("zip").onclick=async()=>{
@@ -238,7 +239,7 @@ const fonts=Promise.race([Promise.all(["500","600","800"].map(w=>document.fonts.
 msg("Yükleniyor…");
 const rem=await Promise.race([(async()=>{await initStore();return loadRemote()})(),new Promise(r=>setTimeout(()=>r(null),9000))]);
 if(rem&&Array.isArray(rem.ev)&&rem.ev.length)S=rem;
-fix();S.ev.forEach(e=>{if(e.img&&!e.iid)e.iid=uid()});
+fix();const YR=new Map(D.flatMap(d=>[[d[0],d[5]],[d[1],d[5]]]).filter(x=>x[0]));S.ev.forEach(e=>{if(e.img&&!e.iid)e.iid=uid();if(e.year===undefined)e.year=YR.get(e.orig)||YR.get(e.name)||""});
 fillTop();
 await Promise.all([fonts,...S.ev.map(e=>e.img?loadImg(e.img):0),...S.ev.map(e=>e.cov?loadImg(e.cov):0)]);build();msg("");
 })();
