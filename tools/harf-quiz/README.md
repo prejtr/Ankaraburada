@@ -19,10 +19,14 @@ Kullanıcının beğendiği sürüm (2026-12-04) bu ayarlarla üretildi; `build.
 - Cevaplar soru bağlamıyla (previous_text) seslendirilir; perdesi 100-140 Hz dışında kalan (aşırı neşeli/tiz
   ya da tok) okunuşlar otomatik yeniden üretilir ve en dengelisi seçilir (`say_answer`, `PITCH_OK`).
 - Testin adı her zaman **"Ne kadar Ankaralısın?"**; giriş: "Ne kadar Ankaralısın testi! Hazır mısın? Başlıyoruz!"
+- 2026-12-06'dan itibaren her quizin bir **konusu** var (başlık sabit, konu değişir): `--konu "AVM'ler"`
+  (ekranda başlık satırı ve giriş kartı), `--konu-okunus "Ankara'nın AVM'leri"` (girişte "Bugünkü konumuz: ...").
+- Renk teması varsayılan **kırmızı** (`--tema kirmizi`; eski lacivert için `--tema lacivert`).
+- "AVM" seslendirmede otomatik "a ve em" okunur (`speakable()`).
 
 ## Video üretme
 ```bash
-ELEVENLABS_API_KEY=... python3 build.py        # → build/harf-quiz.mp4
+python3 build.py --konu "AVM'ler" --konu-okunus "Ankara'nın AVM'leri"   # → build/harf-quiz.mp4
 python3 build.py --sadece-ses                  # yalnızca ses + zaman çizelgesi (süre kontrolü)
 python3 build.py --motor piper --ses voices/tr_TR-dfki-medium.onnx   # anahtarsız yedek
 ```

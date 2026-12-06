@@ -1,14 +1,12 @@
 # NO | Soru | Ekrandaki cevap | kısa açıklama | görsel (isteğe bağlı odak: dosya.jpg#x,y yüzde) | sunucunun okuyacağı cevap | okunacak soru (boşsa ekrandaki soru)
-# Quiz 2 — önceki quiz: quizler/quiz1-sorular.txt
-1 | Ankara'nın en kalabalık ilçesi? | ÇANKAYA | 2024 · yaklaşık 947 bin kişi | gorseller/q2-01.jpg#50,45 | Çankaya! | İlk sorumuz geliyor! Ankara'nın en kalabalık ilçesi hangisi?
-2 | Üzümüyle meşhur Ankara ilçesi? | KALECİK | Kalecik Karası | gorseller/04.jpg | Kalecik. | Üzümüyle meşhur Ankara ilçesi hangisi?
-3 | Kuğulu Park hangi yıl açıldı? | 1958 | Kavaklıdere · Çankaya | gorseller/q2-03.jpg | 1958! | Kuğulu Park hangi yıl açıldı?
-4 | Tarihi Roma Hamamı hangi ilçede? | ALTINDAĞ | Ulus · Roma dönemi | gorseller/q2-04.jpg | Altındağ! | Tarihi Roma Hamamı hangi ilçede?
-5 | Cumhuriyet tarihinin ilk müzesi? | ETNOGRAFYA MÜZESİ | Cumhuriyet'in ilk müzesi | gorseller/q2-05.jpg#52,60 | Etnografya Müzesi! | Cumhuriyet tarihinin ilk müzesi hangisi?
-6 | Nallıhan'da renkli tepelerin eteğindeki doğal alan? | KUŞ CENNETİ | Nallıhan Kuş Cenneti | gorseller/q2-06.jpg | Kuş Cenneti! | Nallıhan'da, renkli tepelerin eteğindeki doğal alanın adı ne?
-7 | Ankara'nın en yüksek dağı? | IŞIK DAĞI | Kızılcahamam · yaklaşık 2015 m | gorseller/q2-07.jpg#55,20 | Işık Dağı! | Peki, Ankara'nın en yüksek dağı hangisi?
-8 | Sarması, kurusu ve güveciyle meşhur ilçe? | BEYPAZARI | Sarma, kuru ve güveç | gorseller/23.jpg | Beypazarı! | Sarması, kurusu ve güveciyle meşhur ilçe hangisi?
-9 | Ankaralılardan sonra Ankara'da en çok nereli var? | ÇORUMLU | TÜİK · yaklaşık 440 bin kişi | gorseller/q2-09.jpg#30,45 | Çorumlu! | Bakalım bunu bilen var mı: Ankaralılardan sonra Ankara'da en çok nereli var?
-10 | Şehir merkezine en uzak ilçe? | EVREN | Merkeze yaklaşık 177 km | gorseller/12.jpg | Evren! | Ankara'nın şehir merkezine en uzak ilçesi hangisi?
-11 | Dünyanın en büyük ikinci tümülüsü hangi ilçede? | POLATLI | Gordion · Midas Tümülüsü | gorseller/13.jpg | Polatlı! | Dünyanın en büyük ikinci tümülüsü Ankara'nın hangi ilçesinde?
-12 | 1997'de Avrupa'da Yılın Müzesi seçilen müze? | ANADOLU MEDENİYETLERİ MÜZESİ | 1997 Avrupa Yılın Müzesi Ödülü | gorseller/q2-12.jpg#55,50 | Anadolu Medeniyetleri Müzesi! | Son soru geliyor! Bin dokuz yüz doksan yedi yılında Avrupa'da Yılın Müzesi seçilen Ankara müzesi hangisi?
+# Quiz 3 — konu: AVM'ler · önceki quiz: quizler/quiz2-sorular.txt
+1 | 1989'da açılan, Ankara'nın ilk AVM'si sayılan yer? | ATAKULE | 1989 · Çankaya | gorseller/q3-01.jpg | Atakule! | İlk sorumuz geliyor! Bin dokuz yüz seksen dokuzda açılan, Ankara'nın ilk AVM'si sayılan yer neresi?
+2 | 1999'da "Migros AVM" adıyla açılan AVM'nin bugünkü adı? | ANKAMALL | Akköprü · 2006'da adı değişti | gorseller/q3-02.jpg | Ankamol! | Bin dokuz yüz doksan dokuzda Migros AVM adıyla açılan alışveriş merkezinin bugünkü adı ne?
+3 | Eskişehir yolunda Cepa'nın hemen yanındaki AVM? | KENTPARK | Eskişehir yolu · Çankaya | gorseller/q3-03.jpg | Kentpark! | Eskişehir yolunda, Cepa'nın hemen yanındaki AVM hangisi?
+4 | Frig başkentiyle aynı adı taşıyan Ümitköy'deki AVM? | GORDION | Ümitköy · 2009 | gorseller/q3-04.jpg | Gordion! | Frig başkentiyle aynı adı taşıyan, Ümitköy'deki AVM hangisi?
+5 | Kavaklıdere'de, Ankara'nın ilk AVM'lerinden biri? | KARUM | İran Caddesi · Kavaklıdere | gorseller/q3-05.jpg | Karum! | Kavaklıdere'de, Ankara'nın ilk AVM'lerinden biri sayılan yer hangisi?
+6 | Adı "donanma, filo" anlamına gelen Söğütözü'ndeki AVM? | ARMADA | Söğütözü · 2002 | gorseller/q3-06.jpg | Armada! | Peki, adı donanma, filo anlamına gelen Söğütözü'ndeki AVM hangisi?
+7 | Akrep takımyıldızının en parlak yıldızıyla aynı adı taşıyan AVM? | ANTARES | Ayvalı · Keçiören | gorseller/q3-07.jpg | Antares! | Akrep takımyıldızının en parlak yıldızıyla aynı adı taşıyan AVM hangisi?
+8 | Oran'daki, adı "panorama"yı çağrıştıran AVM? | PANORA | Oran · Çankaya | gorseller/q3-08.jpg | Panora! | Oran'daki, adı panoramayı çağrıştıran AVM hangisi?
+9 | Adı "bir üst seviye" demek olan Söğütözü'ndeki AVM? | NEXT LEVEL | Söğütözü · Çankaya | gorseller/q3-09.jpg | Next Level! | Bakalım bunu bilen var mı: Adı bir üst seviye demek olan Söğütözü'ndeki AVM hangisi?
+10 | Toros Dağları'nın İngilizce adını taşıyan AVM? | TAURUS | Balgat · Çankaya | gorseller/q3-10.jpg | Taurus! | Son soru geliyor! Toros Dağları'nın İngilizce adını taşıyan AVM hangisi?

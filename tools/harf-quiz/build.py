@@ -64,6 +64,7 @@ def tr_number(n):
 def speakable(text):
     """Seslendirilecek metindeki rakamları yazıya çevirir: "1222'de" -> 'bin iki yüz yirmi ikide'."""
     import re
+    text = re.sub(r"\bAVM(?:['’](\w+))?", lambda m: 'a ve em' + (m.group(1) or ''), text)   # "AVM'ler" -> 'a ve emler'
     return re.sub(r"(\d+)(?:['’](\w+))?", lambda m: tr_number(int(m.group(1))) + (m.group(2) or ''), text)
 
 
@@ -270,6 +271,9 @@ def main():
     ap.add_argument('--model', default='eleven_multilingual_v2', help='ElevenLabs modeli')
     ap.add_argument('--hiz', type=float, default=1.08, help='konuşma hızı (1.0 = normal)')
     ap.add_argument('--baslik', default='NE KADAR ANKARALISIN?', help='üstteki etiket yazısı')
+    ap.add_argument('--konu', default='', help="quizin konusu, örn. \"AVM'ler\" (başlık sabit, konu değişir)")
+    ap.add_argument('--konu-okunus', default='', help='konunun seslendirmedeki hali (boşsa --konu)')
+    ap.add_argument('--tema', choices=['kirmizi', 'lacivert'], default='kirmizi', help='renk teması')
     ap.add_argument('--cikti', default=str(BUILD / 'harf-quiz.mp4'))
     ap.add_argument('--isci', type=int, default=4, help='paralel render sayısı')
     ap.add_argument('--sadece-ses', action='store_true')
@@ -326,7 +330,10 @@ def main():
     t = 0.0
     intro_t0 = t
     t += INTRO_LEAD
-    t += say('Ne kadar Ankaralısın testi! Hazır mısın? Başlıyoruz!' if lo == 1 else 'Kaldığımız yerden devam ediyoruz!', t) + INTRO_TAIL
+    konu_ses = a.konu_okunus or a.konu
+    giris = (f'Ne kadar Ankaralısın testi! Bugünkü konumuz: {konu_ses}. Hazır mısın? Başlıyoruz!' if konu_ses
+             else 'Ne kadar Ankaralısın testi! Hazır mısın? Başlıyoruz!')
+    t += say(giris if lo == 1 else 'Kaldığımız yerden devam ediyoruz!', t) + INTRO_TAIL
 
     questions = []
     for i in sel:
@@ -402,7 +409,7 @@ def main():
 
     tl = dict(fps=FPS, duration=duration, countdown=D, tickEvery=TICK_EVERY,
               title=(f'{len(allq)} SORU' if numbered else f'{len(allq)} HARF · {len(allq)} SORU'), total=len(allq),
-              pill=a.baslik, wheel=wheel, part=(f'{part_no}. BÖLÜM' if a.aralik else ''),
+              pill=a.baslik, konu=a.konu, tema=a.tema, wheel=wheel, part=(f'{part_no}. BÖLÜM' if a.aralik else ''),
               doneBefore=[allq[i]['letter'] for i in range(lo - 1)],
               intro=dict(t0=intro_t0), outro=dict(t0=round(outro_t0, 3), kind='son' if last_part else 'devam'),
               questions=questions, mouth=mouth)

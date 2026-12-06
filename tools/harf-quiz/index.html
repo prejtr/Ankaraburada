@@ -78,6 +78,23 @@
   .host{position:absolute;left:50%;bottom:58px;width:330px;height:430px;margin-left:-165px;overflow:visible}
   .desk{position:absolute;left:50%;bottom:0;width:420px;height:140px;margin-left:-210px}
 
+
+  /* ---------- kırmızı tema (2026-12-06, referans: Eskişehir quiz renkleri) ---------- */
+  .stage.t-kirmizi{--terra-500:#C8102E;--terra-600:#8E0B20;--gold-400:#F2B53C;--gold-300:#F6C453;--cream:#FBF4E8;
+        background:radial-gradient(120% 70% at 50% 28%, #E0243F 0%, #B8102C 42%, #6E0819 100%)}
+  .t-kirmizi .rays{background:repeating-conic-gradient(from 0deg at 50% 45%,rgba(255,255,255,.05) 0 8deg,transparent 8deg 16deg)}
+  .t-kirmizi .pill{background:#160A0D;color:#fff;font-size:18px;padding:6px 24px}
+  .t-kirmizi .letter{color:#2A1418}
+  .t-kirmizi .letter.cur{background:var(--gold-400);color:#2A1418;box-shadow:0 0 0 4px rgba(242,181,60,.4),0 3px 0 rgba(0,0,0,.25)}
+  .t-kirmizi .disc{box-shadow:0 0 0 10px rgba(255,255,255,.12),0 18px 40px rgba(60,0,10,.5)}
+  .t-kirmizi .ground{background:linear-gradient(#2A2230,#17121C)}
+  .t-kirmizi .sky1{fill:#8C0F27}.t-kirmizi .sky2{fill:#9E1530}.t-kirmizi .sky3{fill:#7A0C22}
+  .t-kirmizi .big2{color:#2A1418}
+  .t-kirmizi .deskFront{fill:#22161C}.t-kirmizi .deskTop{fill:#140C10}
+  .t-kirmizi .konu{display:inline-block;margin-top:10px;background:var(--terra-500);color:#fff;font-weight:900;font-size:34px;
+        padding:2px 26px;border-radius:14px;box-shadow:0 4px 0 var(--terra-600)}
+  .konu{display:none}
+
   /* ---------- önizleme paneli (videoda görünmez) ---------- */
   .panel{width:360px;background:#111827;border:1px solid #243049;border-radius:14px;padding:18px;font-size:14px;line-height:1.5}
   .panel h2{font-size:18px;margin-bottom:10px}
@@ -94,12 +111,12 @@
 
     <svg class="skyline" viewBox="0 0 720 330">
       <!-- arka katman: alçak binalar -->
-      <g fill="#1d2a52">
+      <g fill="#1d2a52" class="sky3">
         <rect x="0" y="285" width="720" height="45"/>
         <path d="M200 285v-60h40v-15h30v15h40v60zM320 285v-80l30-20 30 20v80zM400 285v-55h50v55zM470 285v-70h30v-12h20v12h30v70z"/>
       </g>
       <!-- Kocatepe Camii -->
-      <g fill="#2a3a6c">
+      <g fill="#2a3a6c" class="sky1">
         <path d="M58 250v-22h12a38 38 0 0 1 76 0h12v22z"/>
         <rect x="104" y="180" width="4" height="12"/><circle cx="106" cy="179" r="3"/>
         <rect x="44" y="120" width="7" height="130"/><path d="M43.5 120l4-26 4 26z"/>
@@ -108,17 +125,17 @@
         <rect x="163" y="120" width="7" height="130"/><path d="M162.5 120l4-26 4 26z"/>
       </g>
       <!-- Anıtkabir -->
-      <g fill="#36498a">
+      <g fill="#36498a" class="sky2">
         <rect x="10" y="280" width="190" height="8"/><rect x="16" y="274" width="178" height="6"/>
         <rect x="20" y="242" width="170" height="9"/><rect x="66" y="232" width="78" height="11"/>
         <rect x="26" y="250" width="4" height="30"/><rect x="35" y="250" width="4" height="30"/><rect x="44" y="250" width="4" height="30"/><rect x="53" y="250" width="4" height="30"/><rect x="62" y="250" width="4" height="30"/><rect x="71" y="250" width="4" height="30"/><rect x="80" y="250" width="4" height="30"/><rect x="89" y="250" width="4" height="30"/><rect x="98" y="250" width="4" height="30"/><rect x="107" y="250" width="4" height="30"/><rect x="116" y="250" width="4" height="30"/><rect x="125" y="250" width="4" height="30"/><rect x="134" y="250" width="4" height="30"/><rect x="143" y="250" width="4" height="30"/><rect x="152" y="250" width="4" height="30"/><rect x="161" y="250" width="4" height="30"/><rect x="170" y="250" width="4" height="30"/><rect x="179" y="250" width="4" height="30"/><rect x="188" y="250" width="4" height="30"/>
       </g>
       <!-- Sheraton (silindir kule) -->
-      <g fill="#2a3a6c">
+      <g fill="#2a3a6c" class="sky1">
         <rect x="640" y="122" width="50" height="163" rx="6"/><rect x="636" y="116" width="58" height="10" rx="3"/>
       </g>
       <!-- Atakule -->
-      <g fill="#36498a">
+      <g fill="#36498a" class="sky2">
         <rect x="592" y="96" width="16" height="190"/>
         <ellipse cx="600" cy="96" rx="34" ry="13"/><rect x="580" y="68" width="40" height="28" rx="12"/>
         <rect x="598" y="30" width="4" height="40"/><circle cx="600" cy="29" r="3"/>
@@ -136,7 +153,7 @@
     <div class="head">
       <div class="pill" id="pill">ANKARA QUIZ</div>
       <div class="title" id="title">28 HARF · 28 SORU</div>
-      <div class="sub">Kaçını bileceksin?</div>
+      <div class="sub" id="sub">Kaçını bileceksin?</div>
     </div>
 
     <div class="wheel" id="wheel"></div>
@@ -203,8 +220,8 @@
     </svg>
     <!-- sunucu kürsüsü -->
     <svg class="desk" viewBox="0 0 420 140">
-      <path d="M10 18 h400 l-20 122 h-360z" fill="#B5584A"/>
-      <path d="M10 18 h400 l-5 12 h-390z" fill="#8E3F35"/>
+      <path class="deskFront" d="M10 18 h400 l-20 122 h-360z" fill="#B5584A"/>
+      <path class="deskTop" d="M10 18 h400 l-5 12 h-390z" fill="#8E3F35"/>
       <rect x="0" y="0" width="420" height="20" rx="8" fill="#D9A441"/>
       <rect x="44" y="44" width="332" height="3" fill="#D9A441" opacity=".5"/>
       <rect x="52" y="116" width="316" height="3" fill="#D9A441" opacity=".5"/>
@@ -252,7 +269,9 @@ LETTERS.forEach((L,i)=>{
 /* ---- halka ---- */
 const R=232, C=2*Math.PI*R;
 const ring=$('ring'), head=$('ringHead'), track=$('ringTrack'), ringSvg=$('ringsvg');
-const COLOR_NORMAL='#D9A441', COLOR_WARN='#E3412F', WARN_FROM=0.6;
+const RED=TL&&TL.tema==='kirmizi';
+const COLOR_NORMAL=RED?'#C8102E':'#D9A441', COLOR_WARN=RED?'#F2B53C':'#E3412F', WARN_FROM=0.6;
+if(RED){ $('stage').classList.add('t-kirmizi'); $('ringHead').setAttribute('fill','#fff'); }
 
 function drawRing(q,t){
   if(!q || t<q.tCd || t>=q.tEnd){ ring.setAttribute('opacity',0); head.setAttribute('opacity',0); track.setAttribute('opacity',0); ringSvg.style.transform=''; return; }
@@ -281,7 +300,7 @@ function popLines(t,t0){
   });
 }
 function drawIntro(t){
-  setFace('intro',`<div>${TL.part?`<span class="ln small" style="margin:0 0 8px;color:var(--terra-500)">${TL.part}</span>`:''}<span class="ln big2">NE KADAR</span><span class="ln big">ANKARALISIN?</span><span class="ln big2">TESTİ</span></div>`);
+  setFace('intro',`<div>${TL.part?`<span class="ln small" style="margin:0 0 8px;color:var(--terra-500)">${TL.part}</span>`:''}<span class="ln big2">NE KADAR</span><span class="ln big">ANKARALISIN?</span><span class="ln big2">TESTİ</span>${TL.konu?`<span class="ln"><span class="konu">${TL.konu.toLocaleUpperCase('tr')}</span></span>`:''}</div>`);
   popLines(t,TL.intro.t0);
 }
 function drawOutro(t){
@@ -360,7 +379,7 @@ function drawHost(t){
 /* ---- ana çizim ---- */
 function draw(t){
   $('rays').style.transform=`rotate(${t*4}deg)`;
-  $('title').textContent=TL.title; if(TL.pill) $('pill').textContent=TL.pill;
+  $('title').textContent=TL.konu?TL.konu.toLocaleUpperCase('tr')+' · '+TL.title:TL.title; if(TL.pill) $('pill').textContent=TL.pill;
   const qs=TL.questions;
   const q=qs.find(x=>t>=x.tQ && t<x.tNext) || null;
   if(q) drawQuestion(q,t);
@@ -375,7 +394,7 @@ function drawCount(q,t){
   const left=q.tEnd-t, n=Math.ceil(left-1e-6), k=(Math.ceil(left)-left);   // k: o saniyenin içindeki ilerleme
   el.textContent=n;
   el.style.opacity=1;
-  el.style.color = n<=1 ? '#E3412F' : 'var(--terra-500)';
+  el.style.color = n<=1 ? (RED?'#8E0B20':'#E3412F') : 'var(--terra-500)';
   el.style.transform=`scale(${lerp(1.35,1,easeOut(Math.min(1,k/0.25)))})`;
 }
 
