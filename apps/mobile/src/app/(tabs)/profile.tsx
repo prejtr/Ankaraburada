@@ -1,5 +1,6 @@
 import type { Locale } from '@ab/i18n';
 import Constants from 'expo-constants';
+import * as Updates from 'expo-updates';
 import { useRouter } from 'expo-router';
 import { Platform, ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -22,7 +23,14 @@ export default function ProfileScreen() {
     setLocale(next);
     void saveLocalePreference(user?.id, next);
   };
-  const version = Constants.expoConfig?.version ?? '0.0.0';
+  // Destek taleplerinde hangi OTA güncellemesinin çalıştığı görülebilsin
+  const updateId = Updates.isEnabled && !Updates.isEmbeddedLaunch ? Updates.updateId : null;
+  const version = [
+    Constants.expoConfig?.version ?? '0.0.0',
+    updateId ? `(${updateId.slice(0, 8)})` : '',
+  ]
+    .filter(Boolean)
+    .join(' ');
 
   return (
     <SafeAreaView edges={['top']} style={[styles.flex, { backgroundColor: colors.background }]}>
