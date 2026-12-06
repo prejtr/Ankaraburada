@@ -1,7 +1,7 @@
+import { getLegalDoc, isLegalDocKey, OPERATOR } from '@ab/legal';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { getLegalDoc, type LegalDoc } from '@/content/legal';
 import { useI18n } from '@/i18n';
 import { radius, spacing, useAppTheme } from '@/theme';
 import { EmptyState, Text, TopBar } from '@/ui';
@@ -11,8 +11,7 @@ export default function LegalScreen() {
   const router = useRouter();
   const { t, locale } = useI18n();
   const { colors } = useAppTheme();
-  const valid = doc === 'terms' || doc === 'privacy';
-  const content = valid ? getLegalDoc(doc as LegalDoc, locale) : null;
+  const content = isLegalDocKey(doc) ? getLegalDoc(doc, locale) : null;
 
   return (
     <SafeAreaView edges={['top']} style={[styles.flex, { backgroundColor: colors.background }]}>
@@ -22,16 +21,18 @@ export default function LegalScreen() {
       />
       {content ? (
         <ScrollView contentContainerStyle={styles.content}>
-          <View
-            style={[
-              styles.banner,
-              { borderColor: colors.warning, backgroundColor: colors.surface },
-            ]}
-          >
-            <Text variant="callout" style={{ color: colors.warning }}>
-              {t('legal.draftBanner')}
-            </Text>
-          </View>
+          {OPERATOR.isDraft ? (
+            <View
+              style={[
+                styles.banner,
+                { borderColor: colors.warning, backgroundColor: colors.surface },
+              ]}
+            >
+              <Text variant="callout" style={{ color: colors.warning }}>
+                {t('legal.draftBanner')}
+              </Text>
+            </View>
+          ) : null}
           {content.sections.map((s) => (
             <View key={s.heading} style={styles.section}>
               <Text variant="title3">{s.heading}</Text>

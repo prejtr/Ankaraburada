@@ -6,6 +6,7 @@
     "@ab/db-types": "workspace:*",
     "@ab/design-tokens": "workspace:*",
     "@ab/i18n": "workspace:*",
+    "@ab/legal": "workspace:*",
     "@ab/utils": "workspace:*",
     "@ab/validation": "workspace:*",
     "@expo-google-fonts/fraunces": "^0.4.1",
