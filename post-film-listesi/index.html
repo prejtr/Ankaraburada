@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Yılbaşı film listesi</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;800&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<style>
+/* VOICE: aynı "Post liste etkinlik" aracı, filmler için
+   IDEA: Instagram carousel hazırlayıcı, 5 film = 1 görsel
+   PICTURE: canlı 1080×1350 kanvas önizlemeleri
+   COLOUR/TYPE: krem, lacivert, kiremit + IMDb sarısı; Inter
+   LAYOUT: tek sütun düzenleyici, altta sabit kaydet/indir çubuğu */
+:root{color-scheme:light;--bg:#f7f4ee;--fg:#22304a;--card:#fff;--bd:#e4dccd;--mut:#6b6258;--acc:#d0765a;--btn:#22304a;--btnfg:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#15181f;--fg:#eef0f4;--card:#1e222c;--bd:#323846;--mut:#a2a8b6;--btn:#e8c98f;--btnfg:#1b2030}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#15181f;--fg:#eef0f4;--card:#1e222c;--bd:#323846;--mut:#a2a8b6;--btn:#e8c98f;--btnfg:#1b2030}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.4 Inter,system-ui,sans-serif;padding:14px 14px 120px;max-width:760px;margin-inline:auto}
+h1{font-size:20px;margin:6px 0 4px}h2{font-size:16px;margin:26px 0 8px}
+p{color:var(--mut);margin:0 0 12px;font-size:13px}
+label.t{display:block;font-weight:600;font-size:13px;margin:10px 0 4px}
+input[type=text]{width:100%;font:inherit;font-size:16px;padding:9px 10px;border:1px solid var(--bd);border-radius:9px;background:var(--card);color:var(--fg)}
+input[type=range]{width:100%;accent-color:var(--acc)}
+canvas{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--bd)}
+.ev{display:flex;gap:8px;align-items:flex-start;background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:10px;margin:8px 0}
+.n{flex:none;width:28px;height:28px;border-radius:50%;background:var(--acc);color:#fff;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center}
+.f{flex:1;display:grid;gap:6px;grid-template-columns:1fr 1fr}
+.f .w{grid-column:1/-1}
+.im{flex:none;width:86px;display:flex;flex-direction:column;gap:6px}
+.im img{width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:8px;border:1px solid var(--bd)}
+.btn{display:block;width:100%;font:inherit;font-size:12px;font-weight:600;text-align:center;padding:7px 4px;border-radius:8px;border:1px solid var(--bd);background:var(--card);color:var(--fg);cursor:pointer}
+.dng{color:var(--acc);border-color:var(--acc)}
+.add{margin-top:14px;padding:12px;font-size:14px;border-style:dashed}
+.bar{position:fixed;left:0;right:0;bottom:0;padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px));background:var(--card);border-top:1px solid var(--bd);display:flex;gap:10px;flex-wrap:wrap}
+.bar button{flex:1;font:inherit;font-weight:800;font-size:15px;padding:12px;border-radius:12px;border:1px solid var(--btn);background:var(--card);color:var(--fg);cursor:pointer}
+.bar button.pri{background:var(--btn);color:var(--btnfg)}
+#msg{flex-basis:100%;font-size:12px;color:var(--mut);min-height:16px;text-align:center}
+@media(max-width:420px){.f{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<h1>Yılbaşı Film Postu Hazırlayıcı</h1>
+<p>60 film, her görselde 5 film (12 görsel). Bilgileri düzenle, kapak görselini ekle; kapak eklenmeyen filmlere otomatik kapak çizilir. Kaydet bilgilerini hesabına kaydeder, ZIP indir 1080×1350 PNG’leri verir. IMDb puanları Aralık 2026 itibarıyla yaklaşıktır, paylaşmadan önce göz at.</p>
+<label class="t" for="title">Ana başlık (tüm görsellere uygulanır)</label>
+<input type="text" id="title">
+<label class="t" for="tsz">Başlık boyutu: <span id="tszv"></span></label>
+<input type="range" id="tsz" min="30" max="110" step="2">
+<label class="t" for="sub">Alt başlık</label>
+<input type="text" id="sub">
+<div id="slides"></div>
+<button class="btn add" id="add">+ Film ekle</button>
+<button class="btn" id="reset" style="margin-top:8px">Varsayılan 60 filme dön</button>
+<div class="bar"><div id="msg"></div><button id="save">Kaydet</button><button id="zip" class="pri">ZIP indir</button></div>
+<script>
+{
+const W=1080,H=1350,ACC="#d0765a",NAVY="#22304a",GOLD="#c9a24d",GREY="#6b6258",EDGE="#ece2d2",IMDB="#f5c518",FF="Inter, system-ui, sans-serif",KEY="yilbasi-film-post-v1",PER=5;
+const CATS=["Efsane Klasikler","Ailece İzlemelik","Animasyon Şöleni","Masalsı Animasyonlar","Romantik Noel","Yılbaşı Gecesi Aşkları","Bol Kahkaha","Yılbaşında Aksiyon","Büyülü Dünyalar","Duygusal ve Derin","Karanlık Noeller","Müzikal ve Nostalji"];
+// [ad, süre, IMDb, tür]
+const D=[
+["It's a Wonderful Life","130 dk","8.6","Dram, Fantastik"],
+["Miracle on 34th Street","96 dk","7.9","Komedi, Dram"],
+["The Apartment","125 dk","8.3","Komedi, Romantik"],
+["The Shop Around the Corner","99 dk","8.0","Romantik Komedi"],
+["White Christmas","120 dk","7.5","Müzikal, Romantik"],
+["Home Alone","103 dk","7.7","Komedi, Aile"],
+["Home Alone 2: Lost in New York","120 dk","6.9","Komedi, Aile"],
+["National Lampoon's Christmas Vacation","97 dk","7.5","Komedi"],
+["The Santa Clause","97 dk","6.5","Komedi, Aile"],
+["The Christmas Chronicles","104 dk","7.0","Macera, Aile"],
+["Klaus","96 dk","8.2","Animasyon, Komedi"],
+["The Polar Express","100 dk","6.6","Animasyon, Macera"],
+["Arthur Christmas","97 dk","7.1","Animasyon, Komedi"],
+["Rise of the Guardians","97 dk","7.2","Animasyon, Fantastik"],
+["Tokyo Godfathers","92 dk","7.8","Animasyon, Dram"],
+["The Nightmare Before Christmas","76 dk","7.9","Animasyon, Müzikal"],
+["A Christmas Carol","96 dk","6.8","Animasyon, Dram"],
+["Frozen","102 dk","7.4","Animasyon, Müzikal"],
+["That Christmas","96 dk","7.0","Animasyon, Komedi"],
+["The Grinch","85 dk","6.4","Animasyon, Komedi"],
+["Love Actually","135 dk","7.6","Romantik Komedi"],
+["The Holiday","136 dk","6.9","Romantik Komedi"],
+["Last Christmas","103 dk","6.5","Romantik Komedi"],
+["Serendipity","90 dk","6.8","Romantik Komedi"],
+["Happiest Season","102 dk","6.6","Romantik Komedi"],
+["When Harry Met Sally...","95 dk","7.7","Romantik Komedi"],
+["Bridget Jones's Diary","97 dk","6.7","Romantik Komedi"],
+["About a Boy","101 dk","7.0","Komedi, Dram"],
+["Carol","118 dk","7.2","Romantik, Dram"],
+["New Year's Eve","118 dk","5.7","Romantik Komedi"],
+["Elf","97 dk","7.1","Komedi, Fantastik"],
+["Scrooged","101 dk","6.9","Komedi, Fantastik"],
+["Trading Places","116 dk","7.5","Komedi"],
+["Bad Santa","91 dk","7.0","Kara Komedi"],
+["The Night Before","101 dk","6.4","Komedi"],
+["Die Hard","132 dk","8.2","Aksiyon, Gerilim"],
+["Lethal Weapon","109 dk","7.6","Aksiyon, Polisiye"],
+["Kiss Kiss Bang Bang","103 dk","7.5","Aksiyon, Komedi"],
+["Violent Night","112 dk","6.7","Aksiyon, Komedi"],
+["Carry-On","119 dk","6.5","Aksiyon, Gerilim"],
+["Harry Potter and the Philosopher's Stone","152 dk","7.7","Fantastik, Macera"],
+["Edward Scissorhands","105 dk","7.9","Fantastik, Romantik"],
+["The Chronicles of Narnia: The Lion, the Witch and the Wardrobe","143 dk","6.9","Fantastik, Macera"],
+["A Boy Called Christmas","106 dk","6.6","Fantastik, Aile"],
+["Red One","123 dk","6.8","Aksiyon, Fantastik"],
+["The Holdovers","133 dk","7.9","Komedi, Dram"],
+["Little Women","135 dk","7.8","Dram, Romantik"],
+["Joyeux Noël","116 dk","7.7","Dram, Savaş"],
+["The Man Who Invented Christmas","104 dk","6.7","Biyografi, Dram"],
+["Spencer","117 dk","6.6","Biyografi, Dram"],
+["Gremlins","106 dk","7.3","Korku, Komedi"],
+["In Bruges","107 dk","7.9","Kara Komedi, Suç"],
+["Batman Returns","126 dk","7.1","Aksiyon, Fantastik"],
+["Krampus","98 dk","6.2","Korku, Komedi"],
+["Eyes Wide Shut","159 dk","7.5","Gerilim, Dram"],
+["The Muppet Christmas Carol","85 dk","7.7","Müzikal, Aile"],
+["A Christmas Story","93 dk","7.9","Komedi, Aile"],
+["Holiday Inn","100 dk","7.3","Müzikal, Komedi"],
+["Spirited","127 dk","6.6","Müzikal, Komedi"],
+["Jingle Jangle: A Christmas Journey","122 dk","6.4","Müzikal, Fantastik"]];
+const fresh=()=>({title:"YILBAŞINDA İZLENECEK 60 FİLM",ts:66,sub:"Battaniyeni al, kakaonu hazırla",cats:CATS.slice(),ev:D.map(([name,dur,imdb,genre])=>({name,dur,imdb,genre,img:""}))});
+let S=fresh();
+try{const v=JSON.parse(localStorage.getItem(KEY));if(v&&Array.isArray(v.ev)&&v.ev.length>0)S=v}catch(e){}
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+let DB=null,UID=null;const savedImg=new Set();
+const ref=n=>DB.doc(`data/users/${UID}/${n}`);
+async function initStore(){try{if(!window.claude)return;const[d,u]=await Promise.all([window.claude.use("db"),window.claude.use("user")]);if(d&&u){const id=await u.id();if(id){DB=d;UID=id}}}catch(e){}}
+async function loadRemote(){if(!DB)return null;try{const s=await ref("state").get();if(!s.exists)return null;const v=JSON.parse(s.data().json);
+await Promise.all(v.ev.map(async e=>{e.img="";if(e.iid){try{const im=await ref("img_"+e.iid).get();if(im.exists){e.img=im.data().d;savedImg.add(e.iid)}}catch(_){}}}));return v}catch(e){return null}}
+const IMC=new Map(),$=id=>document.getElementById(id),msg=t=>{$("msg").textContent=t},nSl=()=>Math.ceil(S.ev.length/PER);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fix=()=>{if(!S.ts)S.ts=66;if(!Array.isArray(S.cats))S.cats=[];while(S.cats.length<nSl())S.cats.push(CATS[S.cats.length]||"Yeni bölüm")};
+
+function rr(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
+function clock(c,x,y){c.strokeStyle=ACC;c.lineWidth=4;c.beginPath();c.arc(x+15,y,13,0,7);c.stroke();c.lineCap="round";c.beginPath();c.moveTo(x+15,y);c.lineTo(x+15,y-8);c.moveTo(x+15,y);c.lineTo(x+21,y+4);c.stroke();c.lineCap="butt"}
+function wrap(c,w,max){const L=[];let cur="";for(const x of w){const t=cur?cur+" "+x:x;if(cur&&c.measureText(t).width>max){L.push(cur);cur=x}else cur=t}if(cur)L.push(cur);return L}
+function fit(c,t,max,w,s,min=20){for(;;){c.font=`${w} ${s}px ${FF}`;if(c.measureText(t).width<=max||s<=min)return s;s-=1}}
+function blob(c,x,y,r,col){c.fillStyle=col;c.beginPath();c.arc(x,y,r,0,7);c.fill()}
+function star(c,x,y,r,col){c.fillStyle=col;c.beginPath();for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,q=i%2?r*.45:r;c.lineTo(x+Math.cos(a)*q,y+Math.sin(a)*q)}c.closePath();c.fill()}
+const PAL=[["#b23a2e","#6e1f1a"],["#1f5c4a","#0f3328"],["#2b3f6b","#141f3a"],["#8a3b5c","#4a1e33"],["#b5762d","#6b4012"],["#3d5f7a","#1c3044"]];
+function fakeCover(c,x,y,w,h,e,k){const p=PAL[k%PAL.length],g=c.createLinearGradient(x,y,x,y+h);g.addColorStop(0,p[0]);g.addColorStop(1,p[1]);c.fillStyle=g;c.fillRect(x,y,w,h);
+c.fillStyle="rgba(255,255,255,.22)";for(let i=0;i<14;i++){const sx=x+((k*37+i*53)%w),sy=y+((k*29+i*71)%h);c.beginPath();c.arc(sx,sy,i%3?1.6:2.6,0,7);c.fill()}
+star(c,x+w/2,y+26,11,GOLD);c.fillStyle="#fff";c.textAlign="center";let s=17,L;
+for(;;){c.font=`800 ${s}px ${FF}`;L=wrap(c,(e.name||"").toUpperCase().split(/\s+/).filter(Boolean),w-14);if(L.length<=6||s<=11)break;s-=1}
+L=L.slice(0,6);const lh=s*1.15,y0=y+h/2+12-(L.length-1)*lh/2;L.forEach((l,m)=>c.fillText(l,x+w/2,y0+m*lh,w-10));c.textAlign="left"}
+
+function drawSlide(i){
+const c=$("c"+i).getContext("2d"),n=nSl(),items=S.ev.slice(i*PER,i*PER+PER);c.textBaseline="middle";c.textAlign="left";
+c.fillStyle="#f6f4ef";c.fillRect(0,0,W,H);
+const words=(S.title||"").trim().split(/\s+/).filter(Boolean);
+let ts=S.ts,lines;for(;;){c.font=`800 ${ts}px ${FF}`;lines=wrap(c,words,960);if(lines.length<=2||ts<=28)break;ts-=2}
+const lh=ts*1.12,y0=138-(lines.length-1)*lh/2;
+lines.slice(0,2).forEach((l,k)=>{c.fillStyle=(lines.length>1&&k===lines.length-1)?NAVY:ACC;c.fillText(l,60,y0+k*lh)});
+const cat=`${i+1}. Bölüm · ${S.cats[i]||""}`;c.font=`800 28px ${FF}`;const pw=Math.min(c.measureText(cat).width+44,620);
+c.fillStyle=NAVY;rr(c,60,236,pw,54,27);c.fill();c.fillStyle="#fff";fit(c,cat,pw-44,800,28,18);c.fillText(cat,82,264);
+fit(c,S.sub||"",960-pw-24,500,28,18);c.fillStyle=GREY;c.fillText(S.sub||"",60+pw+24,264);
+items.forEach((e,j)=>{
+const k=i*PER+j,y=320+j*184,ch=170,im=IMC.get(e.img);
+c.fillStyle="#fff";rr(c,60,y,960,ch,30);c.fill();c.strokeStyle=EDGE;c.lineWidth=2;rr(c,60,y,960,ch,30);c.stroke();
+const cx=84,cy=y+13,cw=96,chh=144;c.save();rr(c,cx,cy,cw,chh,12);c.clip();
+if(im){const r=Math.max(cw/im.width,chh/im.height),w=im.width*r,h=im.height*r;c.drawImage(im,cx+(cw-w)/2,cy+(chh-h)/2,w,h)}else fakeCover(c,cx,cy,cw,chh,e,k);
+c.restore();
+blob(c,cx+4,cy+6,22,ACC);c.strokeStyle="#fff";c.lineWidth=3;c.beginPath();c.arc(cx+4,cy+6,22,0,7);c.stroke();
+c.fillStyle="#fff";c.textAlign="center";c.font=`800 ${k+1>9?20:22}px ${FF}`;c.fillText(String(k+1),cx+4,cy+7);c.textAlign="left";
+const tx=208,bx=872,nmax=bx-tx-20,name=e.name||"";
+let size=40,L;for(;;){c.font=`800 ${size}px ${FF}`;if(c.measureText(name).width<=nmax||size<=32)break;size-=2}
+if(c.measureText(name).width<=nmax)L=[name];else{size=32;for(;;){c.font=`800 ${size}px ${FF}`;L=wrap(c,name.split(/\s+/).filter(Boolean),nmax);if(L.length<=2||size<=22)break;size-=1}}
+const two=L.length>1;c.fillStyle=NAVY;L.slice(0,2).forEach((l,m)=>c.fillText(l,tx,y+(two?38+m*size*1.12:50)));
+const gy=two?y+112:y+98;c.fillStyle=GOLD;c.fillRect(tx,gy-17,4,34);
+fit(c,e.genre||"",nmax-18,600,30,20);c.fillStyle=GREY;c.fillText(e.genre||"",tx+18,gy);
+const dy=two?y+150:y+140;clock(c,tx,dy);fit(c,e.dur||"",nmax-44,600,30,20);c.fillStyle=GREY;c.fillText(e.dur||"",tx+44,dy);
+c.fillStyle=IMDB;rr(c,bx,y+33,124,104,20);c.fill();c.fillStyle="#111";c.textAlign="center";
+c.font=`800 22px ${FF}`;c.fillText("IMDb",bx+62,y+60);fit(c,e.imdb||"–",110,800,44,26);c.fillText(e.imdb||"–",bx+62,y+104);c.textAlign="left";
+});
+if(n>1){c.font=`600 28px ${FF}`;
+if(i<n-1){c.fillStyle=ACC;c.textAlign="right";c.fillText("Kaydır →",1020,1290);c.textAlign="left"}
+for(let j=0;j<n;j++)blob(c,540+(j-(n-1)/2)*30,1290,j===i?8:5,j===i?ACC:"#d9cfbf")}
+}
+const paint=()=>{for(let i=0;i<nSl();i++)drawSlide(i)};
+let q;const draw=()=>{cancelAnimationFrame(q);q=requestAnimationFrame(paint)};
+
+const th=k=>{const t=$("th"+k);if(!t)return;const s=S.ev[k].img;t.hidden=!s;$("ri"+k).hidden=!s;if(s)t.src=s};
+const loadImg=url=>IMC.has(url)?Promise.resolve():new Promise(r=>{const i=new Image();i.onload=()=>{IMC.set(url,i);r()};i.onerror=()=>r();i.src=url});
+function build(){
+fix();const n=nSl();
+$("slides").innerHTML=Array.from({length:n},(_,i)=>`<section><h2>Görsel ${i+1}/${n}</h2><label class="t" for="cat${i}">Bölüm adı</label><input type="text" id="cat${i}" data-cat="${i}"><canvas id="c${i}" width="1080" height="1350" style="margin-top:10px"></canvas>${S.ev.slice(i*PER,i*PER+PER).map((_,j)=>{const k=i*PER+j;return `<div class="ev"><span class="n">${k+1}</span><div class="f"><input class="w" type="text" data-k="${k}" data-f="name" placeholder="Film adı"><input type="text" data-k="${k}" data-f="dur" placeholder="Süre (örn. 120 dk)"><input type="text" data-k="${k}" data-f="imdb" placeholder="IMDb puanı"><input class="w" type="text" data-k="${k}" data-f="genre" placeholder="Tür"></div><div class="im"><img id="th${k}" alt="" hidden><label class="btn">Kapak ekle<input type="file" accept="image/*" hidden data-k="${k}"></label><button class="btn" id="ri${k}" data-ri="${k}" hidden>Kapağı sil</button><button class="btn dng" data-rm="${k}">Kaldır</button></div></div>`}).join("")}</section>`).join("");
+document.querySelectorAll("input[data-f]").forEach(i=>{i.value=S.ev[i.dataset.k][i.dataset.f]||""});
+document.querySelectorAll("input[data-cat]").forEach(i=>{i.value=S.cats[i.dataset.cat]||""});
+S.ev.forEach((e,k)=>th(k));paint()}
+const fillTop=()=>{$("title").value=S.title;$("sub").value=S.sub;$("tsz").value=S.ts;$("tszv").textContent=S.ts};
+
+document.addEventListener("input",e=>{const t=e.target;
+if(t.id==="title")S.title=t.value;else if(t.id==="sub")S.sub=t.value;else if(t.id==="tsz"){S.ts=+t.value;$("tszv").textContent=t.value}
+else if(t.dataset.cat!==undefined)S.cats[t.dataset.cat]=t.value;else if(t.dataset.f)S.ev[t.dataset.k][t.dataset.f]=t.value;else return;draw()});
+let armed=false;
+document.addEventListener("click",e=>{const d=e.target.dataset||{};
+if(d.ri!==undefined){S.ev[d.ri].img="";th(+d.ri);draw()}
+else if(d.rm!==undefined){if(S.ev.length<2){msg("En az 1 film kalmalı");return}S.ev.splice(+d.rm,1);build();msg("Film kaldırıldı")}
+else if(e.target.id==="add"){S.ev.push({name:"Yeni film",dur:"100 dk",imdb:"7.0",genre:"Tür",img:""});build();const el=document.querySelector(`input[data-k="${S.ev.length-1}"][data-f="name"]`);if(el)el.scrollIntoView({block:"center"});msg("Film eklendi")}
+else if(e.target.id==="reset"){if(!armed){armed=true;e.target.textContent="Emin misin? Tekrar bas (eklediğin kapaklar silinir)";setTimeout(()=>{armed=false;e.target.textContent="Varsayılan 60 filme dön"},4000);return}
+armed=false;e.target.textContent="Varsayılan 60 filme dön";S=fresh();fillTop();build();msg("Varsayılan liste yüklendi, kalıcı olması için Kaydet’e bas")}});
+document.addEventListener("change",async e=>{const t=e.target;if(t.type!=="file"||!t.files[0])return;const k=+t.dataset.k;
+try{const url=await new Promise((res,rej)=>{const fr=new FileReader();fr.onload=()=>res(fr.result);fr.onerror=rej;fr.readAsDataURL(t.files[0])});
+const im=await new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=url});
+const cv=document.createElement("canvas");cv.width=300;cv.height=450;const x=cv.getContext("2d"),s=Math.max(300/im.width,450/im.height);
+x.drawImage(im,(300-im.width*s)/2,(450-im.height*s)/2,im.width*s,im.height*s);
+const u=cv.toDataURL("image/jpeg",.85);S.ev[k].img=u;S.ev[k].iid=uid();await loadImg(u);th(k);draw();msg("Kapak eklendi")}
+catch(err){msg("Bu görsel açılamadı, başka bir dosya dene")}
+t.value=""});
+
+$("save").onclick=async()=>{
+msg("Kaydediliyor…");let local=false,err="";
+try{localStorage.setItem(KEY,JSON.stringify(S));local=true}catch(e){}
+if(DB){try{
+for(const e of S.ev){if(e.img&&!savedImg.has(e.iid)){await ref("img_"+e.iid).set({d:e.img});savedImg.add(e.iid)}}
+await ref("state").set({json:JSON.stringify({title:S.title,ts:S.ts,sub:S.sub,cats:S.cats,ev:S.ev.map(e=>({name:e.name,dur:e.dur,imdb:e.imdb,genre:e.genre,iid:e.img?e.iid:""}))})});
+msg("Kaydedildi ✓");return}catch(e){err=(e&&e.message)||String(e)}}
+msg(local?"Sadece bu cihazda kaydedildi"+(err?" (hesaba kaydedilemedi: "+err+")":""):"Kaydedilemedi"+(err?": "+err:""))};
+$("zip").onclick=async()=>{
+msg("ZIP hazırlanıyor…");
+try{
+if(!window.JSZip){msg("ZIP aracı yüklenemedi, sayfayı yenile");return}
+const dl=window.claude&&await window.claude.use("downloads");
+if(!dl){msg("Bu ekranda indirme desteklenmiyor");return}
+paint();const z=new JSZip();
+for(let i=0;i<nSl();i++){const b=await new Promise(r=>$("c"+i).toBlob(r,"image/png"));z.file(`film-post-${String(i+1).padStart(2,"0")}.png`,b)}
+const blobz=await z.generateAsync({type:"blob"});
+await dl.save({filename:"yilbasi-filmleri.zip",data:blobz});msg("ZIP indirildi ✓");
+}catch(e){msg(e&&e.code==="declined"?"İndirme iptal edildi":"İndirme başarısız: "+((e&&e.message)||e))}};
+
+const fonts=Promise.race([Promise.all(["500","600","800"].map(w=>document.fonts.load(`${w} 40px Inter`,"ığüşöçİĞÜŞÖÇ0123456789 AaZz→·–’"))),new Promise(r=>setTimeout(r,3000))]).catch(()=>0);
+(async()=>{
+msg("Yükleniyor…");
+const rem=await Promise.race([(async()=>{await initStore();return loadRemote()})(),new Promise(r=>setTimeout(()=>r(null),9000))]);
+if(rem&&Array.isArray(rem.ev)&&rem.ev.length)S=rem;
+fix();S.ev.forEach(e=>{if(e.img&&!e.iid)e.iid=uid()});
+fillTop();
+await Promise.all([fonts,...S.ev.map(e=>e.img?loadImg(e.img):0)]);build();msg("");
+})();
+}
+</script>
+</body>
+</html>
