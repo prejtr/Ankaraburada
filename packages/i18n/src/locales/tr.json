@@ -104,7 +104,9 @@
     "sourceLink": "Kaynağa git",
     "photoBy": "Fotoğraf: {name}",
     "writeReview": "Yorum yaz",
-    "editReview": "Yorumunu düzenle"
+    "editReview": "Yorumunu düzenle",
+    "reportReview": "Bildir",
+    "blockUser": "Engelle"
   },
   "auth": {
     "signIn": "Giriş yap",
@@ -244,7 +246,8 @@
     "deleted": "Hesabınız silindi.",
     "businessOwner": "Bir işletmenin sahibisiniz. Hesabı silmeden önce sahipliği devretmeniz gerekir; destek ile iletişime geçin.",
     "version": "Sürüm {version}",
-    "memberSince": "Üyelik: {date}"
+    "memberSince": "Üyelik: {date}",
+    "blocked": "Engellenen kullanıcılar"
   },
   "favorites": {
     "title": "Favoriler",
@@ -285,9 +288,22 @@
     "details": "Ayrıntılar (isteğe bağlı)",
     "send": "Bildir",
     "sent": "Teşekkürler! Bildiriminiz alındı.",
-    "duplicate": "Bu içerik için açık bir bildiriminiz zaten var."
+    "duplicate": "Bu içerik için açık bir bildiriminiz zaten var.",
+    "reviewTitle": "Yorumu bildir"
   },
   "legal": {
     "draftBanner": "TASLAK — Bu metin hukuki inceleme bekliyor ve yayın öncesi güncellenecektir."
+  },
+  "block": {
+    "title": "Kullanıcıyı engelle",
+    "message": "{name} adlı kullanıcının yorumlarını artık görmeyeceksiniz. Engeli istediğiniz zaman Profil > Engellenen kullanıcılar bölümünden kaldırabilirsiniz.",
+    "confirm": "Engelle",
+    "done": "Kullanıcı engellendi. Yorumları artık size gösterilmeyecek.",
+    "reportHint": "Yorum uygunsuzsa ayrıca \"Bildir\" ile moderatörlerimize iletin."
+  },
+  "blocked": {
+    "empty": "Engellediğiniz kimse yok.",
+    "unblock": "Engeli kaldır",
+    "unnamed": "İsimsiz kullanıcı"
   }
 }

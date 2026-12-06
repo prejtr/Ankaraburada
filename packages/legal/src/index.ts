@@ -97,7 +97,7 @@ const tr: Record<LegalDocKey, LegalDocument> = {
       },
       {
         heading: 'Kullanım verileri',
-        body: 'Favorileriniz, yorumlarınız, verdiğiniz puanlar, bilgi hatası bildirimleriniz, dil tercihiniz ve kullanım koşullarını kabul ettiğiniz tarih hesabınızla birlikte saklanır.',
+        body: 'Favorileriniz, yorumlarınız, verdiğiniz puanlar, bilgi hatası ve yorum bildirimleriniz, engellediğiniz kullanıcılar, dil tercihiniz ve kullanım koşullarını kabul ettiğiniz tarih hesabınızla birlikte saklanır.',
       },
       {
         heading: 'Konum',
@@ -147,7 +147,7 @@ const tr: Record<LegalDocKey, LegalDocument> = {
       },
       {
         heading: 'Silinen ve saklanan veriler',
-        body: 'Silinir: e-posta adresi, görünen ad, şifre özeti, favoriler, yorumlar ve puanlar, bilgi hatası bildirimleri, oturumlar. Saklanabilir: yasal zorunluluk gereği fatura kayıtları; hesapla ilişkilendirilmemiş anonim ölçüm olayları (90 gün sonra kendiliğinden silinir).',
+        body: 'Silinir: e-posta adresi, görünen ad, şifre özeti, favoriler, yorumlar ve puanlar, bildirimler, engel listesi, oturumlar. Saklanabilir: yasal zorunluluk gereği fatura kayıtları; hesapla ilişkilendirilmemiş anonim ölçüm olayları (90 gün sonra kendiliğinden silinir).',
       },
       {
         heading: 'Hesabı silmeden veri silme',
@@ -214,7 +214,7 @@ const en: Record<LegalDocKey, LegalDocument> = {
       },
       {
         heading: 'Usage data',
-        body: 'Your favourites, reviews, ratings, information-error reports, language preference and the date you accepted the terms are stored with your account.',
+        body: 'Your favourites, reviews, ratings, information-error and review reports, the users you have blocked, language preference and the date you accepted the terms are stored with your account.',
       },
       {
         heading: 'Location',
@@ -264,7 +264,7 @@ const en: Record<LegalDocKey, LegalDocument> = {
       },
       {
         heading: 'What is deleted and what is kept',
-        body: 'Deleted: email address, display name, password hash, favourites, reviews and ratings, information-error reports, sessions. May be kept: invoice records required by law; anonymous measurement events not linked to your account (automatically deleted after 90 days).',
+        body: 'Deleted: email address, display name, password hash, favourites, reviews and ratings, reports, block list, sessions. May be kept: invoice records required by law; anonymous measurement events not linked to your account (automatically deleted after 90 days).',
       },
       {
         heading: 'Deleting data without deleting the account',

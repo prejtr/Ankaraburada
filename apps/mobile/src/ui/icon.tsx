@@ -1,6 +1,7 @@
 import {
   Accessibility,
   Armchair,
+  Ban,
   Baby,
   BadgeCheck,
   Bike,
@@ -123,6 +124,7 @@ const ICONS = {
   'trash-2': Trash2,
   pencil: Pencil,
   flag: Flag,
+  ban: Ban,
   user: User,
   mail: Mail,
   x: X,

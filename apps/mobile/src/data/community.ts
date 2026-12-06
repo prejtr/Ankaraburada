@@ -118,3 +118,55 @@ export async function sendReport(input: {
   if (error) throw error;
   return 'sent';
 }
+
+/** Yorum sahibini engeller; engellenen kişinin yorumları artık gösterilmez. */
+export function useBlockReviewAuthor() {
+  const client = useQueryClient();
+  return useMutation({
+    mutationFn: async (reviewId: string) => {
+      const { error } = await supabase.rpc('block_review_author', { p_review_id: reviewId });
+      if (error) throw error;
+    },
+    onSuccess: () => {
+      void client.invalidateQueries({ queryKey: ['place'] });
+      void client.invalidateQueries({ queryKey: ['me', 'blocks'] });
+    },
+  });
+}
+
+export interface BlockedUser {
+  userId: string;
+  displayName: string;
+  createdAt: string;
+}
+
+export function useMyBlocks() {
+  const { user } = useAuth();
+  return useQuery({
+    queryKey: ['me', 'blocks', user?.id],
+    enabled: !!user,
+    queryFn: async (): Promise<BlockedUser[]> => {
+      const { data, error } = await supabase.rpc('get_my_blocks');
+      if (error) throw error;
+      return (data ?? []).map((r) => ({
+        userId: r.user_id,
+        displayName: r.display_name,
+        createdAt: r.created_at,
+      }));
+    },
+  });
+}
+
+export function useUnblockUser() {
+  const client = useQueryClient();
+  return useMutation({
+    mutationFn: async (userId: string) => {
+      const { error } = await supabase.rpc('unblock_user', { p_user_id: userId });
+      if (error) throw error;
+    },
+    onSuccess: () => {
+      void client.invalidateQueries({ queryKey: ['place'] });
+      void client.invalidateQueries({ queryKey: ['me', 'blocks'] });
+    },
+  });
+}

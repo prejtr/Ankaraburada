@@ -110,6 +110,11 @@ export default function ProfileScreen() {
               label={t('profile.editProfile')}
               onPress={() => router.push('/account/edit')}
             />
+            <SettingsRow
+              icon="ban"
+              label={t('profile.blocked')}
+              onPress={() => router.push('/account/blocked')}
+            />
             <SettingsRow icon="log-out" label={t('auth.signOut')} onPress={() => void signOut()} />
           </SettingsGroup>
         ) : null}

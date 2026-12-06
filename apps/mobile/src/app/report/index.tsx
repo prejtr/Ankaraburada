@@ -4,6 +4,9 @@ import { StyleSheet, View } from 'react-native';
 import { useAuth } from '@/auth/auth-provider';
 import { FormNotice, FormScreen } from '@/components/form-screen';
 import { REPORT_REASONS, sendReport, type ReportReason } from '@/data/community';
+
+// Yorumlar için yalnızca içerikle ilgili nedenler anlamlıdır
+const REVIEW_REASONS: readonly ReportReason[] = ['offensive', 'spam', 'copyright', 'other'];
 import { errorMessageKey } from '@/data/errors';
 import { useI18n } from '@/i18n';
 import { spacing } from '@/theme';
@@ -14,7 +17,6 @@ export default function ReportScreen() {
   const router = useRouter();
   const { t } = useI18n();
   const { user } = useAuth();
-  const [reason, setReason] = useState<ReportReason>('wrong_info');
   const [details, setDetails] = useState('');
   const [busy, setBusy] = useState(false);
   const [notice, setNotice] = useState<{ tone: 'error' | 'success' | 'info'; text: string } | null>(
@@ -23,11 +25,14 @@ export default function ReportScreen() {
   const back = () => (router.canGoBack() ? router.back() : router.replace('/'));
   const type = params.type === 'review' || params.type === 'event' ? params.type : 'place';
   const targetId = params.id ?? '';
+  const reasons = type === 'review' ? REVIEW_REASONS : REPORT_REASONS;
+  const [reason, setReason] = useState<ReportReason>(reasons[0]!);
+  const title = type === 'review' ? t('report.reviewTitle') : t('report.title');
   const here = `/report?type=${type}&id=${targetId}&name=${encodeURIComponent(params.name ?? '')}`;
 
   if (!user) {
     return (
-      <FormScreen title={t('report.title')} onBack={back}>
+      <FormScreen title={title} onBack={back}>
         <FormNotice tone="error">{t('auth.requiredForAction')}</FormNotice>
         <Button
           label={t('auth.signIn')}
@@ -63,11 +68,7 @@ export default function ReportScreen() {
 
   const done = notice?.tone === 'success' || notice?.tone === 'info';
   return (
-    <FormScreen
-      title={t('report.title')}
-      subtitle={params.name || t('report.subtitle')}
-      onBack={back}
-    >
+    <FormScreen title={title} subtitle={params.name || t('report.subtitle')} onBack={back}>
       {notice ? <FormNotice tone={notice.tone}>{notice.text}</FormNotice> : null}
       {done ? (
         <Button label={t('common.back')} fullWidth variant="secondary" onPress={back} />
@@ -75,7 +76,7 @@ export default function ReportScreen() {
         <>
           <Text variant="label">{t('report.reason')}</Text>
           <View style={styles.reasons}>
-            {REPORT_REASONS.map((r) => (
+            {reasons.map((r) => (
               <Chip
                 key={r}
                 label={t(`report.${r}`)}

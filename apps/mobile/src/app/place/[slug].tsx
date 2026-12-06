@@ -390,6 +390,42 @@ function PlaceDetailView({ place, onBack }: { place: PlaceDetail; onBack: () => 
                       <Text variant="callout">{r.reply.body}</Text>
                     </View>
                   ) : null}
+                  {r.id !== myReview.data?.id ? (
+                    <View style={styles.reviewActions}>
+                      <Pressable
+                        hitSlop={8}
+                        accessibilityRole="button"
+                        onPress={() =>
+                          router.push({
+                            pathname: '/report',
+                            params: { type: 'review', id: r.id, name: r.author },
+                          })
+                        }
+                        style={styles.reviewAction}
+                      >
+                        <Icon name="flag" size={14} tone="textMuted" />
+                        <Text variant="caption" tone="textMuted">
+                          {t('place.reportReview')}
+                        </Text>
+                      </Pressable>
+                      <Pressable
+                        hitSlop={8}
+                        accessibilityRole="button"
+                        onPress={() =>
+                          router.push({
+                            pathname: '/block',
+                            params: { review: r.id, name: r.author },
+                          })
+                        }
+                        style={styles.reviewAction}
+                      >
+                        <Icon name="ban" size={14} tone="textMuted" />
+                        <Text variant="caption" tone="textMuted">
+                          {t('place.blockUser')}
+                        </Text>
+                      </Pressable>
+                    </View>
+                  ) : null}
                 </View>
               ))
             )}
@@ -481,6 +517,8 @@ function RoundButton({
 }
 
 const styles = StyleSheet.create({
+  reviewActions: { flexDirection: 'row', gap: spacing[4], marginTop: spacing[1] },
+  reviewAction: { flexDirection: 'row', alignItems: 'center', gap: 4, minHeight: 28 },
   flex: { flex: 1 },
   loading: { padding: spacing[4], gap: spacing[3] },
   heroBar: {

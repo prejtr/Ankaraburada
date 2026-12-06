@@ -104,7 +104,9 @@
     "sourceLink": "View source",
     "photoBy": "Photo: {name}",
     "writeReview": "Write a review",
-    "editReview": "Edit your review"
+    "editReview": "Edit your review",
+    "reportReview": "Report",
+    "blockUser": "Block"
   },
   "auth": {
     "signIn": "Sign in",
@@ -244,7 +246,8 @@
     "deleted": "Your account has been deleted.",
     "businessOwner": "You own a business. Transfer ownership before deleting your account; please contact support.",
     "version": "Version {version}",
-    "memberSince": "Member since {date}"
+    "memberSince": "Member since {date}",
+    "blocked": "Blocked users"
   },
   "favorites": {
     "title": "Favourites",
@@ -285,9 +288,22 @@
     "details": "Details (optional)",
     "send": "Report",
     "sent": "Thank you! Your report has been received.",
-    "duplicate": "You already have an open report for this content."
+    "duplicate": "You already have an open report for this content.",
+    "reviewTitle": "Report review"
   },
   "legal": {
     "draftBanner": "DRAFT — This text is awaiting legal review and will be updated before launch."
+  },
+  "block": {
+    "title": "Block user",
+    "message": "You will no longer see reviews from {name}. You can unblock them any time in Profile > Blocked users.",
+    "confirm": "Block",
+    "done": "User blocked. Their reviews will no longer be shown to you.",
+    "reportHint": "If the review is inappropriate, also send it to our moderators with \"Report\"."
+  },
+  "blocked": {
+    "empty": "You have not blocked anyone.",
+    "unblock": "Unblock",
+    "unnamed": "Unnamed user"
   }
 }

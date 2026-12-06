@@ -1655,6 +1655,32 @@ isOneToOne: true
       referencedColumns: ["id"]
     }
                   ]
+                },"user_blocks": {
+                  Row: {
+                    "blocked_id": string,"blocker_id": string,"created_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "blocked_id": string,"blocker_id": string,"created_at"?: string
+                  }
+                  Update: {
+                    "blocked_id"?: string,"blocker_id"?: string,"created_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "user_blocks_blocked_id_fkey"
+      columns: ["blocked_id"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "user_blocks_blocker_id_fkey"
+      columns: ["blocker_id"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"user_permission_overrides": {
                   Row: {
                     "created_at": string,"granted": boolean,"granted_by": string | null,"permission_key": string,"user_id": string
@@ -1838,6 +1864,9 @@ isOneToOne: true
 "admin_set_role":
 { Args: { "p_enabled": boolean,"p_role": string,"p_user": string }; Returns: undefined
                            },
+"block_review_author":
+{ Args: { "p_review_id": string }; Returns: undefined
+                           },
 "business_add_member":
 { Args: { "p_business": string,"p_email": string,"p_role": Database["public"]['Enums']["business_member_role"] }; Returns: string
                            },
@@ -1937,6 +1966,11 @@ isOneToOne: true
 "get_home_feed":
 { Args: { "p_locale"?: string }; Returns: Json
                            },
+"get_my_blocks":
+{ Args: Record<PropertyKey, never>; Returns: {
+              "created_at": string,"display_name": string,"user_id": string
+            }[]
+                           },
 "get_my_businesses":
 { Args: Record<PropertyKey, never>; Returns: Json
                            },
@@ -2012,6 +2046,9 @@ isOneToOne: true
                            },
 "track_events_limited":
 { Args: { "p_device_hash": string,"p_events": Json,"p_rate_key": string }; Returns: number
+                           },
+"unblock_user":
+{ Args: { "p_user_id": string }; Returns: undefined
                            }
           }
           Enums: {
