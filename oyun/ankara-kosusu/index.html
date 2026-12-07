@@ -11,7 +11,7 @@
 /* VOICE: neşeli, şakacı, Ankaralı esprili
    IDEA: telefonda oynanan bir koşu oyunu kabı, gün batımında Ankara bulvarı
    PICTURE: oyunun kendisi; 3D alçak poligon cadde, An/Kara, otobüs, simit
-   COLOUR and TYPE: başkent kırmızısı #d7262e, turkuaz otobüs vurgusu, gün batımı; Baloo 2
+   COLOUR and TYPE: başkent kırmızısı #d7262e, EGO mavisi otobüs vurgusu, gün batımı; Baloo 2
    LAYOUT: dikey 9:16 oyun çerçevesi ortada, masaüstünde kırmızı zemin üzerinde */
 :root{color-scheme:light dark;--red:#d7262e;--ink:#1d1416;--bg:light-dark(#b81d26,#3a0d12)}
 *{box-sizing:border-box;min-width:0}
@@ -147,10 +147,11 @@ async function prototypes(){
   try{await Promise.race([document.fonts.load('800 60px "Baloo 2"'),new Promise(r=>setTimeout(r,1500))])}catch(e){}
   const F='"Baloo 2",system-ui,sans-serif';
   // otobüs
-  const front=tex(256,256,(g,w,h)=>{g.fillStyle='#2aa6c9';g.fillRect(0,0,w,h);g.fillStyle='#1d2b36';g.fillRect(14,40,w-28,120);g.fillStyle='#111';g.fillRect(30,8,w-60,28);g.fillStyle='#ffb12b';g.font='700 22px '+F;g.textAlign='center';g.fillText('06 KIZILAY',w/2,30);g.fillStyle='#fff3c4';g.fillRect(16,200,40,22);g.fillRect(w-56,200,40,22);g.fillStyle='#fff';g.fillRect(0,172,w,10)});
-  const bm=M(0x2aa6c9),fm=new THREE.MeshLambertMaterial({map:front});
-  const bus=new THREE.Mesh(new THREE.BoxGeometry(2.1,2.7,7.4),[bm,bm,M(0xe9eef0),bm,fm,bm]);bus.position.y=1.65;
-  P.bus=grp(bus,box(2.14,0.8,6.2,M(0x1d2b36),0,2.15,-0.4),box(2.14,0.12,7.2,M(0xffffff),0,1.35,0));
+  const front=tex(256,256,(g,w,h)=>{g.fillStyle='#f5f7f8';g.fillRect(0,0,w,h);g.fillStyle='#1f5fae';g.fillRect(0,168,w,88);g.fillStyle='#1b2733';g.fillRect(12,42,w-24,118);g.fillStyle='#111';g.fillRect(26,6,w-52,30);g.fillStyle='#ffb12b';g.font='700 21px '+F;g.textAlign='center';g.fillText('413 KIZILAY',w/2,29);g.fillStyle='#fff';g.font='800 30px '+F;g.fillText('EGO',w/2,212);g.fillStyle='#fff3c4';g.fillRect(14,226,38,18);g.fillRect(w-52,226,38,18)});
+  const side=tex(512,192,(g,w,h)=>{g.fillStyle='#f5f7f8';g.fillRect(0,0,w,h);g.fillStyle='#1b2733';g.fillRect(24,26,w-48,62);g.fillStyle='#f5f7f8';for(let x=100;x<w-30;x+=84)g.fillRect(x,26,5,62);g.fillStyle='#1f5fae';g.fillRect(0,118,w,74);g.fillStyle='#2fa8d8';g.fillRect(0,108,w,10);g.fillStyle='#fff';g.font='800 56px '+F;g.textAlign='center';g.fillText('EGO',w/2,172);g.font='700 20px '+F;g.fillText('ANKARA',w/2-150,166);g.fillText('ANKARA',w/2+150,166)});
+  const sm2=new THREE.MeshLambertMaterial({map:side}),fm=new THREE.MeshLambertMaterial({map:front}),wt=M(0xf5f7f8);
+  const bus=new THREE.Mesh(new THREE.BoxGeometry(2.1,2.7,7.4),[sm2,sm2,M(0xe9eef0),wt,fm,wt]);bus.position.y=1.65;
+  P.bus=grp(bus,box(1.6,0.3,3,M(0xdfe4e8),0,3.12,-0.5));
   [-2.4,2.4].forEach(z=>[-1.02,1.02].forEach(x=>{const w=cyl(0.42,0.42,0.3,M(0x1a1a1a),x,0.42,z,14);w.rotation.z=Math.PI/2;P.bus.add(w)}));
   // bariyer
   const st=tex(128,32,(g,w,h)=>{g.fillStyle='#fff';g.fillRect(0,0,w,h);g.fillStyle='#d7262e';for(let x=-32;x<w;x+=32){g.beginPath();g.moveTo(x,h);g.lineTo(x+16,0);g.lineTo(x+32,0);g.lineTo(x+16,h);g.fill()}});
@@ -202,8 +203,10 @@ async function prototypes(){
   P.atakule=grp(cyl(0.8,1.25,16,ak,0,8,0),cyl(1.7,0.8,1.1,ak,0,16.5,0,18),cyl(2.6,2.2,1.9,M(0xd8dde6),0,17.9,0,20),cyl(2.63,2.63,0.55,gl,0,17.9,0,20),sph(1.6,ak,0,18.8,0,true),cyl(0.08,0.08,3,M(0x777777),0,21,0,6));
   // Kocatepe benzeri cami
   const cm=M(0xe9e1d2),dm=M(0xa9b3bd);
-  P.kocatepe=grp(box(9,4,9,cm,0,2,0),sph(3.8,dm,0,4,0,true),sph(1.6,dm,3.6,4,0,true),sph(1.6,dm,-3.6,4,0,true),sph(1.6,dm,0,4,3.6,true),sph(1.6,dm,0,4,-3.6,true),cyl(0.15,0.15,1.8,M(0xd9a33a),0,8.6,0,6));
-  [[-5.5,-5.5],[5.5,-5.5],[-5.5,5.5],[5.5,5.5]].forEach(([x,z])=>{P.kocatepe.add(cyl(0.32,0.38,16,cm,x,8,z),cyl(0.6,0.6,0.3,cm,x,11,z),cyl(0.6,0.6,0.3,cm,x,14,z));const c=new THREE.Mesh(new THREE.ConeGeometry(0.42,2.4,10),dm);c.position.set(x,17.2,z);P.kocatepe.add(c)});
+  P.kocatepe=grp(box(9,4,9,cm,0,2,0),cyl(3.3,3.3,1.2,cm,0,4.6,0,20),sph(3.4,dm,0,5.2,0,true),cyl(0.14,0.14,1.6,M(0xd9a33a),0,9.3,0,6));
+  [[3.6,0],[-3.6,0],[0,3.6],[0,-3.6]].forEach(([x,z])=>P.kocatepe.add(sph(1.8,dm,x,4,z,true)));
+  [[-3.6,-3.6],[3.6,-3.6],[-3.6,3.6],[3.6,3.6]].forEach(([x,z])=>P.kocatepe.add(sph(0.9,dm,x,4,z,true)));
+  [[-5.4,-5.4],[5.4,-5.4],[-5.4,5.4],[5.4,5.4]].forEach(([x,z])=>{P.kocatepe.add(cyl(0.26,0.34,20,cm,x,10,z,10));[11,15,18.4].forEach(y=>P.kocatepe.add(cyl(0.55,0.4,0.35,cm,x,y,z,10)));const c=new THREE.Mesh(new THREE.ConeGeometry(0.3,2.8,10),dm);c.position.set(x,21.4,z);P.kocatepe.add(c)});
   // Anıtkabir benzeri anıt
   const ab=M(0xddcdab);
   P.anit=grp(box(18,1.6,10,ab,0,0.8,0),box(13,4.2,5,M(0xd2c19c),0,3.7,0),box(14,0.9,6.4,ab,0,6.2,0));
@@ -237,7 +240,7 @@ function spawnSide(z){
   [-1,1].forEach(s=>{
     add(scen,(sideN+(s>0))%2?P.lamp:pick([P.tree,P.tree2]),s*4.6,z).m.rotation.y=s>0?Math.PI:0;
     if(sideN%7===0&&s===(sideN%14?1:-1)){const b=add(scen,pick(P.boards),s*6,z);b.m.rotation.y=-s*0.45}
-    if(sideN%11===(s>0?0:6)&&(sideN%22<2||sideN%22>16||s<0)){const L=pick([P.atakule,P.kocatepe,P.anit]);const o=add(scen,L,s*(L===P.atakule?14:20),z-8);if(L===P.anit)o.m.rotation.y=s>0?-Math.PI/2:Math.PI/2}
+    if(sideN%11===(s>0?0:6)&&(sideN%22<2||sideN%22>16||s<0)){if(sideN%33===0||sideN%33===17){const o=add(scen,P.anit,s*20,z-8);o.m.rotation.y=s>0?-Math.PI/2:Math.PI/2}}
     else if(sideN%22>4&&sideN%22<18&&Math.random()<0.4)add(scen,pick(P.blds),s*rnd(14,19),z+rnd(-1,1));
   });
 }
@@ -310,7 +313,8 @@ function frame(now){
   const cx=px*0.55;C.position.set(cx,state==='menu'?2.3:4.3,state==='menu'?5.6:7.6);C.lookAt(cx*0.6,state==='menu'?0.7:1.3,state==='menu'?0:-6);
   R.render(S,C);requestAnimationFrame(frame);
 }
-prototypes().then(()=>{for(let z=10;z>-130;z-=6)spawnSide(z);setPlayer();resize();requestAnimationFrame(frame)});
+function backdrop(proto,x,z,sc,ry=0){const fc=new THREE.Color(0xf0b088),m=proto.clone(true);m.traverse(o=>{if(o.isMesh){o.material=o.material.clone();o.material.fog=false;o.material.color.lerp(fc,0.22)}});m.position.set(x,0,z);m.scale.setScalar(sc);m.rotation.y=ry;S.add(m)}
+prototypes().then(()=>{backdrop(P.atakule,30,-195,2.6);backdrop(P.kocatepe,-26,-205,2.4,0.3);for(let z=10;z>-130;z-=6)spawnSide(z);setPlayer();resize();requestAnimationFrame(frame)});
 }
 </script>
 </body>
