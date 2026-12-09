@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Ankara Koşusu</title>
-<meta name="claude:search" content="Ankara Koşusu, tarayıcıda oynanan üç şeritli sonsuz koşu oyunu. An ya da Kara'yı seçip Ankara caddelerinde koşuyorsun: otobüslerden kaçıyor, bariyerlerin üstünden atlıyor, yol çalışması tabelalarının altından kayıyor; simit, Beypazarı kurusu ve döner topluyor, Ankara kedisi ve keçisini kapıp bonus alıyorsun. Gün batımında Atakule ve Kocatepe silüetleriyle başlayan alçak poligonlu 3D şehir, koştukça gerçek Ankara fotoğraflarından oluşan bölümlere geçiyor; karlı bölümlerde kar yağıyor. Endless runner türünde bir mobil oyun.">
+<meta name="claude:search" content="Ankara Koşusu, tarayıcıda oynanan üç şeritli sonsuz koşu oyunu. An, Kara ya da sarışın Defne'yi seçip Ankara caddelerinde koşuyorsun: otobüslerden kaçıyor, bariyerlerin üstünden atlıyor, simit, Beypazarı kurusu ve döner topluyor, Ankara kedisi ve keçisini kapıp bonus alıyorsun. Gün batımında Atakule ve Kocatepe silüetleriyle başlayan alçak poligonlu 3D şehir, koştukça gerçek Ankara fotoğraflarından oluşan bölümlere geçiyor; karlı bölümlerde kar yağıyor. Endless runner türünde bir mobil oyun.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
@@ -31,7 +31,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 h1{margin:0;font-size:40px;line-height:1.05;color:var(--red);font-weight:800}
 h2{margin:0 0 6px;font-size:28px;line-height:1.1;color:var(--red)}
 .card p{margin:6px 0 12px;font-size:16px;line-height:1.35;color:#4a3a3c}
-.pick{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.pick{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:12px}
 button{font:inherit;cursor:pointer;border:0;min-height:48px;border-radius:14px}
 button:focus-visible{outline:3px solid #2aa6c9;outline-offset:2px}
 .pick button{background:#f3ecea;color:var(--ink);font-weight:700;font-size:20px;border:3px solid transparent}
@@ -64,13 +64,13 @@ small{display:block;margin-top:8px;color:#7a6668;font-size:14px}
   <div class="toast" id="toast"></div>
   <div class="place" id="place"></div>
   <div class="flash" id="flash"></div>
-  <div class="hint off" id="hint"><div><b>← →</b>Kaydır: şerit değiştir</div><div><b>↑</b>Dokun ya da yukarı: zıpla</div><div><b>↓</b>Aşağı kaydır: kay</div></div>
+  <div class="hint off" id="hint"><div><b>← →</b>Kaydır: şerit değiştir</div><div><b>↑</b>Dokun ya da yukarı: zıpla</div><div><b>↓</b>Havadayken aşağı: hızlı in</div></div>
   <div class="ov hide" id="pause"><div class="card"><h2>Mola verdin</h2><p>Simitler seni bekliyor.</p><button class="big" id="resume">Devam et</button></div></div>
   <div class="ov" id="menu"><div class="card">
     <h1>Ankara Koşusu</h1>
-    <p>Kızılay'dan Atakule'ye koş! Otobüslerden kaç, bariyerden atla, yol çalışmasının altından kay. Yolda ne bulursan topla:</p>
+    <p>Kızılay'dan Atakule'ye koş! Otobüslerden kaç, bariyerlerin üstünden atla. Yolda ne bulursan topla:</p>
     <div class="legend"><span>Simit <b>10</b></span><span>Beypazarı kurusu <b>15</b></span><span>Ankara döneri <b>25</b></span><span>Ankara kedisi <b>50</b></span><span>Ankara keçisi <b>100</b></span></div>
-    <div class="pick"><button data-c="an" class="on">An ♡</button><button data-c="kara">Kara ♛</button></div>
+    <div class="pick"><button data-c="an" class="on">An ♡</button><button data-c="kara">Kara ♛</button><button data-c="defne">Defne ✿</button></div>
     <button class="big" id="go">Koşmaya başla</button>
     <small>Parmağınla kaydır ya da ok tuşlarını kullan · Rekor: <b id="bestM">0</b> puan</small>
   </div></div>
@@ -120,21 +120,29 @@ const grass=new THREE.Mesh(new THREE.PlaneGeometry(90,300),new THREE.MeshLambert
 
 /* Karakterler: An ve Kara */
 function person(type){
-  const skin=M(0xf1c7a5),black=M(0x18181c),white=M(0xf2f2f2),jean=M(type==='an'?0x22232e:0x1c1c20);
+  const skin=M(0xf1c7a5),white=M(0xf2f2f2),black=M(type==='defne'?0xd7262e:0x18181c),jean=M(type==='an'?0x22232e:type==='defne'?0x86a9d1:0x1c1c20);let tail=null;
   const g=new THREE.Group(),body=new THREE.Group();g.add(body);
   const leg=x=>{const p=new THREE.Group();p.position.set(x,0.9,0);p.add(box(0.27,0.84,0.3,jean,0,-0.42,0),box(0.3,0.16,0.42,white,0,-0.84,-0.05));body.add(p);return p};
   const arm=x=>{const p=new THREE.Group();p.position.set(x,1.58,0);p.add(box(0.22,0.66,0.24,black,0,-0.3,0),sph(0.12,skin,0,-0.7,0));body.add(p);return p};
   const legL=leg(-0.17),legR=leg(0.17),armL=arm(-0.5),armR=arm(0.5);
   body.add(box(0.78,0.8,0.46,black,0,1.27,0),box(0.5,0.22,0.2,black,0,1.62,0.24),cyl(0.012,0.012,0.3,white,-0.1,1.45,-0.24,4),cyl(0.012,0.012,0.3,white,0.1,1.45,-0.24,4));
   const head=sph(0.34,skin,0,2.0,0);body.add(head,cyl(0.12,0.12,0.2,skin,0,1.75,0));
-  [-0.12,0.12].forEach(x=>body.add(sph(0.045,M(0x3a2216),x,2.04,-0.31)));
-  body.add(box(0.16,0.05,0.04,M(type==='an'?0xe8735a:0xb7745c),0,1.86,-0.32));
+  [-0.12,0.12].forEach(x=>body.add(sph(0.045,M(type==='defne'?0x2f78c4:0x3a2216),x,2.04,-0.31)));
+  body.add(box(0.16,0.05,0.04,M(type==='kara'?0xb7745c:0xe8735a),0,1.86,-0.32));
   if(type==='an'){
     const hair=M(0x7b3a22);
     body.add(sph(0.37,hair,0,2.06,0.04,true),box(0.7,1.05,0.26,hair,0,1.62,0.3),box(0.16,0.85,0.2,hair,-0.33,1.7,0),box(0.16,0.85,0.2,hair,0.33,1.7,0));
     for(let i=0;i<5;i++)body.add(sph(0.14,hair,-0.28+i*0.14,1.12,0.32));
     const gold=M(0xd9a33a);body.add(box(0.62,0.1,0.1,black,0,2.33,-0.12),box(0.64,0.03,0.11,gold,0,2.39,-0.12));
     [-0.34,0.34].forEach(x=>{const e=new THREE.Mesh(new THREE.TorusGeometry(0.06,0.015,6,12),gold);e.position.set(x,1.9,-0.02);e.rotation.y=Math.PI/2;body.add(e)});
+  }else if(type==='defne'){
+    const hair=M(0xf2d27a),band=M(0xffffff);
+    body.add(sph(0.37,hair,0,2.07,0.04,true),box(0.66,0.42,0.22,hair,0,1.92,0.22),box(0.12,0.5,0.18,hair,-0.33,1.86,-0.02),box(0.12,0.5,0.18,hair,0.33,1.86,-0.02),box(0.5,0.12,0.12,hair,0,2.3,-0.24));
+    tail=new THREE.Group();tail.position.set(0,2.28,0.32);body.add(tail);
+    tail.add(cyl(0.09,0.09,0.08,band,0,0,0.02,10));
+    [[0,-0.12,0.08,0.15],[0,-0.32,0.12,0.14],[0,-0.52,0.13,0.12],[0,-0.7,0.12,0.1],[0,-0.85,0.1,0.07]].forEach(([x,y,z,rr])=>tail.add(sph(rr,hair,x,y,z)));
+    const pink=M(0xf28fb0);[-0.34,0.34].forEach(x=>body.add(sph(0.04,pink,x,1.9,-0.02)));
+    body.add(box(0.36,0.2,0.04,M(0xffffff),0,1.32,-0.24));
   }else{
     const hair=M(0x2b1a12);
     body.add(sph(0.355,hair,0,2.08,0.03,true));
@@ -144,7 +152,7 @@ function person(type){
   }
   const shadow=new THREE.Mesh(new THREE.CircleGeometry(0.55,20),new THREE.MeshBasicMaterial({color:0x000000,transparent:true,opacity:0.25}));
   shadow.rotation.x=-Math.PI/2;shadow.position.y=0.02;
-  return {g,body,legL,legR,armL,armR,shadow};
+  return {g,body,legL,legR,armL,armR,shadow,tail};
 }
 
 /* Engeller ve çevre için kalıplar */
@@ -260,7 +268,6 @@ function item(t,x,z,y){const o=add(objs,P[t],x,z,{k:'item',t,w:t.length===4&&t[0
 function simitLine(x,z,n=5,arc){const t=Math.random()<0.28?'kuru':'simit';for(let i=0;i<n;i++)item(i===n-1&&Math.random()<0.2?'doner':t,x,z-i*2,arc?1+Math.sin(i/(n-1)*Math.PI)*1.9:1)}
 function spawnRow(z){
   const dif=Math.min(1,dist/1800);
-  if(Math.random()<0.16){add(objs,P.gantry,0,z,{k:'gantry',w:8,len:0.4});const l=pick([-1,0,1])*2.4;for(let i=0;i<3;i++)item(i===1&&Math.random()<0.3?'doner':'simit',l,z+2-i*2,0.6);return}
   const lanes=[-1,0,1].map(()=>Math.random()<0.35+0.3*dif?(Math.random()<0.45?'bus':'bar'):'');
   const maxBus=dif>0.4?2:1;let nb=0;lanes.forEach((t,i)=>{if(t==='bus'){nb++;if(nb>maxBus)lanes[i]='bar'}});
   lanes.forEach((t,i)=>{const x=(i-1)*2.4;
@@ -340,7 +347,7 @@ function frame(now){
     const g=me.g;g.position.set(px,py,0);me.shadow.position.x=px;me.shadow.scale.setScalar(1-Math.min(py,2.5)*0.25);
     if(state==='menu'){g.rotation.set(0,Math.PI+Math.sin(now/900)*0.4,0);me.body.scale.y=1;const s=Math.sin(now/300)*0.15;me.armL.rotation.x=s;me.armR.rotation.x=-s;me.legL.rotation.x=me.legR.rotation.x=0}
     else if(state==='run'){runT+=dt*speed*0.6;const s=Math.sin(runT),air=py>0.01;g.rotation.set(0,(px-lane*2.4)*0.15,0);
-      me.legL.rotation.x=air?-0.7:s*0.9;me.legR.rotation.x=air?0.4:-s*0.9;me.armL.rotation.x=-s*0.8;me.armR.rotation.x=s*0.8;
+      me.legL.rotation.x=air?-0.7:s*0.9;me.legR.rotation.x=air?0.4:-s*0.9;me.armL.rotation.x=-s*0.8;if(me.tail){me.tail.rotation.z=Math.sin(runT*0.5)*0.35;me.tail.rotation.x=0.25+(air?-0.4:Math.abs(s)*0.15)}me.armR.rotation.x=s*0.8;
       const sl=slideT>0&&!air;me.body.scale.y+=((sl?0.5:1)-me.body.scale.y)*Math.min(1,dt*20);me.body.rotation.x=sl?-0.5:0}
     else if(state==='dead'){overT+=dt;g.rotation.x=Math.max(-1.4,g.rotation.x-dt*4);g.position.z=Math.min(1.2,overT*3);if(overT>0.9)gameOver()}
   }
