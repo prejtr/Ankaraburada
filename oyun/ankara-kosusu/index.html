@@ -173,6 +173,27 @@ async function prototypes(){
   const bus=new THREE.Mesh(new THREE.BoxGeometry(2.1,2.7,7.4),[sm2,sm2,M(0xe9eef0),wt,fm,wt]);bus.position.y=1.65;
   P.bus=grp(bus,box(1.6,0.3,3,M(0xdfe4e8),0,3.12,-0.5));
   [-2.4,2.4].forEach(z=>[-1.02,1.02].forEach(x=>{const w=cyl(0.42,0.42,0.3,M(0x1a1a1a),x,0.42,z,14);w.rotation.z=Math.PI/2;P.bus.add(w)}));
+  // raylı sistem: Ankara Metrosu ve Başkentray (2 vagonlu tren)
+  const train=(o)=>{
+    const sd=tex(512,192,(g,w,h)=>{g.fillStyle=o.body;g.fillRect(0,0,w,h);g.fillStyle='#1b2733';g.fillRect(18,30,w-36,64);g.fillStyle=o.body;for(let x=90;x<w-30;x+=78)g.fillRect(x,30,6,64);
+      [130,370].forEach(x=>{g.fillStyle='#2a3440';g.fillRect(x-26,26,52,140);g.fillStyle='#8fa6b8';g.fillRect(x-22,32,20,64);g.fillRect(x+2,32,20,64)});
+      g.fillStyle=o.s1;g.fillRect(0,108,w,o.s2?14:22);if(o.s2){g.fillStyle=o.s2;g.fillRect(0,126,w,30)}
+      g.fillStyle=o.txt;g.font='800 30px '+F;g.textAlign='center';g.fillText(o.name,w/2,184)});
+    const fr=tex(256,256,(g,w,h)=>{g.fillStyle=o.body;g.fillRect(0,0,w,h);g.fillStyle='#111';g.fillRect(30,8,w-60,30);g.fillStyle='#ffb12b';g.font='700 22px '+F;g.textAlign='center';g.fillText(o.dest,w/2,31);
+      g.fillStyle='#1b2733';g.beginPath();g.moveTo(18,48);g.lineTo(w-18,48);g.lineTo(w-30,150);g.lineTo(30,150);g.closePath();g.fill();
+      g.fillStyle=o.s1;g.fillRect(0,168,w,o.s2?14:22);if(o.s2){g.fillStyle=o.s2;g.fillRect(0,186,w,30)}
+      g.fillStyle='#fff7d0';g.beginPath();g.arc(48,232,12,0,7);g.arc(w-48,232,12,0,7);g.fill();g.fillStyle=o.txt;g.font='800 26px '+F;g.fillText(o.short,w/2,240)});
+    const sm=new THREE.MeshLambertMaterial({map:sd}),fm=new THREE.MeshLambertMaterial({map:fr}),bm=M(parseInt(o.body.slice(1),16)),rf=M(0xb9c0c6),dk=M(0x2a2f36);
+    const G=new THREE.Group();
+    [3.1,-3.1].forEach((z,i)=>{const c=new THREE.Mesh(new THREE.BoxGeometry(2.15,2.8,5.9),[sm,sm,rf,bm,i?bm:fm,bm]);c.position.set(0,1.75,z);G.add(c,box(1.9,0.35,5.6,dk,0,0.25,z));
+      if(o.pant)G.add(box(1.0,0.1,0.1,dk,0,3.6,z-1),box(0.08,0.5,0.08,dk,0,3.35,z-1))});
+    G.add(box(1.6,1.4,0.4,dk,0,1.6,0));
+    // raylar ve traversler (trenin önüne de uzanır)
+    const rl=M(0x8c939a),sl=M(0x5b4a3c);[-0.72,0.72].forEach(x=>G.add(box(0.1,0.1,26,rl,x,0.07,1)));
+    for(let z=13.5;z>-12;z-=1.2)G.add(box(2.0,0.06,0.3,sl,0,0.03,z));
+    return G};
+  P.metro=train({body:'#e9ecef',s1:'#c8102e',s2:'',txt:'#c8102e',name:'METRO · M1 KIZILAY – BATIKENT',dest:'M1 KIZILAY',short:'METRO'});
+  P.bray=train({body:'#f7f7f5',s1:'#d6202a',s2:'#1d3f86',txt:'#ffffff',name:'BAŞKENTRAY · SİNCAN – KAYAŞ',dest:'KAYAŞ',short:'BAŞKENTRAY',pant:1});
   // bariyer
   const st=tex(128,32,(g,w,h)=>{g.fillStyle='#fff';g.fillRect(0,0,w,h);g.fillStyle='#d7262e';for(let x=-32;x<w;x+=32){g.beginPath();g.moveTo(x,h);g.lineTo(x+16,0);g.lineTo(x+32,0);g.lineTo(x+16,h);g.fill()}});
   P.bar=grp(box(1.9,0.34,0.14,new THREE.MeshLambertMaterial({map:st}),0,0.72,0),box(0.12,0.9,0.12,M(0x444444),-0.8,0.45,0),box(0.12,0.9,0.12,M(0x444444),0.8,0.45,0),box(0.5,0.08,0.6,M(0x333333),-0.8,0.04,0),box(0.5,0.08,0.6,M(0x333333),0.8,0.04,0));
@@ -305,7 +326,8 @@ function spawnRow(z){
   const lanes=[-1,0,1].map(()=>Math.random()<0.3+0.25*dif?(Math.random()<0.62?'bus':'bar'):'');
   const maxBus=dif>0.4?2:1;let nb=0;lanes.forEach((t,i)=>{if(t==='bus'){nb++;if(nb>maxBus)lanes[i]='bar'}});
   lanes.forEach((t,i)=>{const x=(i-1)*2.4;
-    if(t==='bus')add(objs,P.bus,x,z-3.7,{k:'bus',w:2.1,len:7.4});
+    if(t==='bus'&&Math.random()<0.38){const k=Math.random()<0.5?'metro':'bray';add(objs,P[k],x,z-6.2,{k,w:2.15,len:12.2})}
+    else if(t==='bus')add(objs,P.bus,x,z-3.7,{k:'bus',w:2.1,len:7.4});
     else if(t==='bar'){add(objs,P.bar,x,z,{k:'bar',w:1.9,len:0.3});if(Math.random()<0.4)simitLine(x,z+4,5,true)}
     else{const q=Math.random();if(q<0.42)simitLine(x,z);else if(q<0.54)item(Math.random()<0.7?'kedi':'keci',x,z-2,0);else if(q<0.7)item('doner',x,z-2,1.1)}});
 }
@@ -345,7 +367,7 @@ function start(){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)
 $('#go').onclick=start;$('#again').onclick=start;
 $('#back').onclick=()=>{$('#over').classList.add('hide');$('#menu').classList.remove('hide');clearObjs();setPlayer();state='menu';speed=0};
 
-function crash(k){state='dead';overT=0;why={bus:'Otobüse çarptın!',bar:'Bariyere takıldın!'}[k];beep(140,0.35,'sawtooth',0.12)}
+function crash(k){state='dead';overT=0;why={bus:'Otobüse çarptın!',bar:'Bariyere takıldın!',metro:'Metroya çarptın!',bray:'Başkentray\'a çarptın!'}[k];beep(140,0.35,'sawtooth',0.12)}
 function gameOver(){state='over';const m=Math.floor(dist),p=m+bonus;const rec=p>best;if(rec){best=p;try{localStorage.setItem('ankaraKosusuPuan',best)}catch(e){}}
   $('#why').textContent=why;$('#oM').textContent=m;$('#oS').textContent=simits;$('#oP').textContent=p;
   $('#oR').innerHTML=rec?'<span class="rec">Yeni rekor! '+p+' puan</span>':'Rekor: '+best+' puan';$('#bestM').textContent=best;$('#over').classList.remove('hide')}
@@ -373,7 +395,7 @@ function frame(now){
       const sliding=slideT>0&&py<0.3;
       if(o.k==='item'){if(Math.abs(py+1-o.cy)<1.4){S.remove(m);objs.splice(i,1);simits++;const[pt,ad]=ITEMS[o.t];bonus+=pt;upd();beep(pt>=50?1320:990,pt>=50?0.18:0.07,'square',0.05);if(o.t==='doner'){const A=$('#award');A.classList.remove('on');void A.offsetWidth;A.classList.add('on');me.flipT=0.7;if(py<0.05)vy=10.5;[660,880,1175].forEach((f,j)=>setTimeout(()=>beep(f,0.14,'triangle',0.09),j*110))}else if(pt>=25){const T=$('#toast');T.textContent='+'+pt+' '+ad+'!';T.classList.remove('on');void T.offsetWidth;T.classList.add('on')}const p=$('#simitP');p.classList.remove('pop');void p.offsetWidth;p.classList.add('pop')}}
       else if(o.k==='bar'&&py<0.8)crash('bar');
-      else if(o.k==='bus')crash('bus');
+      else if(o.k==='bus'||o.k==='metro'||o.k==='bray')crash(o.k);
     }}
   if(me){
     const g=me.g;g.position.set(px,py,0);me.shadow.position.x=px;me.shadow.scale.setScalar(1-Math.min(py,2.5)*0.25);
