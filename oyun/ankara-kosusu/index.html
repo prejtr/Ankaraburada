@@ -92,9 +92,6 @@ small{display:block;margin-top:8px;color:#7a6668;font-size:14px}
   </div></div>
 </div></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="lib/GLTFLoader.js"></script>
-<script src="lib/RGBELoader.js"></script>
-<script src="lib/BufferGeometryUtils.js"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -106,6 +103,10 @@ const C=new THREE.PerspectiveCamera(62,0.56,0.1,400);
 const mats={};const M=(c,o)=>mats[c+(o?'e':'')]||(mats[c+(o?'e':'')]=o?new THREE.MeshBasicMaterial({color:c}):new THREE.MeshStandardMaterial({color:new THREE.Color(c).convertSRGBToLinear(),roughness:0.72}));
 const tex=(w,h,draw)=>{const c=document.createElement('canvas');c.width=w;c.height=h;draw(c.getContext('2d'),w,h);const t=new THREE.CanvasTexture(c);t.anisotropy=4;t.encoding=THREE.sRGBEncoding;return t};
 const TL=new THREE.TextureLoader();
+// indekssiz geometrileri tek geometride birleştir (aynı öznitelik kümesi)
+const mergeG=gs=>{const out=new THREE.BufferGeometry();const names=Object.keys(gs[0].attributes).filter(n=>gs.every(g=>g.attributes[n]));
+  for(const n of names){const sz=gs[0].attributes[n].itemSize;let L=0;gs.forEach(g=>L+=g.attributes[n].array.length);const a=new Float32Array(L);let o=0;gs.forEach(g=>{a.set(g.attributes[n].array,o);o+=g.attributes[n].array.length});out.setAttribute(n,new THREE.BufferAttribute(a,sz))}
+  return out};
 const pbr=(name,rep=[1,1],opt={})=>{const L=k=>{const t=TL.load('varlik/doku/'+name+'_'+k+'.jpg');t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(rep[0],rep[1]);t.anisotropy=8;if(k==='diff')t.encoding=THREE.sRGBEncoding;return t};const m=new THREE.MeshStandardMaterial(Object.assign({map:L('diff'),normalMap:L('nor'),roughnessMap:L('rough'),roughness:1,metalness:0},opt));if(opt.color)m.color.convertSRGBToLinear();return m};
 const box=(w,h,d,m,x=0,y=0,z=0)=>{const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y,z);return o};
 const cyl=(a,b,h,m,x=0,y=0,z=0,s=12)=>{const o=new THREE.Mesh(new THREE.CylinderGeometry(a,b,h,s),m);o.position.set(x,y,z);return o};
@@ -120,7 +121,12 @@ S.fog=new THREE.Fog(0xf0b088,45,150);
 const hemi=new THREE.HemisphereLight(0xffe6cc,0x6a6f90,0.35);S.add(hemi);
 const sun=new THREE.DirectionalLight(0xffc89a,2.1);sun.position.set(-9,16,4);sun.target.position.set(0,0,-10);S.add(sun,sun.target);
 sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);Object.assign(sun.shadow.camera,{left:-15,right:15,top:18,bottom:-18,near:1,far:60});sun.shadow.bias=-0.0006;sun.shadow.normalBias=0.03;
-new THREE.RGBELoader().load('varlik/hdr/snow_sky_1k.hdr',t=>{const pm=new THREE.PMREMGenerator(R);S.environment=pm.fromEquirectangular(t).texture;t.dispose();pm.dispose()});
+{// ortam ışığı: kış akşamı gökyüzü + kar zemin (yansımalar ve dolaylı ışık için)
+ const es=new THREE.Scene(),eg=new THREE.SphereGeometry(50,48,24),ec=[],cA=new THREE.Color(0x3b4f86),cB=new THREE.Color(0xc98aa0),cC=new THREE.Color(0xffc896),cD=new THREE.Color(0xdfe4ee);
+ for(let i=0;i<eg.attributes.position.count;i++){const y=eg.attributes.position.getY(i)/50;const c=y>0.35?cA.clone().lerp(cB,1-(y-0.35)/0.65):y>0.02?cB.clone().lerp(cC,1-(y-0.02)/0.33):cD.clone();c.convertSRGBToLinear();ec.push(c.r,c.g,c.b)}
+ eg.setAttribute('color',new THREE.Float32BufferAttribute(ec,3));es.add(new THREE.Mesh(eg,new THREE.MeshBasicMaterial({vertexColors:true,side:THREE.BackSide})));
+ const sd=new THREE.Mesh(new THREE.SphereGeometry(4,16,8),new THREE.MeshBasicMaterial({color:new THREE.Color(2.6,2,1.4)}));sd.position.set(-30,9,-38);es.add(sd);
+ const pm=new THREE.PMREMGenerator(R);S.environment=pm.fromScene(es,0.02).texture;pm.dispose()}
 // uzak tepeler ve güneş
 const sunD=new THREE.Mesh(new THREE.CircleGeometry(14,32),new THREE.MeshBasicMaterial({color:0xffe1a8,fog:false}));sunD.position.set(-30,22,-260);sky3d.add(sunD);
 for(let i=0;i<11;i++){const c=new THREE.Mesh(new THREE.SphereGeometry(1,32,12,0,Math.PI*2,0,Math.PI/2),new THREE.MeshBasicMaterial({color:new THREE.Color(0x6f6488).lerp(new THREE.Color(0x9c8aa6),i%3*0.3),fog:false}));c.scale.set(rnd(45,80),rnd(9,20),30);c.position.set(-190+i*38,-2,-262-rnd(0,25));sky3d.add(c)}
@@ -371,7 +377,7 @@ async function prototypes(){
     tile:pbr('clay_roof_tiles',[4,4]),
     pvc:std({color:0xf0f0ed,roughness:0.42}),sill:std({color:0xece8e0,roughness:0.28}),
     alu:std({color:0xb8bcc0,metalness:0.85,roughness:0.3}),rail:std({color:0x2b2d30,metalness:0.6,roughness:0.45}),
-    gl:std({color:0x0f151b,metalness:0.3,roughness:0.07,envMapIntensity:1.1}),
+    gl:std({color:0x121a22,metalness:0.2,roughness:0.08,envMapIntensity:0.8}),
     gll:std({color:0x30261c,emissive:0xf0a050,emissiveIntensity:0.4,roughness:0.12}),
     sgl:std({color:0x2a241c,emissive:0xffe2b0,emissiveIntensity:0.32,roughness:0.08}),
     acm:std({color:0xe6e6e2,roughness:0.5}),door:std({color:0x4a3a2e,roughness:0.55}),
@@ -390,7 +396,7 @@ async function prototypes(){
       g.applyMatrix4(new THREE.Matrix4().compose(new THREE.Vector3(x,y,z),new THREE.Quaternion().setFromEuler(new THREE.Euler(rx,ry,rz)),new THREE.Vector3(sx,sy,sz)));
       if(g.attributes.uv2)g.deleteAttribute('uv2');(this.p[k]||(this.p[k]=[])).push(g)}
     b(w,h,d,k,x,y,z,ry=0){this.put(new THREE.BoxGeometry(w,h,d),k,x,y,z,ry)}
-    build(cast=true){const G=new THREE.Group();for(const k in this.p){const mg=THREE.BufferGeometryUtils.mergeBufferGeometries(this.p[k]);const m=MT[k]||k;if(m.userData&&m.userData.wuv)worldUV(mg,m.userData.wuv);
+    build(cast=true){const G=new THREE.Group();for(const k in this.p){const mg=mergeG(this.p[k]);const m=MT[k]||k;if(m.userData&&m.userData.wuv)worldUV(mg,m.userData.wuv);
       const me=new THREE.Mesh(mg,m);me.castShadow=cast;me.receiveShadow=true;G.add(me)}this.extra.forEach(e=>G.add(e));return G}}
 
   // ---- Ankara apartmanı (Çankaya/Kızılay sokak dokusu): sıvalı cephe, kat silmeleri, PVC pencereler ve panjur kutuları,
@@ -496,9 +502,15 @@ async function prototypes(){
   P.cam=[cam(11,5.2),cam(12,6.5)];P.ybaum=cam(21,5.4,true);
   // ---- Poly Haven modelleri
   const tuneGL=(o,s)=>{o.traverse(m=>{if(m.isMesh){m.castShadow=true;m.receiveShadow=true;const mt=m.material;if(mt.map)mt.map.encoding=THREE.sRGBEncoding;if(/glass|bulb/i.test(mt.name||'')){mt.emissive=new THREE.Color(0xffd99a);mt.emissiveIntensity=2.4;mt.transparent=false;mt.opacity=1}}});o.scale.setScalar(s);return o};
-  const [lampG,benchG,shrubG]=await Promise.all(['street_lamp_01','painted_wooden_bench','shrub_02'].map(n=>new Promise(res=>new THREE.GLTFLoader().load('varlik/model/'+n+'.glb',g=>res(g.scene),undefined,()=>res(null)))));
+  // Poly Haven modellerini (önceden JSON'a çevrilmiş) yükle
+  const mtx=(f,srgb)=>{if(!f)return null;const t=TL.load('varlik/model/'+f);t.flipY=false;if(srgb)t.encoding=THREE.sRGBEncoding;return t};
+  const loadM=n=>fetch('varlik/model/'+n+'.json').then(r=>r.json()).then(d=>{const root=new THREE.Group();const byNode={};
+    d.meshes.forEach(q=>{const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(q.pos,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(q.nor,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(q.uv,2));g.setIndex(q.idx);
+      const a=q.mat,arm=mtx(a.arm);const m=new THREE.MeshStandardMaterial({name:a.name,color:new THREE.Color(a.color[0],a.color[1],a.color[2]),map:mtx(a.map,true),normalMap:mtx(a.nmap),roughnessMap:arm,metalnessMap:arm,roughness:a.rough,metalness:a.metal,side:a.double?THREE.DoubleSide:THREE.FrontSide,alphaTest:a.alpha==='MASK'?a.cutoff:0,transparent:a.alpha==='BLEND',opacity:a.color[3]});
+      let gnode=byNode[q.node];if(!gnode){gnode=byNode[q.node]=new THREE.Group();gnode.position.fromArray(q.t||[0,0,0]);root.add(gnode)}gnode.add(new THREE.Mesh(g,m))});return root}).catch(()=>null);
+  const [lampG,benchG,shrubG]=await Promise.all(['street_lamp_01','painted_wooden_bench','shrub_02'].map(loadM));
   if(lampG){P.lamp=grp(tuneGL(lampG,1.3));P.lamp.traverse(o=>{if(o.isMesh)o.castShadow=false})}
-  if(shrubG){P.calilar=shrubG.children.filter(c=>c.isMesh||c.children.length).map(c=>{const o=c.clone();o.position.set(0,0,0);return grp(tuneGL(o,1))})}else P.calilar=[P.tree2];
+  if(shrubG){P.calilar=shrubG.children.map(c=>{const o=c.clone();o.position.set(0,0,0);return grp(tuneGL(o,1))})}else P.calilar=[P.tree2];
   const bankProto=benchG?tuneGL(benchG,1.55):null;
   // ---- Demir park çiti (6 m'lik parça)
   {const k=new Kit();for(let z=-3;z<3;z+=0.16)k.b(0.03,1.1,0.03,'rail',0,0.55,z);k.b(0.05,0.05,6,'rail',0,1.05,0);k.b(0.05,0.05,6,'rail',0,0.18,0);for(let z=-3;z<3;z+=2)k.b(0.09,1.3,0.09,'rail',0,0.65,z);k.b(0.3,0.25,6,'con',0,0.12,0);k.b(0.28,0.05,6,'snow',0,0.27,0);P.cit=k.build()}
@@ -508,7 +520,7 @@ async function prototypes(){
     root.traverse(o=>{if(o.isMesh&&!Array.isArray(o.material)&&o.material.type==='MeshStandardMaterial'&&!o.material.map&&!o.material.transparent&&!o.material.vertexColors&&(!opt||!opt.keep||!opt.keep(o.material))&&!(o.material.emissiveIntensity>0&&o.material.emissive&&o.material.emissive.getHex())){const g=(o.geometry.index?o.geometry.toNonIndexed():o.geometry.clone());g.applyMatrix4(new THREE.Matrix4().multiplyMatrices(inv,o.matrixWorld));
       const c=o.material.color,n=g.attributes.position.count,col=new Float32Array(n*3);for(let i=0;i<n;i++){col[i*3]=c.r;col[i*3+1]=c.g;col[i*3+2]=c.b}g.setAttribute('color',new THREE.BufferAttribute(col,3));['uv','uv2'].forEach(a=>g.attributes[a]&&g.deleteAttribute(a));gs.push(g);o.userData.baked=1}});
     if(!gs.length)return root;const rm=[];root.traverse(o=>{if(o.userData.baked)rm.push(o)});rm.forEach(o=>o.parent.remove(o));
-    const m=new THREE.Mesh(THREE.BufferGeometryUtils.mergeBufferGeometries(gs),vcMat);m.castShadow=true;m.receiveShadow=true;root.add(m);return root}
+    const m=new THREE.Mesh(mergeG(gs),vcMat);m.castShadow=true;m.receiveShadow=true;root.add(m);return root}
   P.bake=bake;
   // ---- Park bankı (Poly Haven) ve oturanlar
   if(bankProto){P.benches=P.benches.map((b,i)=>{const g=grp(bankProto.clone());b.children.filter(c=>c.type==='Group').forEach(p=>{const q=p.clone();q.position.y+=0.02;q.position.z-=0.02;q.position.x*=0.9;g.add(q)});if(i===1)g.add(P.simit.clone().translateX(0.55).translateY(0.74).translateZ(0.12));return bake(g)})}
