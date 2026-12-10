@@ -334,7 +334,7 @@ async function prototypes(){
 }
 
 /* Oyun durumu */
-let busN=0,shopI=0,flyT=0,graceT=0,camLift=0,lastSevgi=0,tunCd=0,tunSkip=0,state='menu',choice='segmen',me=null,speed=0,dist=0,simits=0,py=0,vy=0,lane=0,px=0,slideT=0,runT=0,rowAcc=0,sideAcc=0,sideN=0,overT=0,why='';
+let baseFov=58,spdLvl=0,busN=0,shopI=0,flyT=0,graceT=0,camLift=0,lastSevgi=0,tunCd=0,tunSkip=0,state='menu',choice='segmen',me=null,speed=0,dist=0,simits=0,py=0,vy=0,lane=0,px=0,slideT=0,runT=0,rowAcc=0,sideAcc=0,sideN=0,overT=0,why='';
 const objs=[],scen=[];
 /* Gerçek Ankara fotoğraflarıyla bölümler: t = kırpmanın üst kenarı, h = yüksekliği (görsel oranı), x = yatay odak */
 const ZONES=[
@@ -420,7 +420,7 @@ function spawnSide(z){
   });
 }
 function clearObjs(){while(objs.length)S.remove(objs.pop().m)}
-function reset(){clearObjs();applyZone(-1);zoneK=0;signFor=0;for(let k=scen.length-1;k>=0;k--)if(scen[k].sign){S.remove(scen[k].m);scen.splice(k,1)}placeSign(SECTIONS[0],-40);speed=14;dist=0;simits=0;bonus=0;py=0;vy=0;flyT=0;graceT=0;lastSevgi=0;tunCd=200;tunSkip=0;$('#fly').style.display='none';for(let k=scen.length-1;k>=0;k--)if(scen[k].tun){S.remove(scen[k].m);scen.splice(k,1)}lane=0;px=0;slideT=0;rowAcc=0;why='';hintT=0;
+function reset(){clearObjs();applyZone(-1);zoneK=0;signFor=0;for(let k=scen.length-1;k>=0;k--)if(scen[k].sign){S.remove(scen[k].m);scen.splice(k,1)}placeSign(SECTIONS[0],-40);speed=14;spdLvl=0;dist=0;simits=0;bonus=0;py=0;vy=0;flyT=0;graceT=0;lastSevgi=0;tunCd=200;tunSkip=0;$('#fly').style.display='none';for(let k=scen.length-1;k>=0;k--)if(scen[k].tun){S.remove(scen[k].m);scen.splice(k,1)}lane=0;px=0;slideT=0;rowAcc=0;why='';hintT=0;
   for(let z=-40;z>-130;z-=18)spawnRow(z);upd();}
 function award(a,b,r,pink){const A=$('#award');$('#awA').textContent=a;$('#awB').textContent=b;$('#awR').textContent=r;A.classList.toggle('pink',!!pink);A.classList.remove('on');void A.offsetWidth;A.classList.add('on')}
 function airSimits(){let ln=lane;for(let z=-12;z>-12-speed*6.2;z-=2.2){if(Math.random()<0.12)ln=Math.max(-1,Math.min(1,ln+(Math.random()<0.5?-1:1)));item(Math.random()<0.2?'kuru':'simit',ln*2.4,z,5.2)}}
@@ -454,13 +454,13 @@ function gameOver(){state='over';const m=Math.floor(dist),p=m+bonus;const rec=p>
   $('#oR').innerHTML=rec?'<span class="rec">Yeni rekor! '+p+' puan</span>':'Rekor: '+best+' puan';$('#bestM').textContent=best;$('#over').classList.remove('hide')}
 
 /* Döngü */
-function resize(){const w=game.clientWidth,h=game.clientHeight;R.setSize(w,h,false);C.aspect=w/h;C.fov=C.aspect<0.7?Math.min(80,68*Math.pow(0.5/C.aspect,0.6)):58;C.updateProjectionMatrix();if(zone>=0)crop(ZONES[zone])}
+function resize(){const w=game.clientWidth,h=game.clientHeight;R.setSize(w,h,false);C.aspect=w/h;baseFov=C.aspect<0.7?Math.min(80,68*Math.pow(0.5/C.aspect,0.6)):58;C.fov=baseFov;C.updateProjectionMatrix();if(zone>=0)crop(ZONES[zone])}
 new ResizeObserver(resize).observe(game);
 let last=performance.now();
 function frame(now){
   const dt=Math.min(0.05,(now-last)/1000);last=now;
   const d=(state==='run'?speed:state==='menu'?5:0)*dt;
-  if(state==='run'){speed=Math.min(36,speed+dt*0.28);dist+=d;{const k=Math.floor(dist/ZLEN);if(k!==zoneK){zoneK=k;const st=stepAt(k);if(st.first){sectionLabel=1;const sc=SECTIONS[st.si];showPlace(sc.nufus?sc.ad.charAt(0)+sc.ad.slice(1).toLocaleLowerCase('tr')+' · Hoş geldin':'Başkent Ankara')}setZone(st.z)}const nk=k+1;if(signFor!==nk&&dist>nk*ZLEN-115){signFor=nk;const st=stepAt(nk);if(st.first)placeSign(SECTIONS[st.si],-(nk*ZLEN-dist))}}upd();hintT+=dt;$('#hint').classList.toggle('off',hintT>4||best>300);
+  if(state==='run'){speed=Math.min(52,speed+dt*(speed<30?0.5:0.32));{const lv=Math.floor((speed-14)/5);if(lv>spdLvl){spdLvl=lv;const T=$('#toast');T.textContent='⚡ Hızlanıyorsun! ×'+(speed/14).toFixed(1);T.classList.remove('on');void T.offsetWidth;T.classList.add('on');[880,1175].forEach((f,j)=>setTimeout(()=>beep(f,0.08,'square',0.05),j*90))}}dist+=d;{const k=Math.floor(dist/ZLEN);if(k!==zoneK){zoneK=k;const st=stepAt(k);if(st.first){sectionLabel=1;const sc=SECTIONS[st.si];showPlace(sc.nufus?sc.ad.charAt(0)+sc.ad.slice(1).toLocaleLowerCase('tr')+' · Hoş geldin':'Başkent Ankara')}setZone(st.z)}const nk=k+1;if(signFor!==nk&&dist>nk*ZLEN-115){signFor=nk;const st=stepAt(nk);if(st.first)placeSign(SECTIONS[st.si],-(nk*ZLEN-dist))}}upd();hintT+=dt;$('#hint').classList.toggle('off',hintT>4||best>300);
     rowAcc+=d;const gap=Math.max(13,20-dist/300);if(rowAcc>=gap){rowAcc-=gap;spawnRow(-130)}
     if(flyT>0){flyT-=dt;const tgt=flyT>0.9?4.2:0;py+=(tgt-py)*Math.min(1,dt*(flyT>0.9?3:4));vy=0;$('#fly').textContent='🌸 Uçuyorsun: '+Math.ceil(flyT);if(flyT<=0){graceT=0.6;$('#fly').style.display='none'}}
     else{vy-=32*dt;py=Math.max(0,py+vy*dt);if(py===0)vy=Math.max(vy,0)}slideT-=dt;graceT-=dt;}
@@ -490,6 +490,7 @@ function frame(now){
     else if(state==='dead'){overT+=dt;g.rotation.x=Math.max(-1.4,g.rotation.x-dt*4);g.position.z=Math.min(1.2,overT*3);if(overT>0.9)gameOver()}
   }
   camLift+=((flyT>0?py*0.75:0)-camLift)*Math.min(1,dt*4);let inT=false;for(const o of scen)if(o.tun&&Math.abs(o.m.position.z-7.8)<o.half){inT=true;break}const lk=inT?0.55:1;hemi.intensity+=(0.95*lk-hemi.intensity)*Math.min(1,dt*5);sun.intensity+=(0.75*lk-sun.intensity)*Math.min(1,dt*5);
+  {const tf=baseFov+(state==='run'?Math.min(10,(speed-14)*0.27):0);if(Math.abs(C.fov-tf)>0.05){C.fov+=(tf-C.fov)*Math.min(1,dt*3);C.updateProjectionMatrix()}}
   const cx=px*0.55;C.position.set(cx,(state==='menu'?2.3:3.4)+camLift,state==='menu'?5.6:7.8);C.lookAt(cx*0.6,(state==='menu'?0.7:1.7)+camLift*0.85,state==='menu'?0:-8);
   R.render(S,C);requestAnimationFrame(frame);
 }
