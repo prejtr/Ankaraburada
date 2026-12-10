@@ -176,6 +176,20 @@ async function prototypes(){
   const bus=new THREE.Mesh(new THREE.BoxGeometry(2.1,2.7,7.4),[sm2,sm2,M(0xe9eef0),wt,fm,wt]);bus.position.y=1.65;
   P.bus=grp(bus,box(1.6,0.3,3,M(0xdfe4e8),0,3.12,-0.5));
   [-2.4,2.4].forEach(z=>[-1.02,1.02].forEach(x=>{const w=cyl(0.42,0.42,0.3,M(0x1a1a1a),x,0.42,z,14);w.rotation.z=Math.PI/2;P.bus.add(w)}));
+  // arızalı EGO otobüsü: tabelada ARIZA, dörtlüler yanıp söner, kaputtan hafif duman, önünde reflektör üçgen
+  {const fb=tex(256,256,(g,w,h)=>{g.fillStyle='#f5f7f8';g.fillRect(0,0,w,h);g.fillStyle='#1f5fae';g.fillRect(0,168,w,88);g.fillStyle='#1b2733';g.fillRect(12,42,w-24,118);g.fillStyle='#111';g.fillRect(26,6,w-52,30);g.fillStyle='#ff3b30';g.font='700 21px '+F;g.textAlign='center';g.fillText('ARIZA · SERVİS DIŞI',w/2,29);g.fillStyle='#fff';g.font='800 30px '+F;g.fillText('EGO',w/2,212)});
+   const fbm=new THREE.MeshLambertMaterial({map:fb});const b2=new THREE.Mesh(new THREE.BoxGeometry(2.1,2.7,7.4),[sm2,sm2,M(0xe9eef0),wt,fbm,wt]);b2.position.y=1.65;
+   P.busBroken=grp(b2,box(1.6,0.3,3,M(0xdfe4e8),0,3.12,-0.5));
+   [-2.4,2.4].forEach(z=>[-1.02,1.02].forEach(x=>{const w=cyl(0.42,0.42,0.3,M(0x1a1a1a),x,0.42,z,14);w.rotation.z=Math.PI/2;P.busBroken.add(w)}));
+   const hz=new THREE.MeshBasicMaterial({color:0xff9a1a});
+   [[-0.86,0.38,3.72],[0.86,0.38,3.72],[-1.07,0.6,3.4],[1.07,0.6,3.4],[-0.86,0.38,-3.72],[0.86,0.38,-3.72]].forEach(([x,y,z])=>{const l=box(0.22,0.14,0.06,hz,x,y,z);l.userData.hz=1;P.busBroken.add(l)});
+   P.busBroken.userData.hzMat=hz;
+   // kaput açık (arka motor kapağı)
+   const lid=box(1.7,0.06,0.9,M(0xe9eef0),0,3.0,-3.9);lid.rotation.x=-0.9;P.busBroken.add(lid);
+   // reflektör üçgen
+   const tri=new THREE.Mesh(new THREE.TorusGeometry(0.28,0.05,4,3),M(0xff2a2a,1));tri.rotation.z=Math.PI/2;tri.position.set(0,0.36,6.2);P.busBroken.add(tri,box(0.06,0.04,0.4,M(0x333333),0,0.02,6.15))}
+  // duman bulutu parçacığı
+  P.puff=new THREE.Mesh(new THREE.IcosahedronGeometry(0.45,1),new THREE.MeshBasicMaterial({color:0x9aa0a6,transparent:true,opacity:0.5,depthWrite:false}));
   // raylı sistem: Ankara Metrosu ve Başkentray (2 vagonlu tren)
   const train=(o)=>{
     const sd=tex(512,192,(g,w,h)=>{g.fillStyle=o.body;g.fillRect(0,0,w,h);g.fillStyle='#1b2733';g.fillRect(18,30,w-36,64);g.fillStyle=o.body;for(let x=90;x<w-30;x+=78)g.fillRect(x,30,6,64);
@@ -320,7 +334,7 @@ async function prototypes(){
 }
 
 /* Oyun durumu */
-let shopI=0,flyT=0,graceT=0,camLift=0,lastSevgi=0,tunCd=0,tunSkip=0,state='menu',choice='segmen',me=null,speed=0,dist=0,simits=0,py=0,vy=0,lane=0,px=0,slideT=0,runT=0,rowAcc=0,sideAcc=0,sideN=0,overT=0,why='';
+let busN=0,shopI=0,flyT=0,graceT=0,camLift=0,lastSevgi=0,tunCd=0,tunSkip=0,state='menu',choice='segmen',me=null,speed=0,dist=0,simits=0,py=0,vy=0,lane=0,px=0,slideT=0,runT=0,rowAcc=0,sideAcc=0,sideN=0,overT=0,why='';
 const objs=[],scen=[];
 /* Gerçek Ankara fotoğraflarıyla bölümler: t = kırpmanın üst kenarı, h = yüksekliği (görsel oranı), x = yatay odak */
 const ZONES=[
@@ -384,7 +398,7 @@ function spawnRow(z){
   const maxBus=dif>0.4?2:1;let nb=0;lanes.forEach((t,i)=>{if(t==='bus'){nb++;if(nb>maxBus)lanes[i]='bar'}});
   lanes.forEach((t,i)=>{const x=(i-1)*2.4;
     if(t==='bus'&&Math.random()<0.38){const k=Math.random()<0.5?'metro':'bray';add(objs,P[k],x,z-6.2,{k,w:2.15,len:12.2})}
-    else if(t==='bus')add(objs,P.bus,x,z-3.7,{k:'bus',w:2.1,len:7.4});
+    else if(t==='bus'){busN++;const br=busN%20===7;const o=add(objs,br?P.busBroken:P.bus,x,z-3.7,{k:'bus',w:2.1,len:7.4});if(br){o.broken=1;o.hz=P.busBroken.userData.hzMat;o.puffs=[];for(let j=0;j<10;j++){const pm=P.puff.clone();pm.material=P.puff.material.clone();o.m.add(pm);o.puffs.push({m:pm,t:j/10})}}}
     else if(t==='bar'){add(objs,P.bar,x,z,{k:'bar',w:1.9,len:0.3});if(Math.random()<0.4)simitLine(x,z+4,5,true)}
     else{const q=Math.random();if(flyT<=0&&dist-lastSevgi>650&&dist>300&&Math.random()<0.06){lastSevgi=dist;item('sevgi',x,z-2,1.2)}else if(q<0.42)simitLine(x,z);else if(q<0.54)item(Math.random()<0.7?'kedi':'keci',x,z-2,0);else if(q<0.7)item('doner',x,z-2,1.1)}});
 }
@@ -434,7 +448,7 @@ function start(){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)
 $('#go').onclick=start;$('#again').onclick=start;
 $('#back').onclick=()=>{$('#over').classList.add('hide');$('#menu').classList.remove('hide');clearObjs();setPlayer();state='menu';speed=0};
 
-function crash(k){state='dead';overT=0;why={bus:'Otobüse çarptın!',bar:'Bariyere takıldın!',metro:'Metroya çarptın!',bray:'Başkentray\'a çarptın!'}[k];beep(140,0.35,'sawtooth',0.12)}
+function crash(k){state='dead';overT=0;why={bus:'Otobüse çarptın!',busB:'Arızalı otobüse çarptın!',bar:'Bariyere takıldın!',metro:'Metroya çarptın!',bray:'Başkentray\'a çarptın!'}[k];beep(140,0.35,'sawtooth',0.12)}
 function gameOver(){state='over';const m=Math.floor(dist),p=m+bonus;const rec=p>best;if(rec){best=p;try{localStorage.setItem('ankaraKosusuPuan',best)}catch(e){}}
   $('#why').textContent=why;$('#oM').textContent=m;$('#oS').textContent=simits;$('#oP').textContent=p;
   $('#oR').innerHTML=rec?'<span class="rec">Yeni rekor! '+p+' puan</span>':'Rekor: '+best+' puan';$('#bestM').textContent=best;$('#over').classList.remove('hide')}
@@ -457,6 +471,7 @@ function frame(now){
   for(let i=scen.length-1;i>=0;i--){const o=scen[i];o.m.position.z+=d;if(o.m.position.z-(o.half||0)>25){S.remove(o.m);scen.splice(i,1)}}
   for(let i=objs.length-1;i>=0;i--){const o=objs[i],m=o.m;m.position.z+=d;
     if(o.k==='item'){if(o.ph!==undefined){o.ph+=dt*4;m.rotation.y=Math.sin(o.ph)*0.35;m.position.y=Math.abs(Math.sin(o.ph*1.5))*0.12}else m.rotation.y+=dt*3}
+    if(o.puffs){o.hz.color.setHex(Math.floor(now/400)%2?0xff9a1a:0x3a2a10);for(const q of o.puffs){q.t=(q.t+dt*0.35)%1;const t=q.t;q.m.position.set(Math.sin(t*9+q.t*30)*0.25*t,3.1+t*3.2,-3.5-t*1.2);q.m.scale.setScalar(0.5+t*2.0);q.m.material.opacity=0.45*(1-t)*Math.min(1,t*6)}}
     if(m.position.z-o.len/2>12){S.remove(m);objs.splice(i,1);continue}
     if(state!=='run')continue;
     if(Math.abs(m.position.z)<o.len/2+0.35&&Math.abs(px-o.x)<o.w/2+0.3){
@@ -464,7 +479,7 @@ function frame(now){
       if(o.k==='item'){if(Math.abs(py+1-o.cy)<1.4){S.remove(m);objs.splice(i,1);simits++;const[pt,ad]=ITEMS[o.t];bonus+=pt;upd();beep(pt>=50?1320:990,pt>=50?0.18:0.07,'square',0.05);if(o.t==='sevgi'){award('SEVGİ','ÇİÇEĞİ','7 sn uçuş!',1);flyT=7;slideT=0;$('#fly').style.display='block';airSimits();[784,988,1175,1568].forEach((f,j)=>setTimeout(()=>beep(f,0.16,'triangle',0.09),j*120))}else if(o.t==='doner'){award('ANKARA','DÖNERİ','+25 puan',0);me.flipT=0.7;if(py<0.05)vy=10.5;[660,880,1175].forEach((f,j)=>setTimeout(()=>beep(f,0.14,'triangle',0.09),j*110))}else if(pt>=25){const T=$('#toast');T.textContent='+'+pt+' '+ad+'!';T.classList.remove('on');void T.offsetWidth;T.classList.add('on')}const p=$('#simitP');p.classList.remove('pop');void p.offsetWidth;p.classList.add('pop')}}
       else if(flyT>0||graceT>0){}
       else if(o.k==='bar'&&py<0.8)crash('bar');
-      else if(o.k==='bus'||o.k==='metro'||o.k==='bray')crash(o.k);
+      else if(o.k==='bus'||o.k==='metro'||o.k==='bray')crash(o.broken?'busB':o.k);
     }}
   if(me){
     const g=me.g;g.position.set(px,py,0);me.shadow.position.x=px;me.shadow.scale.setScalar(1-Math.min(py,2.5)*0.25);
