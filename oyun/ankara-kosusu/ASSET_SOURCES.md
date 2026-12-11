@@ -45,3 +45,19 @@ Sketchfab, Fab ve CGTrader bu ortamdan erişilebilir değildi ve indirme için h
 - **Çınar ve çam ağaçları, yılbaşı ağaçları, demir park çiti, tünel** — prosedürel; Poly Haven çınar kabuğu ve kar dokuları.
 
 Ölçü kaynakları: Wikipedia “Anıtkabir”, “Kocatepe Mosque”; Yeni Ankara “Ankara’nın en yüksek binası” (Atakule ≈125 m).
+
+## Kızılay ve Mogan Gölü bölümleri (kodla modellendi, dış varlık yok)
+
+Bu bölümdeki her şey `index.html` içinde kodla üretilir; dışarıdan model ya da doku indirilmedi. Kızılay sahnesi kullanıcının 11.12.2026'da çektiği üç Kızılay fotoğrafından esinlenildi. Fotoğraflar oyunda kullanılmaz, yalnızca tasarım için örnek alındı.
+
+| Öğe | Nasıl yapıldı |
+|---|---|
+| Granit plaka kaldırım, sarı kılavuz şerit | Canvas ile çizilen renk, kabartma ve ıslak pürüzlülük dokuları |
+| Kızılay şamdan lambaları | Lathe/Tube geometrisi, altıgen fenerler |
+| Izgara cepheli iş hanları, reklam panolu ve LED çizgili binalar | Kit ile birleştirilen kutular; Poly Haven `concrete` dokusu (CC0) |
+| Kızılay AVM | Eğik panel ve katları görünen boşlukla kodla modellendi |
+| Yılbaşı saçak ışıkları, LED yönlendirme köprüsü, metro girişi, afiş panoları | Kodla modellendi; yazılar canvas ile |
+| Mogan: ahşap iskele, kameriye, sazlık, söğüt, kuğular, göl suyu | Kodla modellendi; su dalgası normal haritası kodla üretildi |
+| Yöresel Ankaralı kız karakteri | Kodla modellendi (üç etek, salta, fes ve yazma, tepelik, örgüler) |
+
+Tabelalarda gerçek marka logoları kullanılmadı; dükkân adları genel türlerdir (kullanıcının verdiği dükkân adları hariç).
