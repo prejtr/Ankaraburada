@@ -80,7 +80,7 @@ small{display:block;margin-top:8px;color:#7a6668;font-size:14px}
     <h1>Ankara Koşusu</h1>
     <p>Kızılay'dan Atakule'ye koş! Otobüslerden kaç, bariyerlerin üstünden atla. Yolda ne bulursan topla:</p>
     <div class="legend"><span>Simit <b>10</b></span><span>Beypazarı kurusu <b>15</b></span><span>Ankara döneri <b>30</b></span><span>Ayaş domatesi <b>10</b></span><span>Kızılcahamam bazlaması <b>10</b></span><span>Çubuk turşusu <b>10</b></span><span>Kazan kavunu <b>10</b></span><span>Polatlı soğanı <b>10</b></span><span>Güdül leblebisi <b>30</b></span><span>Ankara kedisi <b>50</b></span><span>Kalecik üzümü <b>50</b></span><span>Ankara keçisi <b>100</b></span><span>Gölbaşı sevgi çiçeği <b>100 + 7 sn uçuş</b></span></div>
-        <div class="pick" role="group" aria-label="Karakter"><button class="on" data-c="segmen">Seğmen</button><button data-c="kiz">Ankaralı Kız</button></div>
+        <div class="pick" role="group" aria-label="Karakter"><button class="on" data-c="segmen">Seğmen</button><button data-c="kugu">Kuğu</button></div>
         <button class="big" id="go">Koşmaya başla</button>
     <small>Parmağınla kaydır ya da ok tuşlarını kullan · Rekor: <b id="bestM">0</b> puan</small>
   </div></div>
@@ -150,7 +150,7 @@ function person(type){
   const g=new THREE.Group(),flip=new THREE.Group(),body=new THREE.Group();
   const fy=1.1;flip.position.y=fy;body.position.y=-fy;g.add(flip);flip.add(body);
   let legL,legR,armL,armR,tail=null;
-  if(type!=='kiz'){
+  if(type!=='kugu'){
     // Ankara seğmeni: yemeni, bıyık, çizgili ipek cepken, sarkan yenler, işlemeli yelek, kuşak, dizde siyah şalvar, beyaz yün çorap, yemeni ayakkabı
     const black=M(0x16161a),gold=M(0xd9a33a);
     const stripe=new THREE.MeshStandardMaterial({map:tex(64,64,(c,w,h)=>{c.fillStyle='#c23038';c.fillRect(0,0,w,h);for(let x=0;x<w;x+=6){c.fillStyle='#f1cdb8';c.fillRect(x,0,2,h);c.fillStyle='#8f1a22';c.fillRect(x+4,0,1,h)}})});
@@ -177,41 +177,29 @@ function person(type){
     for(let i=0;i<12;i++){const a=i/12*Math.PI*2;body.add(sph(0.03,M(0xb8562a),Math.cos(a)*0.4,1.99,Math.sin(a)*0.4))}
   }
   else{
-    // Yöresel Ankaralı kız: fes üstüne oyalı yazma ve altın sikkeli tepelik, iki örgü saç, sırma işlemeli kadife salta, üç etek entari,
-    // gümüş paftalı kemer, altın gerdanlık, şalvar, yemeni
-    const gold=M(0xd9a33a),silver=new THREE.MeshStandardMaterial({color:0xd8dde2,metalness:0.9,roughness:0.25}),hair=M(0x2a1810);
-    const brokar=new THREE.MeshStandardMaterial({side:THREE.DoubleSide,map:tex(128,128,(c,w,h)=>{c.fillStyle='#6a1f4a';c.fillRect(0,0,w,h);for(let y=8;y<h;y+=32)for(let x=8+((y/32|0)%2)*16;x<w;x+=32){c.fillStyle='#e0b24a';for(let i=0;i<5;i++){const a=i/5*Math.PI*2;c.beginPath();c.ellipse(x+Math.cos(a)*6,y+Math.sin(a)*6,4.5,2.5,a,0,7);c.fill()}c.fillStyle='#e05a7a';c.beginPath();c.arc(x,y,3,0,7);c.fill()}c.fillStyle='rgba(224,178,74,.85)';for(let x=0;x<w;x+=64)c.fillRect(x,0,3,h)})});
-    const salta=new THREE.MeshStandardMaterial({map:tex(128,128,(c,w,h)=>{c.fillStyle='#1b1636';c.fillRect(0,0,w,h);c.strokeStyle='#e8bc52';c.lineWidth=4;c.strokeRect(5,5,w-10,h-10);c.lineWidth=2.5;for(let i=0;i<8;i++){const x=20+(i%2)*88,y=18+Math.floor(i/2)*30;c.beginPath();c.arc(x,y,9,0,Math.PI*1.7);c.stroke();c.beginPath();c.arc(x+8,y+8,5,Math.PI,Math.PI*2.7);c.stroke()}})});
-    const yazma=new THREE.MeshStandardMaterial({side:THREE.DoubleSide,map:tex(64,64,(c,w,h)=>{c.fillStyle='#b81e3c';c.fillRect(0,0,w,h);for(let i=0;i<26;i++){c.fillStyle=['#f5d36a','#ffffff','#3a7a3a','#f08aa0'][i%4];c.beginPath();c.arc(Math.random()*w,Math.random()*h,2.2,0,7);c.fill()}})});
-    const salvar=new THREE.MeshStandardMaterial({map:tex(64,64,(c,w,h)=>{c.fillStyle='#c84a64';c.fillRect(0,0,w,h);for(let i=0;i<30;i++){c.fillStyle=i%2?'#f2c0c8':'#8f2a40';c.fillRect(Math.random()*w,Math.random()*h,3,3)}})});
-    const shoe=M(0x7a1a22);
-    const leg=x=>{const p=new THREE.Group();p.position.set(x,0.9,0);p.add(box(0.3,0.52,0.32,salvar,0,-0.22,0),box(0.21,0.3,0.23,salvar,0,-0.6,0),box(0.22,0.06,0.24,gold,0,-0.73,0),box(0.24,0.12,0.38,shoe,0,-0.85,-0.05),box(0.1,0.07,0.12,shoe,0,-0.83,-0.28));body.add(p);return p};
-    legL=leg(-0.17);legR=leg(0.17);
-    const arm=k=>{const p=new THREE.Group();p.position.set(k*0.5,1.62,0);p.add(box(0.22,0.6,0.25,brokar,0,-0.29,0),box(0.25,0.07,0.28,M(0xf6f2ea),0,-0.6,0),sph(0.11,skin,0,-0.7,0));const br=new THREE.Mesh(new THREE.TorusGeometry(0.1,0.02,6,14),gold);br.rotation.x=Math.PI/2;br.position.y=-0.55;p.add(br);body.add(p);return p};
-    armL=arm(-1);armR=arm(1);
-    // üç etek: önü açık geniş etek, altında şalvar görünür; etek uçlarında sırma
-    const sk=new THREE.Mesh(new THREE.CylinderGeometry(0.4,0.64,0.62,20,1,true,Math.PI+0.38,Math.PI*2-0.76),brokar);sk.position.y=0.72;body.add(sk);
-    const hem=new THREE.Mesh(new THREE.CylinderGeometry(0.63,0.65,0.06,20,1,true,Math.PI+0.38,Math.PI*2-0.76),new THREE.MeshStandardMaterial({color:0xd9a33a,side:THREE.DoubleSide,metalness:0.6,roughness:0.35}));hem.position.y=0.43;body.add(hem);
-    body.add(box(0.72,0.66,0.42,brokar,0,1.35,0),box(0.36,0.5,0.02,M(0xf6f2ea),0,1.42,-0.215));
-    body.add(box(0.82,0.6,0.05,salta,0,1.38,0.235),box(0.2,0.58,0.04,salta,-0.29,1.38,-0.24),box(0.2,0.58,0.04,salta,0.29,1.38,-0.24),box(0.84,0.12,0.5,salta,0,1.66,0));
-    body.add(box(0.76,0.14,0.46,silver,0,1.04,0));[-0.08,0.08].forEach(x=>{const b=sph(0.08,silver,x,1.04,-0.24);b.scale.z=0.45;body.add(b)});
-    for(let i=0;i<9;i++){const a=(i-4)*0.14,c=cyl(0.035,0.035,0.012,gold,Math.sin(a)*0.2,1.56-Math.cos(a)*0.06+ (Math.abs(i-4)*0.0),-0.24,10);c.rotation.x=Math.PI/2;c.position.y=1.6-Math.cos(a*1.6)*0.1;body.add(c)}
-    body.add(cyl(0.11,0.11,0.2,skin,0,1.75,0),sph(0.33,skin,0,2.0,0));
-    [-0.11,0.11].forEach(x=>{body.add(sph(0.045,M(0x2a1a12),x,2.03,-0.3));const br=box(0.12,0.025,0.03,M(0x2a1a12),x,2.11,-0.3);br.rotation.z=x>0?-0.15:0.15;body.add(br);const ck=sph(0.06,M(0xf09090),x*1.55,1.93,-0.26);ck.scale.z=0.4;body.add(ck)});
-    body.add(box(0.1,0.025,0.03,M(0xc2343c),0,1.87,-0.315));
-    // saç: alında perçem, iki yanda göğse inen örgüler, uçlarında kırmızı kurdele
-    body.add(sph(0.345,hair,0,2.05,0.03,true));
-    [-1,1].forEach(k=>{for(let i=0;i<8;i++){const t=i/7;body.add(sph(0.075-t*0.025,hair,k*(0.26-t*0.03),1.95-t*0.62,-0.08-t*0.2))}body.add(box(0.1,0.06,0.06,M(0xc8202a),k*0.23,1.28,-0.29))});
-    // fes ve yazma, altın sikkeli tepelik, oya
-    body.add(cyl(0.25,0.29,0.2,M(0x9a1424),0,2.36,0.02,18));const tp=cyl(0.1,0.1,0.02,gold,0,2.47,0.02,16);body.add(tp);
-    body.add(sph(0.375,yazma,0,2.07,0.03,true));
-    const dr=box(0.62,0.62,0.04,yazma,0,1.86,0.34);dr.rotation.x=-0.12;body.add(dr);
-    for(let i=0;i<11;i++){const a=(i-5)*0.2,g2=new THREE.Group(),c=cyl(0.038,0.038,0.012,gold,0,0,0,10);c.rotation.x=Math.PI/2;g2.add(c);g2.position.set(Math.sin(a)*0.37,2.17-Math.abs(i-5)*0.012,-Math.cos(a)*0.37+0.03);g2.rotation.y=-a;body.add(g2)}
-    for(let i=0;i<16;i++){const a=i/16*Math.PI*2;body.add(sph(0.03,M([0xf5d36a,0xffffff,0x3a9a4a,0xf08aa0][i%4]),Math.cos(a)*0.39,2.06,Math.sin(a)*0.39+0.03))}
+    // Kuğu (Mogan Gölü'nün dilsiz kuğusu, kullanıcının fotoğrafına göre): beyaz tüyler, S kıvrımlı uzun boyun, turuncu gaga ve gaga dibinde siyah yumru,
+    // gözler çevresinde siyah maske, kalkık kanatlar ve sivri kuyruk tüyleri, siyah perdeli ayaklar. Kanatlar kol gibi oynar; uçarken açılır.
+    const tuy=new THREE.MeshStandardMaterial({roughness:0.75,map:tex(128,128,(c,w,h)=>{c.fillStyle='#f7f6f2';c.fillRect(0,0,w,h);for(let y=0;y<h+8;y+=9)for(let x=((y/9|0)%2)*7;x<w+8;x+=14){c.strokeStyle='rgba(170,170,180,.35)';c.lineWidth=1.2;c.beginPath();c.arc(x,y,7,0.15*Math.PI,0.85*Math.PI);c.stroke()}})});
+    const gaga=M(0xf07a4a),kara=M(0x111214),ayak=M(0x2a2a2e);
+    const leg=x=>{const p=new THREE.Group();p.position.set(x,0.66,0.15);const l=cyl(0.045,0.05,0.5,ayak,0,-0.3,0,8);const f=new THREE.Mesh(new THREE.ConeGeometry(0.2,0.42,3),kara);f.rotation.x=-Math.PI/2;f.scale.set(1,1,0.18);f.position.set(0,-0.6,-0.12);p.add(l,f);body.add(p);return p};
+    legL=leg(-0.2);legR=leg(0.2);
+    const bd=sph(0.5,tuy,0,1.05,0.15);bd.scale.set(1.2,1.0,1.75);body.add(bd);
+    const brs=sph(0.42,tuy,0,1.1,-0.42);brs.scale.set(1.05,1.05,0.9);body.add(brs);
+    const wing=k=>{const p=new THREE.Group();p.position.set(k*0.5,1.42,0.05);const w=sph(0.5,tuy,k*0.04,-0.28,0.3);w.scale.set(0.24,0.62,1.45);w.rotation.x=-0.25;p.add(w);
+      for(let i=0;i<4;i++){const f=new THREE.Mesh(new THREE.ConeGeometry(0.09,0.5,6),tuy);f.position.set(k*0.04,-0.05-i*0.1,0.95+i*0.04);f.rotation.x=Math.PI/2+0.9-i*0.15;p.add(f)}body.add(p);return p};
+    armL=wing(-1);armR=wing(1);
+    for(let i=0;i<5;i++){const t=new THREE.Mesh(new THREE.ConeGeometry(0.11,0.55,6),tuy);t.position.set((i-2)*0.1,1.32+Math.abs(i-2)*-0.04,1.0);t.rotation.x=Math.PI/2+0.75;t.rotation.z=(i-2)*-0.15;body.add(t)}
+    const nk=new THREE.CatmullRomCurve3([new THREE.Vector3(0,1.25,-0.6),new THREE.Vector3(0,1.62,-0.78),new THREE.Vector3(0,1.98,-0.68),new THREE.Vector3(0,2.22,-0.5),new THREE.Vector3(0,2.36,-0.6)]);
+    body.add(new THREE.Mesh(new THREE.TubeGeometry(nk,24,0.12,12,false),tuy),sph(0.13,tuy,0,2.36,-0.6));
+    const hd=sph(0.17,tuy,0,2.38,-0.68);hd.scale.set(0.9,0.85,1.25);body.add(hd);
+    [-1,1].forEach(k=>{const m=sph(0.07,kara,k*0.09,2.38,-0.82);m.scale.set(0.5,0.9,1.4);body.add(m);body.add(sph(0.025,M(0x050505),k*0.115,2.42,-0.76))});
+    const kn=sph(0.07,kara,0,2.4,-0.86);kn.scale.set(0.8,1,1.1);body.add(kn);
+    const bk=new THREE.Mesh(new THREE.ConeGeometry(0.075,0.34,10),gaga);bk.scale.set(1,1,0.6);bk.rotation.x=-Math.PI/2-0.45;bk.position.set(0,2.3,-1.0);body.add(bk);
+    const tip=sph(0.025,kara,0,2.23,-1.13);body.add(tip);
   }
   const shadow=new THREE.Mesh(new THREE.CircleGeometry(0.55,20),new THREE.MeshBasicMaterial({color:0x000000,transparent:true,opacity:0.25}));
   shadow.rotation.x=-Math.PI/2;shadow.position.y=0.02;
-  return {g,flip,body,legL,legR,armL,armR,shadow,tail,flipT:0};
+  return {g,flip,body,legL,legR,armL,armR,shadow,tail,flipT:0,kugu:type==='kugu'};
 }
 
 /* Engeller ve çevre için kalıplar */
@@ -879,7 +867,7 @@ const ITEMS={simit:[10,'Simit'],kuru:[15,'Beypazarı kurusu'],doner:[30,'Ankara 
 let best=0;try{best=+localStorage.getItem('ankaraKosusuPuan')||0}catch(e){}
 $('#bestM').textContent=best;
 
-try{const c=localStorage.getItem('ankaraKosusuKarakter');if(c==='kiz')choice='kiz'}catch(e){}
+try{const c=localStorage.getItem('ankaraKosusuKarakter');if(c==='kugu')choice='kugu'}catch(e){}
 document.querySelectorAll('.pick button').forEach(b=>{b.classList.toggle('on',b.dataset.c===choice);b.onclick=()=>{choice=b.dataset.c;document.querySelectorAll('.pick button').forEach(q=>q.classList.toggle('on',q===b));try{localStorage.setItem('ankaraKosusuKarakter',choice)}catch(e){}setPlayer();beep(660,0.06)}});
 function setPlayer(){if(me){S.remove(me.g);S.remove(me.shadow)}me=person(choice);me.g.traverse(o=>{if(o.isMesh)o.castShadow=true});me.shadow.visible=false;S.add(me.g,me.shadow)}
 function add(arr,proto,x,z,extra){const m=proto.clone();m.position.set(x,m.position.y+(arr===scen&&proto!==P.tunnel?0.15:0),z);S.add(m);const o=Object.assign({m,x},extra);arr.push(o);return o}
@@ -1023,6 +1011,7 @@ function frame(now){
     if(state==='menu'){g.rotation.set(0,Math.PI+Math.sin(now/900)*0.4,0);me.body.scale.y=1;const s=Math.sin(now/300)*0.15;me.armL.rotation.x=s;me.armR.rotation.x=-s;me.legL.rotation.x=me.legR.rotation.x=0}
     else if(state==='run'){runT+=dt*speed*0.6;const s=Math.sin(runT),air=py>0.01;g.rotation.set(0,(px-lane*2.4)*0.15,0);
       const kd=false;me.legL.rotation.x=air&&!kd?-0.7:s*0.9;me.legR.rotation.x=air&&!kd?0.4:-s*0.9;me.armL.rotation.x=-s*0.8;if(me.tail){me.tail.rotation.z=Math.sin(runT*0.5)*0.35;me.tail.rotation.x=0.25+(air?-0.4:Math.abs(s)*0.15)}me.armR.rotation.x=s*0.8;if(kd){me.armL.rotation.x=-s*0.9;me.armR.rotation.x=-s*0.9*0.8;me.legR.rotation.x=s*0.8}
+      if(me.kugu){me.armL.rotation.x*=0.2;me.armR.rotation.x*=0.2}
       const sl=slideT>0&&!air;me.body.scale.y+=((sl?0.5:1)-me.body.scale.y)*Math.min(1,dt*20);me.body.rotation.x=sl?-0.5:flyT>0?0.35:0;me.armL.rotation.z=flyT>0?-1.25:0;me.armR.rotation.z=flyT>0?1.25:0;if(flyT>0){me.armL.rotation.x=me.armR.rotation.x=Math.sin(now/120)*0.25;me.legL.rotation.x=0.3;me.legR.rotation.x=0.5}if(me.flipT>0){me.flipT-=dt;me.flip.rotation.x=-(1-Math.max(0,me.flipT)/0.7)*Math.PI*2}else me.flip.rotation.x=0}
     else if(state==='dead'){overT+=dt;g.rotation.x=Math.max(-1.4,g.rotation.x-dt*4);g.position.z=Math.min(1.2,overT*3);if(overT>0.9)gameOver()}
   }

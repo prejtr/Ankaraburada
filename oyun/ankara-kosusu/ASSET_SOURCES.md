@@ -58,6 +58,6 @@ Bu bölümdeki her şey `index.html` içinde kodla üretilir; dışarıdan model
 | Kızılay AVM | Eğik panel ve katları görünen boşlukla kodla modellendi |
 | Yılbaşı saçak ışıkları, LED yönlendirme köprüsü, metro girişi, afiş panoları | Kodla modellendi; yazılar canvas ile |
 | Mogan: ahşap iskele, kameriye, sazlık, söğüt, kuğular, göl suyu | Kodla modellendi; su dalgası normal haritası kodla üretildi |
-| Yöresel Ankaralı kız karakteri | Kodla modellendi (üç etek, salta, fes ve yazma, tepelik, örgüler) |
+| Kuğu karakteri | Kullanıcının Mogan kuğusu fotoğrafına bakılarak kodla modellendi (fotoğraf oyunda kullanılmaz) |
 
 Tabelalarda gerçek marka logoları kullanılmadı; dükkân adları genel türlerdir (kullanıcının verdiği dükkân adları hariç).
