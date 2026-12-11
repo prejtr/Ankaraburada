@@ -1,0 +1,12 @@
+[
+ {"id":"haber","ekran":"Son dakika! Ankara'ya yoğun kar geliyor. Okullar yarın tatil!","oku":"Son dakika! Ankara'ya yoğun kar geliyor. Okullar yarın tatil!"},
+ {"id":"plan","ekran":"Haberi duyan An ile Kara'nın planı hazırdı.","oku":"Haberi duyan An ile Kara'nın planı hazırdı."},
+ {"id":"an_hayal","ekran":"An, sıcak kahvesiyle karlı bir story atacaktı.","oku":"An, sıcak kahvesiyle karlı bir stori atacaktı."},
+ {"id":"kara_hayal","ekran":"Kara ise arabasıyla karlı yollarda off-road yapacaktı.","oku":"Kara ise arabasıyla, karlı yollarda ofrod yapacaktı."},
+ {"id":"sabah","ekran":"Ve sabah oldu...","oku":"Ve sabah oldu..."},
+ {"id":"an_gercek","ekran":"An kahvesini aldı, pencereye koştu... Kar yok. Yağmur yağıyor!","oku":"An kahvesini aldı, pencereye koştu... Kar yok. Yağmur yağıyor!"},
+ {"id":"kara_gercek","ekran":"Kara arabasına atladı, camdan baktı... Kar mı? Ne gezer! Silecekler yağmurla boğuşuyor.","oku":"Kara arabasına atladı, camdan baktı... Kar mı? Ne gezer! Silecekler yağmurla boğuşuyor."},
+ {"id":"tatil","ekran":"Kar tatili var ama kar yok. Ankara yine yapacağını yaptı!","oku":"Kar tatili var ama kar yok. Ankara yine yapacağını yaptı!"},
+ {"id":"son","ekran":"An yağmurlu story'sini attı, Kara da off-road'u çamurda yaptı.","oku":"An yağmurlu storisini attı. Kara da ofrodu çamurda yaptı."},
+ {"id":"cta","ekran":"Siz de kar bekleyip yağmura mı yakalandınız? Yorumlara yazın!","oku":"Siz de kar bekleyip yağmura mı yakalandınız? Yorumlara yazın!"}
+]

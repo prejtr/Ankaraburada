@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>An &amp; Kara: Kar tatili ama kar yok</title>
+<meta name="claude:search" content="Dikey 9:16 kısa animasyon video önizlemesi: çizgi roman tarzı iki karakter kar haberini bekler ama yağmur yağar. Oynat düğmesiyle sesli ve altyazılı izlenir, kaydırıcıyla ileri geri sarılır. Instagram Reels taslağı.">
+<style>
+html,body{margin:0;height:100%;background:#0d0b0c;color:#eee;font-family:system-ui,sans-serif}
+.wrap{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100%;gap:12px;padding:12px;box-sizing:border-box}
+.stage{position:relative;height:min(82vh,1920px);aspect-ratio:9/16;border-radius:14px;overflow:hidden;box-shadow:0 10px 40px #000}
+canvas{width:100%;height:100%;display:block;background:#000}
+#play{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.35);cursor:pointer;font-size:22px;font-weight:700}
+#play span{background:#ffd84a;color:#1b1113;border-radius:40px;padding:14px 30px}
+.bar{display:flex;gap:10px;align-items:center;width:min(92vw,46vh)}
+input[type=range]{flex:1} button{background:#2a2426;color:#eee;border:1px solid #444;border-radius:8px;padding:6px 12px;cursor:pointer}
+.note{font-size:13px;opacity:.7;max-width:46vh;text-align:center}
+</style></head><body><div class="wrap">
+<div class="stage"><canvas id="cv"></canvas><div id="play"><span>▶ Oynat</span></div></div>
+<div class="bar"><button id="pp">⏯</button><input id="sk" type="range" min="0" max="1000" value="0"><span id="tm">0.0</span></div>
+<div class="note">Önizleme 1080×1920 çiziliyor; MP4 bu sayfayla aynı kareleri verir.</div>
+</div>
+<audio id="au" src="build/audio.mp3" preload="auto"></audio>
+<script src="build/timeline.js"></script><script src="js/draw.js"></script><script src="js/scenes.js"></script><script src="js/main.js"></script>
+<script>
+const au=document.getElementById('au'),sk=document.getElementById('sk'),tm=document.getElementById('tm');
+if(!location.search.includes('render')){
+ const go=()=>{document.getElementById('play').style.display='none';au.play();};
+ document.getElementById('play').onclick=go; document.getElementById('pp').onclick=()=>au.paused?go():au.pause();
+ sk.oninput=()=>{au.currentTime=sk.value/1000*TL.total;renderAt(au.currentTime);};
+ au.onended=()=>{document.getElementById('play').style.display='flex';};
+ READY.then(()=>{const loop=()=>{if(!au.paused){renderAt(au.currentTime);sk.value=au.currentTime/TL.total*1000;tm.textContent=au.currentTime.toFixed(1);}requestAnimationFrame(loop);};loop();});
+} else document.getElementById('play').remove();
+</script></body></html>
