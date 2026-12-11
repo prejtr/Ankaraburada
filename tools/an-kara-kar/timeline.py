@@ -38,8 +38,8 @@ for l in L:
     for a,b in zip(subs,subs[1:]): a['e']=b['s']
     wt=[dict(w=E[i],s=round(t+W[i][0],3)) for i in range(len(E))]
     out.append(dict(id=l['id'],start=round(t,3),end=round(t+dur,3),subs=subs,words=wt))
-    t+=dur+GAP.get(l['id'],0.42)
-total=round(out[-1]['end']+1.8,2)
+    t+=dur+GAP.get(l['id'],0.36)
+total=round(out[-1]['end']+1.45,2)
 # sahne sınırları: her sahne satırının başından biraz önce başlar
 for i,o in enumerate(out):
     o['sceneStart']=0 if i==0 else round(out[i-1]['end']+ (o['start']-out[i-1]['end'])*0.5,3)

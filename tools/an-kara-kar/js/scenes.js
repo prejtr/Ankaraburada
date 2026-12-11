@@ -176,7 +176,7 @@ function sc_an_gercek(c, t, lt) {
   bgGrad(c, '#4a3a33', '#2a201c');
   c.fillStyle = 'rgba(255,255,255,.03)'; for (let i = 0; i < 9; i++) c.fillRect(i * 130, 0, 60, H);
   rainyWindow(c, t, 430, 260, 600, 960, { skyX: -380, skyS: 0.8, n: 130, drops: 70 });
-  const tK = wt('an_gercek', 'Kar'), tY = wt('an_gercek', 'Yağmur');
+  const tK = wt('an_gercek', 'kar'), tY = wt('an_gercek', 'Yağmur');
   const sad = t >= tK;
   const ent = eOut(seg(lt, 0, 0.5));
   const x = lerp(-300, 330, ent);
@@ -220,7 +220,7 @@ function sc_kara_gercek(c, t, lt) {
   const ig = c.createLinearGradient(0, 350, 0, 1060); ig.addColorStop(0, '#1b2026'); ig.addColorStop(1, '#2d3540'); c.fillStyle = ig; c.fillRect(0, 300, W, 800);
   c.fillStyle = '#3a3f46'; c.fillRect(160, 420, 280, 600); // yolcu koltuğu
   rr(c, 160, 420, 280, 600, 40); inkStroke(c, 5);
-  const tK = wt('kara_gercek', 'Kar', 1), tN = wt('kara_gercek', 'Ne');
+  const tK = wt('kara_gercek', 'Hani'), tN = wt('kara_gercek', 'Ne');
   const smirk = t >= tN;
   drawChar(c, smirk ? 'kara_yan' : 'kara_on', 650, 1060 + bob(t, 3), smirk ? 690 : 700, { shadow: false, flip: smirk });
   // direksiyon
@@ -258,7 +258,7 @@ function sc_kara_gercek(c, t, lt) {
   for (let i = 0; i < 18; i++) { const a = (t * 2.2 + hash(i)) % 1; const x = 60 + hash(i + 4) * 960, y = 1120 + hash(i + 8) * 280; c.globalAlpha = 1 - a; c.beginPath(); c.arc(x, y, 6 + a * 22, Math.PI * 1.1, Math.PI * 1.9); c.stroke(); }
   c.globalAlpha = 1;
   if (t >= tK && t < tN) { comic(c, '?', 830, 470 + bob(t, 8, 6), 120, { fill: '#fff', rot: 0.2 }); comic(c, '?', 910, 430 + bob(t + 1, 8, 6), 90, { fill: '#fff', rot: -0.15 }); }
-  stamp(c, 'KAR MI?', W / 2, 220, 104, t, tK, { rot: -0.05, until: tN - 0.1, fill: '#fff' });
+  stamp(c, 'HANİ KAR?', W / 2, 220, 104, t, tK, { rot: -0.05, until: tN - 0.1, fill: '#fff' });
   stamp(c, 'NE GEZER!', W / 2, 220, 110, t, tN, { rot: 0.04, fill: '#ffd84a' });
 }
 
