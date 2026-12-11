@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Kar neden yağmura dönüşür — render</title>
+<style>
+@font-face{font-family:M;src:url(assets/Montserrat.ttf) format('truetype');font-weight:100 900}
+html,body{margin:0;background:#000;overflow:hidden}
+#stage{position:relative;width:1080px;height:1920px;transform-origin:0 0}
+canvas{position:absolute;inset:0;width:1080px;height:1920px}
+#ov{position:absolute;inset:0;font-family:M,sans-serif;color:#fff;pointer-events:none}
+#title{position:absolute;left:0;right:0;top:300px;text-align:center;font-weight:800;font-size:76px;line-height:1.08;text-shadow:0 4px 30px rgba(0,0,0,.7);opacity:0}
+#title span{display:block}
+#title span:last-child{color:#cfe6ff}
+#hud{position:absolute;left:64px;top:300px;opacity:0;border-left:4px solid #9fd4ff;padding:6px 0 6px 20px}
+#hud b{display:block;font-size:40px;letter-spacing:4px;font-weight:700}
+#hud span{display:block;font-size:34px;color:#bfe0ff;margin-top:6px;font-weight:500}
+#loc{position:absolute;left:64px;top:300px;opacity:0;font-size:34px;letter-spacing:8px;font-weight:700;border-left:4px solid #ffb46a;padding:8px 0 8px 20px}
+.tag{position:absolute;left:0;top:0;white-space:nowrap;display:none}
+.tag i{position:absolute;left:-9px;top:-9px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 0 18px 4px rgba(170,215,255,.8)}
+.tag span{position:absolute;left:26px;top:-24px;font-size:36px;font-weight:600;padding:4px 16px;background:rgba(8,14,24,.55);border-radius:10px;backdrop-filter:blur(3px)}
+.tag.big i{display:none}.tag.big span{left:-50%;transform:translateX(-50%);font-size:54px;letter-spacing:12px;font-weight:700;background:none;text-shadow:0 2px 20px rgba(0,0,0,.8)}
+.tag.scale i{width:12px;height:3px;border-radius:0;left:-14px;top:-1px;box-shadow:none}
+.tag.scale span{left:auto;right:22px;top:-22px;font-size:32px;background:none;padding:0;text-shadow:0 2px 12px rgba(0,0,0,.9)}
+.tag.scale.cold span{color:#a8d8ff}.tag.scale.warm span{color:#ffb070}.tag.scale.zero span{color:#fff;font-weight:800}
+.tag.zone i{display:none}.tag.zone span{left:auto;right:18px;font-size:34px}
+.tag.zone.cold span{color:#bfe3ff}.tag.zone.warm span{color:#ffc08a}
+.tag.zone.zero span{right:auto;left:0;transform:none;color:#fff;font-weight:700}
+#thermo{position:absolute;right:86px;top:520px;width:60px;height:560px;opacity:0}
+#thermo .tube{position:absolute;left:14px;top:0;width:32px;height:480px;border-radius:16px;background:rgba(255,255,255,.12);border:2px solid rgba(255,255,255,.55);overflow:hidden}
+#thermo .fill{position:absolute;bottom:0;left:0;right:0;height:0;background:#7fc2ff}
+#thermo .bulb{position:absolute;left:2px;top:462px;width:56px;height:56px;border-radius:50%;border:2px solid rgba(255,255,255,.55);background:#7fc2ff}
+#thermo .val{position:absolute;top:540px;left:50%;transform:translateX(-50%);font-size:38px;font-weight:700;white-space:nowrap;text-shadow:0 2px 12px rgba(0,0,0,.8)}
+#tempbig{position:absolute;right:70px;top:300px;text-align:right;opacity:0}
+#tempbig small{display:block;font-size:28px;letter-spacing:4px;color:rgba(255,255,255,.75);font-weight:600;text-transform:uppercase}
+#tempbig b{display:block;font-size:92px;font-weight:800;line-height:1;margin-top:6px;text-shadow:0 4px 24px rgba(0,0,0,.6)}
+#sub{position:absolute;left:60px;right:60px;top:1395px;text-align:center;transition:none}
+#sub span{display:inline-block;font-size:44px;font-weight:600;line-height:1.3;padding:10px 26px;background:rgba(0,0,0,.5);border-radius:14px}
+#final{position:absolute;inset:0;opacity:0;background:radial-gradient(ellipse at 50% 48%,rgba(4,8,16,.55),rgba(2,4,8,.82));backdrop-filter:blur(10px);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:0 40px}
+#final p{margin:0;font-size:56px;font-weight:700;line-height:1.22;text-shadow:0 4px 30px rgba(0,0,0,.6)}
+#final p.l2{margin-top:56px}
+#final em{font-style:normal}#final em.c{color:#9fd4ff}#final em.w{color:#ffa45c}
+</style>
+</head>
+<body>
+<div id="stage"><canvas id="c" width="1080" height="1920"></canvas><div id="ov"></div></div>
+<script src="build/subs.js"></script>
+<script type="module">
+import { init, DURATION } from './js/main.js';
+const q = new URLSearchParams(location.search);
+await document.fonts.load('700 40px M');
+const app = await init(document.getElementById('c'));
+window.renderAt = T => { app.frame(T); return app.renderer.getContext().finish(); };
+window.READY = true;
+if (q.get('t')) app.frame(parseFloat(q.get('t')));
+</script>
+</body>
+</html>
