@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ankara keşif kartları</title>
+<meta name="claude:search" content="Ankara hakkında kısa, kaynaklı bilgi kartlarından oluşan interaktif bir deste. Kartlar ileri geri kaydırılır, kategoriye göre süzülür ya da rastgele açılır. Her kartta bir başlık, en fazla üç cümle, dönem bilgisi ve kaynak bağlantısı var. Bir keşif destesi ya da bilgi kartı karuseli gibi.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f6f3ee,#16171a);--ink:light-dark(#1d1f24,#ecebe7);--mute:light-dark(#5d6068,#a6a8ad);
+--card:light-dark(#ffffff,#212328);--line:light-dark(#e4dfd6,#33363c);--panel:light-dark(#e6edf2,#252b31);
+--acc:light-dark(#c8371e,#ff6b52)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+.band{padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+header{padding-top:clamp(20px,4vw,44px);max-width:1240px;margin:0 auto}
+.top{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+h1{font-size:clamp(32px,5vw,48px);line-height:1.05;margin:0;font-weight:800;letter-spacing:-.01em}
+.sub{color:var(--mute);margin:8px 0 0}
+svg.sky{display:block;width:min(340px,100%);height:auto}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0 0}
+button{font:inherit;color:inherit;cursor:pointer}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:0 16px;min-height:44px;font-size:15px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+main{max-width:1240px;margin:0 auto;padding-bottom:40px}
+.deck{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:22px 2px 26px;scrollbar-width:none;overscroll-behavior-x:contain}
+.deck::-webkit-scrollbar{display:none}
+.card{flex:0 0 min(560px,88%);scroll-snap-align:center;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(22px,3.5vw,36px);display:flex;flex-direction:column;min-height:400px;box-shadow:0 1px 0 var(--line),0 18px 40px -28px rgb(0 0 0/.35)}
+.meta{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-size:14px}
+.cat{background:var(--panel);border-radius:999px;padding:4px 12px;font-weight:600}
+.date{color:var(--acc);font-weight:600}
+.card h2{font-size:clamp(26px,3.6vw,34px);line-height:1.08;margin:26px 0 14px;font-weight:800}
+.card p{margin:0;font-size:17px;max-width:62ch}
+.src{margin-top:auto;padding-top:24px;border-top:1px solid var(--line);font-size:14px;color:var(--mute);display:flex;flex-direction:column;gap:2px}
+.src a{color:var(--ink);text-underline-offset:3px;text-decoration-color:var(--acc);overflow-wrap:anywhere}
+.ctl{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap}
+.nav{width:56px;height:56px;border-radius:50%;border:1px solid var(--line);background:var(--card);font-size:24px;display:grid;place-items:center}
+.nav:disabled{opacity:.35;cursor:default}
+.count{font-weight:600;min-width:72px;text-align:center;font-variant-numeric:tabular-nums}
+.rnd{border:0;background:var(--acc);color:#fff;border-radius:999px;padding:0 20px;min-height:48px;font-weight:600}
+.bar{height:4px;background:var(--line);border-radius:4px;margin:18px auto 0;max-width:420px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--acc);width:0;transition:width .25s}
+.note{color:var(--mute);font-size:14px;text-align:center;margin:22px auto 0;max-width:60ch}
+@media(prefers-reduced-motion:reduce){.deck{scroll-behavior:auto}.bar i{transition:none}}
+</style>
+</head>
+<body>
+<header class="band">
+  <div class="top">
+    <div>
+      <h1>Ankara keşif kartları</h1>
+      <p class="sub">Kısa bilgi, doğrudan kaynak. Kaydır, süz ya da rastgele aç.</p>
+    </div>
+    <svg class="sky" viewBox="0 0 340 120" aria-hidden="true">
+      <path d="M0 112 H340" stroke="var(--line)" stroke-width="2"/>
+      <!-- kale -->
+      <path d="M10 112 V78 h10 v-8 h8 v8 h10 v-8 h8 v8 h12 v34z" fill="var(--panel)"/>
+      <path d="M58 112 V78 h-6 v34z" fill="var(--line)"/>
+      <!-- kocatepe -->
+      <path d="M118 112 V88 q22 -30 44 0 V112z" fill="var(--panel)"/>
+      <rect x="108" y="44" width="5" height="68" fill="var(--panel)"/><path d="M107 44 l3.5 -12 l3.5 12z" fill="var(--panel)"/>
+      <rect x="167" y="44" width="5" height="68" fill="var(--panel)"/><path d="M166 44 l3.5 -12 l3.5 12z" fill="var(--panel)"/>
+      <!-- emek işhanı -->
+      <rect x="196" y="40" width="26" height="72" fill="var(--panel)"/>
+      <path d="M201 46h16M201 54h16M201 62h16M201 70h16M201 78h16M201 86h16M201 94h16M201 102h16" stroke="var(--line)" stroke-width="2"/>
+      <!-- atakule -->
+      <rect x="268" y="34" width="8" height="78" fill="var(--panel)"/>
+      <ellipse cx="272" cy="28" rx="20" ry="10" fill="var(--acc)"/>
+      <path d="M252 28 h40" stroke="var(--card)" stroke-width="2"/>
+      <rect x="270" y="6" width="4" height="13" fill="var(--acc)"/>
+    </svg>
+  </div>
+  <div class="chips" id="chips" role="group" aria-label="Kategori"></div>
+</header>
+
+<main class="band">
+  <div class="deck" id="deck" tabindex="0" aria-label="Kartlar"></div>
+  <div class="ctl">
+    <button class="nav" id="prev" aria-label="Önceki kart">‹</button>
+    <span class="count" id="count" aria-live="polite"></span>
+    <button class="nav" id="next" aria-label="Sonraki kart">›</button>
+    <button class="rnd" id="rnd">Rastgele kart</button>
+  </div>
+  <div class="bar"><i id="bar"></i></div>
+  <p class="note">Kaynaklar arasında çelişki olan yerlerde bu kartlar en çok desteklenen bilgiyi verir ve farkı not eder. ← → tuşlarıyla da gezebilirsin.</p>
+</main>
+
+<script>
+{
+const C=[
+{c:"Gözümüzün önünde",d:"1963–1967",t:"Kocatepe'nin dinamitlenen ilk temeli",p:"Kocatepe Camii için ilk seçilen proje Vedat Dalokay ile Nejat Tekelioğlu'nun modern kabuk kubbeli tasarımıydı; temeli 1963'te atıldı. Proje fazla modern bulunup iptal edildi ve 1967'de bugünkü klasik tasarımla yeniden başlandı.",s:[["TDV İslâm Ansiklopedisi","https://islamansiklopedisi.org.tr/kocatepe-camii"],["soL Haber (temelin dinamitlenmesi)","https://haber.sol.org.tr/kent-gundemleri/diyanetin-hayalindeki-proje-gerceklesiyor-haberi-26045"]]},
+{c:"İnsanlar",d:"1969–1986",t:"Ankara'nın reddettiği cami İslamabad'da yükseldi",p:"Dalokay, Kocatepe fikrine benzeyen çadır biçimli tasarımıyla 17 ülkeden 43 projenin yarıştığı Faysal Camii yarışmasını kazandı. Kubbesiz cami 1986'da tamamlandı ve Pakistan'ın simgelerinden biri oldu.",s:[["Wikipedia – Faisal Mosque","https://en.wikipedia.org/wiki/Faisal_Mosque"]]},
+{c:"Gözümüzün önünde",d:"1929 / 1979",t:"Kızılay meydana bir binadan adını verdi",p:"Meydanın adı, 1929'da açılan Kızılay Genel Merkezi binasından geliyor. 1960'tan sonra resmî adı Hürriyet Meydanı yapıldı ama halk Kızılay demeyi sürdürdü. Bina ise 1979'da yıkıldı.",s:[["CNN Türk","https://cnnturk.com/turkiye/kizilay-neden-onemli-529916"],["Wikipedia – Kızılay Square","https://en.wikipedia.org/wiki/K%C4%B1z%C4%B1lay_Square"]]},
+{c:"Gözümüzün önünde",d:"1970'ler",t:"Kuğular Viyana'dan geldi",p:"Kuğulu Park 1958'de açıldığında adı Kavaklıdere Parkı'ydı. 1970'lerdeki yeniden düzenlemeden sonra Viyana Belediyesi beyaz kuğular hediye etti ve park adını bu kuğulardan aldı; bir habere göre yıl 1975, kuğuların adları Viyana ve Ankara.",s:[["TRT Haber","https://www.trthaber.com/haber/yasam/ankaranin-gobeginde-neden-kugular-var-416871.html"]]},
+{c:"Eski Ankara",d:"1934",t:"Karpiç: Başkentin ilk gerçek lokantası",p:"Sovyet Rusya'dan kaçan Beyaz Rus göçmen Karpoviç'in açtığı lokanta, başkentin siyaset ve sanat dünyasının buluşma yeriydi. Kadınların da rahatça girebildiği ilk içkili mekânlardan biri olarak çığır açtı.",s:[["Hürriyet Daily News – Aylin Öney Tan","https://www.hurriyetdailynews.com/opinion/aylin-oney-tan/birth-of-a-culinary-city-227418"]]},
+{c:"İlçeler",d:"MÖ 740 civarı",t:"Polatlı'da 2.700 yıllık ahşap oda",p:"Gordion'daki 53 metrelik Büyük Tümülüs'ün içindeki mezar odası, ayakta kalmış en eski ahşap yapılardan biri sayılıyor. Yeni tarihlendirme mezarın Kral Midas'ın değil, büyük olasılıkla babası Gordias'ın olduğunu gösteriyor.",s:[["Hürriyet Daily News","https://www.hurriyetdailynews.com/amp/gordion-tumulus-identified-as-tomb-of-king-midas-father-225462"]]},
+{c:"İlçeler",d:"2023",t:"Ankara'nın ilk UNESCO mirası",p:"Frig başkenti Gordion, 2023'te Riyad'daki toplantıda UNESCO Dünya Mirası Listesi'ne girdi. Türkiye'nin 20. dünya mirası, Polatlı'nın Yassıhüyük köyünde.",s:[["T.C. İletişim Başkanlığı","https://www.iletisim.gov.tr/english/haberler/detay/ancient-city-of-gordion-in-turkiye-added-to-unesco-world-heritage-list"]]},
+{c:"Şehrin değişimi",d:"1988–2002",t:"Ankara'nın havasını doğalgaz temizledi",p:"1980'lerde şehir linyit ve kalitesiz fuel-oil ile ısınıyordu; 1988'de doğalgaza geçiş başladı. ABD Büyükelçiliği raporuna göre ölçülen kirlilik 1990'dan 2002'ye yaklaşık dörtte birine indi.",s:[["ABD Büyükelçiliği raporu (2005), Scoop","https://scoop.co.nz/stories/WL0503/S00153.htm"]]},
+{c:"Gözümüzün önünde",d:"1959–1965",t:"Türkiye'nin ilk gökdeleni Kızılay'da",p:"Emek İşhanı 24 katı ve 76 metresiyle Türkiye'nin ilk gökdeleni kabul ediliyor. Cam giydirme cepheli ilk yüksek bina da oydu; bugünkü adı Kahramanlar İş Merkezi.",s:[["Wikipedia – Kahramanlar Business Center","https://en.wikipedia.org/wiki/Kahramanlar_Business_Center"]]},
+{c:"İnsanlar",d:"1935–1946",t:"Berlin'in efsane başkanı Ankara'da ders verdi",p:"Nazilerden kaçan Ernst Reuter 11 yıl Türkiye'de yaşadı ve 1938'de Siyasal Bilgiler'de bir şehircilik kürsüsü kurdu. Berlin'e dönünce şehrin belediye başkanı oldu.",s:[["Atatürk Ansiklopedisi","https://ataturkansiklopedisi.gov.tr/bilgi/ernst-reuter/"],["Wikipedia – Ernst Reuter","https://en.wikipedia.org/wiki/Ernst_Reuter"]]},
+{c:"Eski haberler",d:"31 Ocak 1968",t:"Türkiye'nin televizyonu bir bodrum katta doğdu",p:"TRT'nin ilk televizyon yayını Ankara'da, Mithatpaşa Caddesi'ndeki bir binanın bodrumundaki stüdyodan yapıldı. Deneme yayınları haftada yalnızca üç akşamdı.",s:[["İstiklal","https://www.istiklal.com.tr/kultur-sanat/trt-55-yasinda-737027h"],["Sözcü","https://www.sozcu.com.tr/tek-kanalli-siyah-beyaz-televizyon-yayinlarinin-ilk-yillari-wp7836600"]]},
+{c:"İlçeler",d:"1936 / 2021",t:"Cumhuriyet'in ilk barajı 27 yıl kuru kaldı",p:"Çubuk-1 Barajı 1930–1936 arasında Ankara'nın suyu için yapıldı ve göl kıyısı bir piknik yeriydi. Kirlilik ve dolan alüvyon yüzünden 1994'ten sonra su tutmadı; 2021'de 27 yıl sonra yeniden doldu.",s:[["Memurlar.net","https://www.memurlar.net/haber/1008291/turkiye-nin-ilk-baraji-cubuk-1-baraji-nda-27-yil-sonra-su-tuttu.html"],["Atatürk Ansiklopedisi","https://ataturkansiklopedisi.gov.tr/bilgi/cubuk-baraji/"]]},
+{c:"Bilim ve doğa",d:"~10 milyon yıl önce",t:"Kazan'da bir insansı maymun yaşadı",p:"Ankara'nın 55 km kuzeybatısındaki Sinap tepelerinde bulunan fosillere Ankarapithecus meteai adı verildi. 1996'da Nature'da yayımlanan neredeyse tam bir kafatası, türün büyük maymunlar ve insan soyunun erken üyelerinden olabileceğini gösterdi.",s:[["Nature (1996)","https://www.nature.com/articles/382349a0"]]},
+{c:"Gözümüzün önünde",d:"19 Mayıs 1943",t:"Gençlik Parkı adını açılış gününden aldı",p:"Park 19 Mayıs Gençlik ve Spor Bayramı'nda açıldığı için bu adı aldı. Denizi olmayan başkentin büyük havuzu 44 bin metrekare; 2026 haberlerine göre üç yıldır suyla doldurulmuyor.",s:[["Yeni Ankara","https://www.yeniankara.com.tr/ankara/genclik-parki-neden-yapildi-174869"],["Yeni Ankara (2026)","https://www.yeniankara.com.tr/ankara/ankaranin-simgesi-genclik-parki-bakimsizliga-terk-edildi-172837"]]},
+{c:"Eski Ankara",d:"1947–1981",t:"Türkiye'nin ilk troleybüsü Ankara'da",p:"Ülkenin ilk troleybüsü 1 Haziran 1947'de Ulus–Bakanlıklar hattında çalışmaya başladı. Elektrik kesintileri, yedek parça sorunu ve kopan teller yüzünden 1981'de tamamen kaldırıldı.",s:[["Yeni Ankara","https://www.yeniankara.com.tr/ankara/ankara-caddelerinin-boynuzlu-efsanesi-bir-zamanlar-herkes-ona-binmek-icin-siraya-giriyordu-184955"]]},
+{c:"Eski Ankara",d:"1 Ekim 1935",t:"İlk belediye otobüsleri Sovyet yapımıydı",p:"Ankara'nın belediye otobüs işletmesi, Sovyetler Birliği'nden alınan 100 ZİS otobüsüyle kuruldu. Kuruluş, dünya ekonomik buhranı yüzünden beş yıl gecikmişti.",s:[["Yeni Ankara","https://www.yeniankara.com.tr/ankara/baskentte-ilk-toplu-tasima-nasil-basladi-175677"],["EGO","https://ego.gov.tr/en/sayfa/1074"]]},
+{c:"Şehrin değişimi",d:"1929",t:"Mamak'ı bir banliyö treni büyüttü",p:"Ankara'nın ilk toplu taşıma girişimi, merkezden Kayaş'a uzanan 9 km'lik banliyö hattıydı. Hat Cebeci, Mamak ve Kayaş'a ulaşımı kolaylaştırdı ve bu semtlerin büyümesini hızlandırdı.",s:[["Journal of Ankara Studies","https://jag.journalagent.com/jas/pdfs/JAS_1_1_66_74.pdf"]]},
+{c:"Bilim ve doğa",d:"Bugün",t:"Şehrin göllerinde 275 kuş türü",p:"Mogan Gölü'nde 275, Eymir'de 221 ve Nallıhan Kuş Cenneti'nin bulunduğu Sarıyar Barajı'nın Çayırhan kesiminde 228 kuş türü kaydedildi. Ankara, bozkır ortasında bir göç durağı.",s:[["Yeni Ankara – kuş gözlem takvimi","https://www.yeniankara.com.tr/ankara/ankaranin-gollerinde-hangi-kus-hangi-ayda-goruluyor-iste-baskentin-kus-gozlem-takvimi-190149"]]},
+{c:"Gelecek",d:"Son 90 yıl",t:"Tuz Gölü alarm veriyor",p:"Türkiye'nin tuz ihtiyacının kabaca yarısını karşılayan Tuz Gölü son 90 yılda yaklaşık %85 küçüldü. Gölün bir kıyısı Ankara'nın Şereflikoçhisar ilçesinde.",s:[["TRT Haber","https://www.trthaber.com/haber/turkiye/tuz-golunde-kirmizi-alarm-90-yilda-yuzde-85-kuculdu-927266.html"]]},
+{c:"Gözümüzün önünde",d:"MS 14",t:"Ulus'ta 'Yazıtların Kraliçesi'",p:"Hacı Bayram Camii'nin hemen yanındaki Augustus Tapınağı'nın duvarlarında, imparatorun kendi yaptıklarını anlattığı metin Latince ve Yunanca yazılı. Roma'daki asıl metin kaybolduğu için en eksiksiz kopya Ankara'daki.",s:[["Wikipedia – Temple of Augustus and Rome","https://en.wikipedia.org/wiki/Temple_of_Augustus_and_Rome"],["Livius","https://www.livius.org/articles/place/ancyra-ankara/ancyra-temple-of-augustus/"]]},
+{c:"İlçeler",d:"1960'lar →",t:"Kalecik Karası son anda kurtarıldı",p:"Kalecik'in yerli üzümü 1960'larda filoksera gibi sorunlarla yok olmanın eşiğine geldi. Ankara Üniversitesi Ziraat Fakültesi ve TÜBİTAK'ın klon seçimi çalışmaları sayesinde bugün Türkiye'nin bilinen kırmızı üzümlerinden biri.",s:[["Bilkent Üniversitesi deposu","https://repository.bilkent.edu.tr/items/3f340b29-5563-4878-9101-458e3b6864d2/full"]]},
+{c:"Gözümüzün önünde",d:"1930'lar–1957",t:"Ayağının altından dereler akıyor",p:"Ankara'da en az 15 derenin üstü kapatılıp yer altına alındı; ilk kapatılan Bent Deresi oldu. İncesu Deresi'nin üstü ise 1957'de betonla örtüldü.",s:[["Yeni Ankara","https://www.yeniankara.com.tr/ankara/ankaranin-dereleri-nereye-gitti-unutulmus-su-yollari-ve-baskentin-dogal-mirasi-134874"],["Diken","https://www.diken.com.tr/?p=1141142"]]},
+{c:"İnsanlar",d:"1936–1938",t:"DTCF'yi bir sürgün mimar çizdi",p:"Alman mimar Bruno Taut, Dil ve Tarih-Coğrafya Fakültesi binasını tasarladı. Atatürk'ten altı hafta sonra, 24 Aralık 1938'de İstanbul'da öldü; mezarı Edirnekapı Şehitliği'nde.",s:[["Goethe-Institut","https://www.goethe.de/ins/tr/ank/prj/urs/geb/bil/phi/trindex.htm"],["Wikipedia – Bruno Taut","https://en.wikipedia.org/wiki/Bruno_Taut"]]},
+{c:"İnsanlar",d:"1935–1937",t:"Konservatuvarın arkasında Hindemith var",p:"Ünlü besteci Paul Hindemith iki yılda Türkiye'ye dört kez gelip müzik eğitimi üzerine raporlar yazdı. 1936'da kurulan Ankara Devlet Konservatuvarı onun önerileriyle şekillendi.",s:[["Altay, ÇTAD (2022)","https://unis.gop.edu.tr/yayin-detay/2_D34pEJO_5/alman-sanatci-paul-hindemithin-turk-muzik-yasaminin-duzenlenmesine-yonelik-calismalari/pdf=1"]]},
+{c:"Eski haberler",d:"Ocak 1955",t:"Sinema telefonu istemiyor, tiyatro istiyor",p:"1955 gazete ilanlarında Büyük ve Nur sinemaları seyircilerden telefonla yer ayırtmamalarını rica ediyordu. Aynı günlerde Devlet Tiyatrosu ilanları 'telefonla bilet' başlığıyla 10438 ve 11169 numaralarını veriyordu.",s:[["Yeni Ankara (1955 ilanlarından)","https://www.yeniankara.com.tr/ankara/1955te-ankarada-bilet-almak-nasildi-sinema-ve-tiyatroda-iki-farkli-kural-188724"]]},
+{c:"Eski haberler",d:"1961",t:"Devlet başkanı kırmızı ışıkta durdu",p:"1961'de Cumhuriyet gazetesi, Cemal Gürsel'in Ulus Meydanı'nda kırmızı ışıkta beklediğini haber yaptı. Ankara'nın ilk trafik lambasının yeri ve yılı kesin bilinmiyor; arşivlerdeki en eski izler 1950'lerin Ulus'unda.",s:[["Yeni Ankara","https://www.yeniankara.com.tr/ankara/ankaranin-ilk-trafik-lambasi-nereye-konuldu-182046"]]},
+{c:"Eski Ankara",d:"10 Kasım 1964",t:"Çocukların en sevdiği oyuncak: yürüyen merdiven",p:"Ulus'taki Anafartalar Çarşısı, Ankara'nın yürüyen merdivenli ilk alışveriş yeri olarak açıldı. O yılların çocukları sırf bu merdivene binmek için ailelerini çarşıya sürüklüyordu.",s:[["Haberler.com","https://www.haberler.com/baskentin-ilk-yuruyen-merdiveni-60-larda-yasayan-14323418-haberi/"],["Yeni Ankara","https://www.yeniankara.com.tr/ankara/ankaranin-yasayan-muzesi-modern-baskentin-ilk-yuruyen-merdivenli-carsisi-anafartalar-183367"]]},
+{c:"Gözümüzün önünde",d:"1934 / 1948",t:"Opera binası aslında bir sergi salonuydu",p:"Şevki Balmumcu'nun tasarladığı Sergi Evi 1934'te açıldı. Alman mimar Paul Bonatz binayı operaya dönüştürdü; 2 Nisan 1948'de Saygun'un 'Kerem' operasıyla perde açtı.",s:[["GZT Arkitekt","https://www.gzt.com/arkitekt/bir-yapinin-donusum-hikayesi-ankara-operasi-3688413"],["Wikipedia – Ankara Opera House","https://en.wikipedia.org/wiki/Ankara_Opera_House"]]},
+{c:"Şehrin değişimi",d:"13 Ekim 1989",t:"Atakule'ye ilk gün 50 bin kişi",p:"Atakule açıldığında Ankara'nın ilk, Türkiye'nin ikinci alışveriş merkeziydi. Mimarı Ragıp Buluç'a göre ilk gün yaklaşık 50 bin kişi geldi; tepedeki restoran saatte bir tur atıyor.",s:[["Yeni Ankara","https://www.yeniankara.com.tr/ankara/atakule-nasil-baskentin-simgesine-donustu-192143"]]},
+{c:"Gözümüzün önünde",d:"1402 / 1955",t:"Havalimanının adı bir Timur komutanından",p:"Murat Bardakçı'ya göre Esenboğa adı, 1402 Ankara Savaşı'nda Timur'un komutanlarından İsen Buga'dan geliyor. Havalimanı 1955'te Türkiye'nin ikinci uluslararası havalimanı olarak açıldı.",s:[["Türkiye Gazetesi","https://www.turkiyegazetesi.com.tr/yasam/esenboga-havalimani-ne-zaman-yapildi-esenboga-havalimani-adini-kim-verdi-966676"]]},
+{c:"Bilim ve doğa",d:"26 Ağustos 1963",t:"Gökyüzünü izlemek için şehirden kaçtılar",p:"Ankara Üniversitesi Rasathanesi, şehir ışıklarından uzak durmak için 18 km güneydeki Ahlatlıbel'e kuruldu. Kurucusu Hollandalı astronom Egbert Kreiken'di; gözlemevi bugün onun adını taşıyor.",s:[["Wikipedia – Ankara University Observatory","https://en.wikipedia.org/wiki/Ankara_University_Observatory"]]},
+{c:"Eski Ankara",d:"28 Ekim 1937",t:"Garın karşısında paraşüt kulesi",p:"Hipodrom Caddesi'ndeki Paraşüt Kulesi, Başbakan Celal Bayar tarafından açıldı. Asansörlü, merdivenli ve paraşüt indirme vinçli kule, havacılık sevdasının simgesiydi.",s:[["Haberler.com","https://www.haberler.com/guncel/ankara-nin-sembollerinden-parasut-kulesi-yeni-14791456-haberi/"],["Kültür Envanteri","https://kulturenvanteri.com/en/yer/ankara-parasut-kulesi/"]]},
+{c:"İlçeler",d:"Miyosen",t:"Kızılcahamam'da 'sabun kayaları'",p:"Güvem'deki altıgen bazalt sütunları, yaklaşık 5,5 km uzunluğunda bir lav gölünün soğumasıyla oluştu. Halk arasında 'Sabun Kayaları' deniyor; Kızılcahamam-Çamlıdere Jeoparkı'nın en önemli duraklarından.",s:[["JMO yayını","https://eski.jmo.org.tr/resimler/ekler/f76f7a6cbfc80f2_ek.pdf"],["Yeni Ankara","https://www.yeniankara.com.tr/ankara/lav-golunden-geometrik-mucizeye-guvem-bazalt-sutunlari-180128"]]},
+{c:"Gelecek",d:"2025 →",t:"Mamak'a metro geliyor",p:"Dikimevi–Natoyolu metrosunun temeli 13 Haziran 2025'te atıldı. Hat 7,46 km ve 8 istasyondan oluşacak; tünel ve istasyon çalışmaları sürüyor.",s:[["Yeni Ankara","https://www.yeniankara.com.tr/ankara/mamak-metrosunda-son-durum-metronun-bitmesine-kac-durak-kaldi-168808"]]},
+{c:"Gelecek",d:"2026 →",t:"Gar'dan Esenboğa'ya raylı yol",p:"YHT Gar–Kuyubaşı–Esenboğa metro hattının ilk etabı 12 istasyon olarak planlanıyor. Bakanlık inşaata 2026'da başlamayı hedefliyor.",s:[["Hürriyet","https://www.hurriyet.com.tr/haberleri/yht-gar-kuyubasi-esenboga-havalimani-metro-hatti"],["Habertürk","https://www.haberturk.com/esenboga-havalimani-metrosunda-ilk-kazma-2026-da-vuruluyor-3845361-ekonomi"]]},
+{c:"Şehrin değişimi",d:"1967 → 1996",t:"Metro fikri 29 yıl bekledi",p:"Ankara'da metro fikri 1967'de ortaya atıldı, 1972 ulaşım etüdü ise DPT tarafından reddedildi. İlk raylı sistem Ankaray, ancak 30 Ağustos 1996'da açılabildi.",s:[["Yeni Ankara","https://www.yeniankara.com.tr/ankara/ankarada-ilk-metro-hatti-nasil-kuruldu-176980"]]},
+{c:"Eski Ankara",d:"1928",t:"Ankara Palas'ın cam tavanlı balo salonu",p:"Ankara Palas, başkentin Avrupa standartlarındaki ilk oteli olarak açıldı. Cam tavanlı salonundaki balolar, kadınların sosyal hayata katıldığı ilk sahnelerdendi; bina 2024'te müze oldu.",s:[["DHA","https://www.dha.com.tr/video/ankara-palas-farkli-koleksiyonlara-ev-sahipligi-yapacak-video-2587274"],["Ankara Üniversitesi deposu","https://dspace.ankara.edu.tr/items/ff0cee93-8996-4e97-ad78-329db56cc825/full"]]},
+{c:"İlçeler",d:"Roma dönemi / 1974",t:"Çubuk'ta suyu kaybolan Roma kaplıcası",p:"Çubuk'taki Melikşah Hamamı, Roma dönemine uzanan bir kaplıca ve Atatürk'ün de ziyaret ettiği bir yer. Kazı ekibine göre sıcak su 1974'te yakında açılan bir sondajla kayboldu; yapı yeniden turizme kazandırılacak.",s:[["DHA","https://www.dha.com.tr/foto-galeri/ataturkun-de-ziyaret-ettigi-2-bin-yillik-hamam-turizme-kazandirilacak-2901259"]]},
+{c:"Bilim ve doğa",d:"2024",t:"Ankara keçisinin kumaşı tescillendi",p:"Ankara keçisinin tiftiğinden dokunan sof kumaşı 16. ve 17. yüzyıllarda altın çağını yaşadı. 2024'te coğrafi işaret tescili aldı.",s:[["Hürriyet","https://www.hurriyet.com.tr/yerel-haberler/ankara/sofumuz-artik-tescilli-42392459"]]}
+];
+
+const deck=document.getElementById('deck'),chips=document.getElementById('chips'),
+ cnt=document.getElementById('count'),bar=document.getElementById('bar'),
+ prev=document.getElementById('prev'),next=document.getElementById('next'),rnd=document.getElementById('rnd');
+const cats=['Hepsi',...new Set(C.map(x=>x.c))];
+let cat='Hepsi',list=C,idx=0;
+try{const s=localStorage.getItem('akk-cat');if(s&&cats.includes(s))cat=s}catch(e){}
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+
+function renderChips(){
+ chips.innerHTML=cats.map(k=>`<button class="chip" aria-pressed="${k===cat}" data-k="${esc(k)}">${esc(k)}</button>`).join('');
+}
+function render(){
+ list=cat==='Hepsi'?C:C.filter(x=>x.c===cat);
+ deck.innerHTML=list.map((x,i)=>`<article class="card" id="k${i}" aria-roledescription="kart" aria-label="${i+1} / ${list.length}">
+  <div class="meta"><span class="cat">${esc(x.c)}</span><span class="date">${esc(x.d)}</span></div>
+  <h2>${esc(x.t)}</h2><p>${esc(x.p)}</p>
+  <div class="src"><span>Kaynak</span>${x.s.map(s=>`<a href="${esc(s[1])}" target="_blank" rel="noopener">${esc(s[0])}</a>`).join('')}</div>
+ </article>`).join('');
+ deck.scrollLeft=0;idx=0;upd();
+}
+function upd(){
+ cnt.textContent=`${idx+1} / ${list.length}`;
+ bar.style.width=((idx+1)/list.length*100)+'%';
+ prev.disabled=idx===0;next.disabled=idx===list.length-1;
+}
+function go(i){
+ i=Math.max(0,Math.min(list.length-1,i));
+ const el=deck.children[i];if(!el)return;
+ const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ deck.scrollTo({left:el.offsetLeft-(deck.clientWidth-el.clientWidth)/2,behavior:rm?'auto':'smooth'});
+ idx=i;upd();
+}
+let t;
+deck.addEventListener('scroll',()=>{clearTimeout(t);t=setTimeout(()=>{
+ const mid=deck.scrollLeft+deck.clientWidth/2;let best=0,bd=1e9;
+ [...deck.children].forEach((el,i)=>{const d=Math.abs(el.offsetLeft+el.clientWidth/2-mid);if(d<bd){bd=d;best=i}});
+ idx=best;upd();},80)},{passive:true});
+prev.addEventListener('click',()=>go(idx-1));
+next.addEventListener('click',()=>go(idx+1));
+rnd.addEventListener('click',()=>{if(list.length<2)return;let r;do{r=Math.floor(Math.random()*list.length)}while(r===idx);go(r)});
+chips.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;cat=b.dataset.k;
+ try{localStorage.setItem('akk-cat',cat)}catch(e){}renderChips();render()});
+document.addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('a,input'))return;
+ if(e.key==='ArrowRight'){e.preventDefault();go(idx+1)}else if(e.key==='ArrowLeft'){e.preventDefault();go(idx-1)}});
+renderChips();render();
+}
+</script>
+</body>
+</html>
