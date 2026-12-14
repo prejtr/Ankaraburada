@@ -77,7 +77,7 @@ small{display:block;margin-top:8px;color:#7a6668;font-size:14px}
   <div class="place" id="place"></div>
   <div class="flash" id="flash"></div>
   <button class="guc" id="guc" aria-label="Güç patlaması">💥<span>GÜÇ</span><small id="gucN">×1</small></button>
-  <div class="hint off" id="hint"><div><b>← →</b>Kaydır: şerit değiştir</div><div><b>↑</b>Dokun: zıpla · iki kez dokun: otobüsün üstüne çık</div><div><b>↓</b>Havadayken aşağı: hızlı in</div></div>
+  <div class="hint off" id="hint"><div><b>← →</b>Kaydır: şerit değiştir</div><div><b>↑</b>Dokun: zıpla · iki kez dokun ya da yürüyen banttan: otobüsün üstüne çık</div><div><b>↓</b>Havadayken aşağı: hızlı in</div></div>
   <div class="ov hide" id="pause"><div class="card"><h2>Mola verdin</h2><p>Simitler seni bekliyor.</p><button class="big" id="resume">Devam et</button></div></div>
   <div class="ov" id="menu"><div class="card">
     <h1>Ankara Koşusu</h1>
@@ -251,6 +251,24 @@ async function prototypes(){
     for(let z=13.5;z>-12;z-=1.2)G.add(box(2.0,0.06,0.3,sl,0,0.03,z));
     return G};
   P.metro=train({body:'#e9ecef',s1:'#c8102e',s2:'',txt:'#c8102e',name:'METRO · M1 KIZILAY – BATIKENT',dest:'M1 KIZILAY',short:'METRO'});
+  // yürüyen bant rampası: bazı otobüs/metroların önünde, üstüne koşarak çıkılır
+  P.beltT=tex(128,256,(g,w,h)=>{g.fillStyle='#2b2f35';g.fillRect(0,0,w,h);g.fillStyle='#3d434b';for(let y=0;y<h;y+=8)g.fillRect(0,y,w,4);
+    g.strokeStyle='#ffd23a';g.lineWidth=10;g.lineCap='round';g.beginPath();g.moveTo(34,170);g.lineTo(64,130);g.lineTo(94,170);g.moveTo(34,110);g.lineTo(64,70);g.lineTo(94,110);g.stroke();
+    g.fillStyle='#ffd23a';g.fillRect(0,0,10,h);g.fillRect(w-10,0,10,h)});
+  P.beltT.wrapT=THREE.RepeatWrapping;
+  const rampa=top=>{const L=7,G=new THREE.Group(),ang=Math.atan2(top,L),Lb=Math.hypot(L,top);
+    const bt=P.beltT.clone();bt.needsUpdate=true;bt.repeat.set(1,Lb/2.2);P.beltT2=P.beltT2||[];P.beltT2.push(bt);
+    const belt=new THREE.Mesh(new THREE.PlaneGeometry(1.75,Lb),new THREE.MeshStandardMaterial({map:bt,roughness:0.6,metalness:0.2}));belt.rotation.x=-Math.PI/2+ang;belt.position.set(0,top/2+0.04,0);belt.receiveShadow=true;G.add(belt);
+    const sh=new THREE.Shape();sh.moveTo(0,0);sh.lineTo(L,0);sh.lineTo(L,top-0.05);sh.lineTo(0,0);
+    const wg=new THREE.ExtrudeGeometry(sh,{depth:2.0,bevelEnabled:false});wg.rotateY(Math.PI/2);wg.translate(-1.0,-0.02,L/2);G.add(new THREE.Mesh(wg,M(0x8a9199)));
+    const gl=new THREE.MeshStandardMaterial({color:0x9fd4ea,transparent:true,opacity:0.35,roughness:0.1,metalness:0.1}),hr=M(0x1d1f22),st=M(0xc9ced3);
+    [-1,1].forEach(sx=>{const panel=box(0.05,0.85,Lb,gl,sx*0.98,top/2+0.55,0);panel.rotation.x=ang;G.add(panel);
+      const rail=box(0.12,0.1,Lb+0.3,hr,sx*0.98,top/2+1.0,0);rail.rotation.x=ang;G.add(rail);
+      const side=box(0.08,0.22,Lb,st,sx*0.98,top/2+0.08,0);side.rotation.x=ang;G.add(side);
+      G.add(box(0.14,1.15,0.14,st,sx*0.98,0.58,L/2-0.1),box(0.22,0.4,0.5,hr,sx*0.98,0.95,L/2+0.1))});
+    G.add(box(1.75,0.04,0.35,M(0xffd23a),0,0.03,L/2+0.1));
+    G.traverse(o=>{if(o.isMesh)o.castShadow=true});G.userData.L=L;return G};
+  P.rampaBus=rampa(3.0);P.rampaTren=rampa(3.15);
   P.bray=train({body:'#f7f7f5',s1:'#d6202a',s2:'#1d3f86',txt:'#ffffff',name:'BAŞKENTRAY · SİNCAN – KAYAŞ',dest:'KAYAŞ',short:'BAŞKENTRAY',pant:1});
   // bariyer
   const st=tex(128,32,(g,w,h)=>{g.fillStyle='#fff';g.fillRect(0,0,w,h);g.fillStyle='#d7262e';for(let x=-32;x<w;x+=32){g.beginPath();g.moveTo(x,h);g.lineTo(x+16,0);g.lineTo(x+32,0);g.lineTo(x+16,h);g.fill()}});
@@ -930,10 +948,10 @@ function spawnRow(z){
   // her zaman geçilebilir bir yol: bir önceki sıranın açık şeridinden en fazla bir şerit kayar, yeni açık şerit önceki sırada da araçsızdı
   const opts=[safeL-1,safeL,safeL+1].filter(l=>l>=-1&&l<=1&&prevFree[l+1]&&(l===safeL||Math.random()<0.5));safeL=opts[Math.floor(Math.random()*opts.length)];
   if(lanes[safeL+1]==='bus')lanes[safeL+1]=Math.random()<0.3?'bar':'';
-  prevFree=lanes.map(t=>t!=='bus');
+  const freeB=prevFree;prevFree=lanes.map(t=>t!=='bus');
   lanes.forEach((t,i)=>{const x=(i-1)*2.4;
-    if(t==='bus'&&Math.random()<0.38){const k=Math.random()<0.5?'metro':'bray';add(objs,P[k],x,z-6.2,{k,w:2.15,len:12.2,top:3.15});if(Math.random()<0.35)roofLine(x,z-6.2,12.2,3.15)}
-    else if(t==='bus'){busN++;const br=busN%20===7;const o=add(objs,br?P.busBroken:P.bus,x,z-3.7,{k:'bus',w:2.1,len:7.4,top:3.0});if(!br&&Math.random()<0.3)roofLine(x,z-3.7,7.4,3.0);if(br){o.broken=1;o.hz=P.busBroken.userData.hzMat;o.puffs=[];for(let j=0;j<10;j++){const pm=P.puff.clone();pm.material=P.puff.material.clone();o.m.add(pm);o.puffs.push({m:pm,t:j/10})}}}
+    if(t==='bus'&&Math.random()<0.38){const k=Math.random()<0.5?'metro':'bray';add(objs,P[k],x,z-6.2,{k,w:2.15,len:12.2,top:3.15});const rp=freeB[i]&&dist>60&&Math.random()<0.4;if(rp)rampa(x,z+0.1,3.15);if(rp||Math.random()<0.35)roofLine(x,z-6.2,12.2,3.15)}
+    else if(t==='bus'){busN++;const br=busN%20===7;const o=add(objs,br?P.busBroken:P.bus,x,z-3.7,{k:'bus',w:2.1,len:7.4,top:3.0});const rp=!br&&freeB[i]&&dist>60&&Math.random()<0.35;if(rp)rampa(x,z,3.0);if(rp||!br&&Math.random()<0.3)roofLine(x,z-3.7,7.4,3.0);if(br){o.broken=1;o.hz=P.busBroken.userData.hzMat;o.puffs=[];for(let j=0;j<10;j++){const pm=P.puff.clone();pm.material=P.puff.material.clone();o.m.add(pm);o.puffs.push({m:pm,t:j/10})}}}
     else if(t==='bar'){add(objs,P.bar,x,z,{k:'bar',w:1.9,len:0.3});if(Math.random()<0.4)simitLine(x,z+4,5,true)}
     else{const q=Math.random();if(flyT<=0&&dist-lastSevgi>(lastSevgi?320:150)&&dist>150&&Math.random()<0.25){lastSevgi=dist;item('sevgi',x,z-2,1.2)}else if(dist>160&&dist-lastUzum>380&&Math.random()<0.1){lastUzum=dist;item('uzum',x,z-2,1.2)}else if(q<0.5)simitLine(x,z);else if(q<0.6)item(Math.random()<0.7?'kedi':'keci',x,z-2,0);else if(q<0.7)item('doner',x,z-2,1.1)}});
 }
@@ -996,11 +1014,12 @@ function reset(){clearObjs();applyZone(-1);zoneK=0;signFor=0;for(let k=scen.leng
   for(let z=-40;z>-130;z-=18)spawnRow(z);upd();}
 function award(a,b,r,pink){const A=$('#award');$('#awA').textContent=a;$('#awB').textContent=b;$('#awR').textContent=r;A.classList.toggle('pink',!!pink);A.classList.remove('on');void A.offsetWidth;A.classList.add('on')}
 function airSimits(){let ln=lane;for(let z=-12;z>-12-speed*6.2;z-=2.2){if(Math.random()<0.12)ln=Math.max(-1,Math.min(1,ln+(Math.random()<0.5?-1:1)));item(mixPick(),ln*2.4,z,6)}}
+function rampa(x,front,top){const pr=top>3.05?P.rampaTren:P.rampaBus,L=pr.userData.L;add(objs,pr,x,front+0.3+L/2,{k:'ramp',w:2,len:L,L,top})}
 function roofLine(x,zc,L,top){for(let z=zc+L/2-1;z>zc-L/2+0.5;z-=2.2)item(mixPick(),x,z,top+1.15)}
 function setGuc(){$('#gucN').textContent='×'+guc;$('#guc').classList.toggle('on',guc>0&&state==='run')}
 function blast(){if(state!=='run'||guc<=0)return;guc--;setGuc();let n=0;
-  for(const o of objs){if(o.dead||!(o.k==='bus'||o.k==='metro'||o.k==='bray'||o.k==='bar'))continue;const z=o.m.position.z;if(z-o.len/2>1.5||z<-75)continue;
-    o.dead=1;o.dt=0;n++;const side=o.x===0?(Math.random()<0.5?-1:1):Math.sign(o.x);o.vx=side*rnd(6,13);o.vy=rnd(11,17)*(o.k==='bar'?1.2:1);o.vz=-rnd(8,22);o.sx=rnd(-4,4);o.sy=rnd(-3,3);o.sz=side*rnd(2,5);
+  for(const o of objs){if(o.dead||!(o.k==='bus'||o.k==='metro'||o.k==='bray'||o.k==='bar'||o.k==='ramp'))continue;const z=o.m.position.z;if(z-o.len/2>1.5||z<-75)continue;
+    o.dead=1;o.dt=0;if(o.k!=="ramp")n++;const side=o.x===0?(Math.random()<0.5?-1:1):Math.sign(o.x);o.vx=side*rnd(6,13);o.vy=rnd(11,17)*(o.k==='bar'?1.2:1);o.vz=-rnd(8,22);o.sx=rnd(-4,4);o.sy=rnd(-3,3);o.sz=side*rnd(2,5);
     boom(o.x,1.5,z)}
   bonus+=n*10;upd();shakeT=0.6;const f=$('#flash');f.classList.remove('on');void f.offsetWidth;f.classList.add('on');
   const T=$('#toast');T.textContent='💥 GÜÇ PATLAMASI! +'+(n*10);T.classList.remove('on');void T.offsetWidth;T.classList.add('on');
@@ -1050,10 +1069,11 @@ function frame(now){
   if(state==='run'){speed=Math.min(52,speed+dt*(speed<30?0.5:0.32));{const lv=Math.floor((speed-14)/5);if(lv>spdLvl){spdLvl=lv;const T=$('#toast');T.textContent='⚡ Hızlanıyorsun! ×'+(speed/14).toFixed(1);T.classList.remove('on');void T.offsetWidth;T.classList.add('on');[880,1175].forEach((f,j)=>setTimeout(()=>beep(f,0.08,'square',0.05),j*90))}}dist+=d;{const k=Math.floor(dist/ZLEN);if(k!==zoneK){zoneK=k;const st=stepAt(k);if(st.first){sectionLabel=1;const sc=SECTIONS[st.si];showPlace(sc.nufus?sc.ad.charAt(0)+sc.ad.slice(1).toLocaleLowerCase('tr')+' · Hoş geldin':'Başkent Ankara')}setZone(st.z)}const nk=k+1;if(signFor!==nk&&dist>nk*ZLEN-115){signFor=nk;const st=stepAt(nk);if(st.first)placeSign(SECTIONS[st.si],-(nk*ZLEN-dist))}}upd();hintT+=dt;$('#hint').classList.toggle('off',hintT>4||best>300);
     rowAcc+=d;const gap=Math.max(13,20-dist/300);if(rowAcc>=gap){rowAcc-=gap;spawnRow(-130)}
     if(flyT>0){flyT-=dt;const tgt=flyT>0.9?5:0;py+=(tgt-py)*Math.min(1,dt*(flyT>0.9?3:4));vy=0;$('#fly').textContent='🌸 Uçuyorsun: '+Math.ceil(flyT);if(flyT<=0){graceT=0.6;jumpN=1;$('#fly').style.display='none'}}
-    else{gnd=0;for(const o of objs)if(o.top&&!o.dead&&Math.abs(o.m.position.z)<o.len/2+0.35&&Math.abs(px-o.x)<o.w/2+0.15&&py>=o.top-0.45)gnd=Math.max(gnd,o.top);vy-=32*dt;py+=vy*dt;if(py<=gnd){py=gnd;if(vy<=0){vy=0;jumpN=0}}}slideT-=dt;graceT-=dt;}
+    else{gnd=0;for(const o of objs)if(o.k==='ramp'){if(o.dead)continue;const t=(o.L/2-o.m.position.z)/o.L;if(t>-0.1&&t<1&&Math.abs(px-o.x)<1.25)gnd=Math.max(gnd,o.top*Math.min(1,1-t))}else if(o.top&&!o.dead&&Math.abs(o.m.position.z)<o.len/2+0.35&&Math.abs(px-o.x)<o.w/2+0.15&&py>=o.top-0.45)gnd=Math.max(gnd,o.top);vy-=32*dt;py+=vy*dt;if(py<=gnd){py=gnd;if(vy<=0){vy=0;jumpN=0}}}slideT-=dt;graceT-=dt;}
   sideAcc+=d;while(sideAcc>=6){sideAcc-=6;spawnSide(-130)}
   if(snow.visible){for(let i=0;i<snowN;i++){let y=snowP[i*3+1]-dt*2.5,z=snowP[i*3+2]+d*0.6;if(y<0)y+=22;if(z>10)z-=80;snowP[i*3+1]=y;snowP[i*3+2]=z;snowP[i*3]+=Math.sin(now/700+i)*dt*0.3}snowG.attributes.position.needsUpdate=true}
   for(const [t,k] of SCR)t.offset.y+=d*k;
+  if(P.beltT2)for(const t of P.beltT2)t.offset.y-=dt*0.9;
   px+=(lane*2.4-px)*Math.min(1,dt*14);
   for(let i=scen.length-1;i>=0;i--){const o=scen[i];o.m.position.z+=d;if(o.bob!==undefined){o.bob+=dt;o.m.position.y=0.17+Math.sin(o.bob*1.4)*0.035;o.m.rotation.z=Math.sin(o.bob*0.9)*0.05}if(o.m.position.z-(o.half||0)>25){S.remove(o.m);scen.splice(i,1)}}
   for(let i=objs.length-1;i>=0;i--){const o=objs[i],m=o.m;m.position.z+=d;
