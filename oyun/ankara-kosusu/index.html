@@ -889,6 +889,18 @@ async function prototypes(){
    const bull=[[0,0],[0.04,0],[0.06,0.22],[0.3,0.22],[0.32,0],[0.36,0],[0.38,0.3],[0.36,0.42],[0.06,0.44],[-0.02,0.5],[-0.1,0.48],[-0.14,0.36],[-0.06,0.3]];
    [-1,1].forEach(sx=>{const g=ext(bull,0.07,-sx);k.put(g,'bronz',-0.58*sx,1.5,0.02);k.put(tube([[-0.58*sx+0.05*sx,1.99],[-0.58*sx+0.12*sx,2.1],[-0.58*sx+0.02*sx,2.16]],0.022),'bronz')});
    const G=k.build(true);P.hitit=G}
+  // ---- Dev Ankara simidi: yolda dik duran kocaman susamlı simit, zıplayıp ortasından geçilir
+  {const st=tex(1024,256,(g,w,h)=>{const gr=g.createLinearGradient(0,0,0,h);gr.addColorStop(0,'#3e160a');gr.addColorStop(0.5,'#62240f');gr.addColorStop(1,'#331208');g.fillStyle=gr;g.fillRect(0,0,w,h);
+     for(let i=0;i<9000;i++){const x=Math.random()*w,y=Math.random()*h,l=Math.random();g.fillStyle=l<0.5?'#8a3e1a':l<0.8?'#6f2c12':'#a85a2c';g.save();g.translate(x,y);g.rotate(Math.random()*3.14);g.beginPath();g.ellipse(0,0,4.2,2.2,0,0,6.3);g.fill();g.restore()}});
+   st.wrapS=st.wrapT=THREE.RepeatWrapping;st.repeat.set(2,1);
+   const bump=tex(512,128,(g,w,h)=>{g.fillStyle='#777';g.fillRect(0,0,w,h);for(let i=0;i<5000;i++){g.fillStyle=Math.random()<0.6?'#ddd':'#444';g.beginPath();g.ellipse(Math.random()*w,Math.random()*h,2.2,1.2,Math.random()*3,0,6.3);g.fill()}});
+   bump.wrapS=bump.wrapT=THREE.RepeatWrapping;bump.repeat.set(2,1);
+   const g=new THREE.TorusGeometry(1.45,0.34,18,56),pa=g.attributes.position;
+   for(let i=0;i<pa.count;i++){const x=pa.getX(i),y=pa.getY(i),z=pa.getZ(i),a=Math.atan2(y,x),f=1+Math.sin(a*3)*0.025+Math.sin(a*7+1)*0.015;pa.setXYZ(i,x*f,y*f,z*(1+Math.sin(a*5)*0.08))}
+   g.computeVertexNormals();
+   const m=new THREE.Mesh(g,new THREE.MeshStandardMaterial({map:st,bumpMap:bump,bumpScale:0.04,roughness:0.62,metalness:0}));m.position.y=1.79;m.castShadow=true;m.receiveShadow=true;
+   const sh=new THREE.Mesh(new THREE.CircleGeometry(1,24),new THREE.MeshBasicMaterial({color:0x000000,transparent:true,opacity:0.3,depthWrite:false}));sh.rotation.x=-Math.PI/2;sh.position.y=0.02;sh.scale.set(1.5,0.35,1);
+   P.devSimit=grp(m,sh)}
 }
 
 /* Oyun durumu */
@@ -969,6 +981,7 @@ function spawnRow(z){
   lanes.forEach((t,i)=>{const x=(i-1)*2.4;
     if(t==='bus'&&Math.random()<0.38){const k=Math.random()<0.5?'metro':'bray';add(objs,P[k],x,z-6.2,{k,w:2.15,len:12.2,top:3.15});const rp=freeB[i]&&dist>60&&Math.random()<0.4;if(rp)rampa(x,z+0.1,3.15);if(rp||Math.random()<0.35)roofLine(x,z-6.2,12.2,3.15)}
     else if(t==='bus'){busN++;const br=busN%20===7;const o=add(objs,br?P.busBroken:P.bus,x,z-3.7,{k:'bus',w:2.1,len:7.4,top:3.0});const rp=!br&&freeB[i]&&dist>60&&Math.random()<0.35;if(rp)rampa(x,z,3.0);if(rp||!br&&Math.random()<0.3)roofLine(x,z-3.7,7.4,3.0);if(br){o.broken=1;o.hz=P.busBroken.userData.hzMat;o.puffs=[];for(let j=0;j<10;j++){const pm=P.puff.clone();pm.material=P.puff.material.clone();o.m.add(pm);o.puffs.push({m:pm,t:j/10})}}}
+    else if(t==='bar'&&dist>80&&Math.random()<0.14&&lanes[i-1]!=='bus'&&lanes[i+1]!=='bus'){add(objs,P.devSimit,x,z,{k:'devSimit',w:2.1,len:0.75});item(mixPick(),x,z,1.8)}
     else if(t==='bar'&&dist>120&&i-1!==safeL&&Math.random()<0.3){add(objs,P.hitit,x,z,{k:'hitit',w:2.0,len:0.7})}
     else if(t==='bar'){add(objs,P.bar,x,z,{k:'bar',w:1.9,len:0.3});if(Math.random()<0.4)simitLine(x,z+4,5,true)}
     else{const q=Math.random();if(flyT<=0&&dist-lastSevgi>(lastSevgi?320:150)&&dist>150&&Math.random()<0.25){lastSevgi=dist;item('sevgi',x,z-2,1.2)}else if(dist>160&&dist-lastUzum>380&&Math.random()<0.1){lastUzum=dist;item('uzum',x,z-2,1.2)}else if(q<0.5)simitLine(x,z);else if(q<0.6)item(Math.random()<0.7?'kedi':'keci',x,z-2,0);else if(q<0.7)item('doner',x,z-2,1.1)}});
@@ -1036,7 +1049,7 @@ function rampa(x,front,top){const pr=top>3.05?P.rampaTren:P.rampaBus,L=pr.userDa
 function roofLine(x,zc,L,top){for(let z=zc+L/2-1;z>zc-L/2+0.5;z-=2.2)item(mixPick(),x,z,top+1.15)}
 function setGuc(){$('#gucN').textContent='×'+guc;$('#guc').classList.toggle('on',guc>0&&state==='run')}
 function blast(){if(state!=='run'||guc<=0)return;guc--;setGuc();let n=0;
-  for(const o of objs){if(o.dead||!(o.k==='bus'||o.k==='metro'||o.k==='bray'||o.k==='bar'||o.k==='ramp'||o.k==='hitit'))continue;const z=o.m.position.z;if(z-o.len/2>1.5||z<-75)continue;
+  for(const o of objs){if(o.dead||!(o.k==='bus'||o.k==='metro'||o.k==='bray'||o.k==='bar'||o.k==='ramp'||o.k==='hitit'||o.k==='devSimit'))continue;const z=o.m.position.z;if(z-o.len/2>1.5||z<-75)continue;
     o.dead=1;o.dt=0;if(o.k!=="ramp")n++;const side=o.x===0?(Math.random()<0.5?-1:1):Math.sign(o.x);o.vx=side*rnd(6,13);o.vy=rnd(11,17)*(o.k==='bar'?1.2:1);o.vz=-rnd(8,22);o.sx=rnd(-4,4);o.sy=rnd(-3,3);o.sz=side*rnd(2,5);
     boom(o.x,1.5,z)}
   bonus+=n*10;upd();shakeT=0.6;const f=$('#flash');f.classList.remove('on');void f.offsetWidth;f.classList.add('on');
@@ -1072,7 +1085,7 @@ function start(){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)
 $('#go').onclick=start;$('#again').onclick=start;
 $('#back').onclick=()=>{$('#over').classList.add('hide');$('#menu').classList.remove('hide');clearObjs();setPlayer();state='menu';speed=0};
 
-function crash(k){state='dead';overT=0;why={bus:'Otobüse çarptın!',busB:'Arızalı otobüse çarptın!',bar:'Bariyere takıldın!',metro:'Metroya çarptın!',bray:'Başkentray\'a çarptın!',hitit:'Hitit Güneşi\'ne çarptın!'}[k];beep(140,0.35,'sawtooth',0.12)}
+function crash(k){state='dead';overT=0;why={bus:'Otobüse çarptın!',busB:'Arızalı otobüse çarptın!',bar:'Bariyere takıldın!',metro:'Metroya çarptın!',bray:'Başkentray\'a çarptın!',hitit:'Hitit Güneşi\'ne çarptın!',devSimit:'Dev simide çarptın! Ortasından zıpla.'}[k];beep(140,0.35,'sawtooth',0.12)}
 function gameOver(){state='over';$('#guc').classList.remove('on');const m=Math.floor(dist),p=m+bonus;const rec=p>best,was=best;let yeni=Object.keys(NEED).filter(c=>was<NEED[c]&&p>=NEED[c]);if(rec){best=p;try{localStorage.setItem('ankaraKosusuPuan',best)}catch(e){}}
   $('#why').textContent=why;$('#oM').textContent=m;$('#oS').textContent=simits;$('#oP').textContent=p;
   $('#oR').innerHTML=rec?'<span class="rec">Yeni rekor! '+p+' puan</span>':'Rekor: '+best+' puan';if(yeni.length)$('#oR').innerHTML+='<br><span class="rec">🦢 '+yeni.map(c=>NAME[c]).join(', ')+' açıldı! Ana menüden seç.</span>';refreshPick();$('#bestM').textContent=best;$('#over').classList.remove('hide')}
@@ -1106,6 +1119,7 @@ function frame(now){
       else if(flyT>0||graceT>0){}
       else if(o.k==='bar'&&py<0.8)crash('bar');
       else if(o.k==='hitit'&&py<2.9)crash('hitit');
+      else if(o.k==='devSimit'&&(py<0.6||py>2.3))crash('devSimit');
       else if((o.k==='bus'||o.k==='metro'||o.k==='bray')&&py<o.top-0.45)crash(o.broken?'busB':o.k);
     }}
   if(me){
