@@ -22,15 +22,15 @@ FPS = 30
 
 # --- zamanlama (saniye) ---
 INTRO_LEAD = 0.2         # video başı → giriş cümlesi
-INTRO_TAIL = 0.3         # giriş cümlesi sonrası
-Q_LEAD = 0.15             # soru ekrana gelir → seslendirme başlar
-GAP_BEFORE_CD = 0.2    # seslendirme biter → geri sayım başlar
+INTRO_TAIL = 0.15        # giriş cümlesi sonrası
+Q_LEAD = 0.25             # soru ekrana gelir → seslendirme başlar
+GAP_BEFORE_CD = 0.1    # seslendirme biter → geri sayım başlar
 TICK_EVERY = 0.5         # tik-tak aralığı
 REVEAL_DELAY = 0.1      # süre biter (uyarı sesi) → cevap kartı
 ANS_LEAD = 0.4          # cevap kartı → cevabın seslendirilmesi
-HOLD_AFTER_ANS = 0.3      # cevap seslendirmesi sonrası bekleme
+HOLD_AFTER_ANS = 0.15     # cevap seslendirmesi sonrası bekleme
 OUTRO_TAIL = 0.8
-MIN_ANS_SHOW = 1.5        # cevap kartı (görsel) en az bu kadar ekranda kalır
+MIN_ANS_SHOW = 1.3        # cevap kartı (görsel) en az bu kadar ekranda kalır
 
 LETTERS = ['A','B','C','Ç','D','E','F','G','H','I','İ','J','K','L','M','N','O','Ö','P','R','S','Ş','T','U','Ü','V','Y','Z']
 
@@ -233,6 +233,18 @@ def word_times(text, start, dur):
     return out
 
 
+def level(x, target=0.075):
+    """Her konuşma parçasını aynı ses seviyesine getirir (bir bağırıp bir fısıldamasın)."""
+    fr = int(0.03 * SR)
+    if len(x) < fr:
+        return x
+    seg = x[:len(x) // fr * fr].reshape(-1, fr)
+    r = np.sqrt((seg ** 2).mean(1))
+    act = r[r > r.max() * 0.1]
+    g = target / (np.sqrt((act ** 2).mean()) + 1e-9)
+    return x * min(g, 4.0)
+
+
 # ---------------- efektler ----------------
 def env_exp(n, tau):
     return np.exp(-np.arange(n) / (tau * SR))
@@ -270,6 +282,63 @@ def chime():
     return s * 0.09
 
 
+def swoosh(vol=0.07):
+    """Soru geçişi: yükselen, yumuşak hava sesi (konuşmayı bastırmayacak kadar kısık)."""
+    n = int(0.35 * SR)
+    x = np.random.default_rng(3).normal(0, 1, n)
+    for k in (6, 3):
+        x = np.convolve(x, np.ones(k) / k, mode='same')
+    e = (np.linspace(0, 1, n) ** 2) * np.minimum(1, (n - np.arange(n)) / (0.05 * SR))
+    return x * e * vol / max(1e-6, np.abs(x).max()) * 3
+
+def pop(vol=0.12):
+    n = int(0.12 * SR); t = np.arange(n) / SR
+    f = 500 + 900 * t / t[-1]
+    return np.sin(2 * np.pi * np.cumsum(f) / SR) * env_exp(n, 0.03) * vol
+
+def sting():
+    """Giriş: kısa yükselen süpürme + parlak akor."""
+    n = int(0.6 * SR); t = np.arange(n) / SR
+    sweep = np.sin(2 * np.pi * np.cumsum(300 + 900 * (t / t[-1]) ** 2) / SR) * (t / t[-1]) ** 2 * 0.05
+    m = int(0.8 * SR); u = np.arange(m) / SR
+    ch = sum(np.sin(2 * np.pi * fr * u) for fr in (523.25, 659.25, 783.99, 1046.5)) * env_exp(m, 0.25) * 0.035
+    return np.concatenate([sweep, ch])
+
+def fanfare():
+    n = int(1.0 * SR); t = np.arange(n) / SR
+    s = np.zeros(n)
+    for i, fr in enumerate((523.25, 659.25, 783.99, 1046.5)):
+        d = int(i * 0.09 * SR)
+        s[d:] += np.sin(2 * np.pi * fr * t[:n - d]) * env_exp(n - d, 0.3)
+    return s * 0.06
+
+
+def music_bed(dur, bpm=118):
+    """Kısık, tempolu fon müziği: davul (kick + hi-hat) ve akor stabları. Konuşmada ayrıca kısılır."""
+    n = int(dur * SR); out = np.zeros(n + SR)
+    beat = 60 / bpm
+    kn = int(0.18 * SR); kt = np.arange(kn) / SR
+    kick = np.sin(2 * np.pi * np.cumsum(50 + 90 * np.exp(-kt / 0.03)) / SR) * env_exp(kn, 0.06)
+    hn = int(0.05 * SR)
+    hh = np.random.default_rng(5).normal(0, 1, hn); hh = (hh - np.convolve(hh, np.ones(4) / 4, 'same')) * env_exp(hn, 0.012)
+    prog = [(261.63, 329.63, 392.0), (220.0, 261.63, 329.63), (174.61, 220.0, 261.63), (196.0, 246.94, 293.66)]  # C Am F G
+    sn = int(0.16 * SR); st = np.arange(sn) / SR
+    k = 0; t = 0.0
+    while t < dur:
+        i = int(t * SR)
+        out[i:i + kn] += kick * 0.5
+        j = int((t + beat / 2) * SR); out[j:j + hn] += hh * 0.18
+        chord = prog[(k // 8) % 4]
+        if k % 2 == 1:
+            stab = sum(np.sin(2 * np.pi * f * st) + 0.3 * np.sin(4 * np.pi * f * st) for f in chord) * env_exp(sn, 0.05)
+            out[i:i + sn] += stab * 0.07
+        bass = chord[0] / 2; bt = np.arange(int(beat * 0.9 * SR)) / SR
+        out[i:i + len(bt)] += np.sin(2 * np.pi * bass * bt) * env_exp(len(bt), 0.12) * 0.25
+        k += 1; t += beat
+    fade = np.minimum(1, np.minimum(np.arange(n) / (0.8 * SR), (n - np.arange(n)) / (1.5 * SR)))
+    return out[:n] * fade * 0.09
+
+
 # ---------------- ana akış ----------------
 def main():
     ap = argparse.ArgumentParser()
@@ -277,13 +346,15 @@ def main():
     ap.add_argument('--sure', type=int, choices=[3, 5], default=3, help='cevaplama süresi (sn)')
     ap.add_argument('--aralik', default='', help='örn. 1-14 (bölümlü seri)')
     ap.add_argument('--motor', choices=['piper', 'elevenlabs'], default='elevenlabs', help='seslendirme motoru')
-    ap.add_argument('--ses', default='IuRRIAcbQK5AQk1XevPj', help='Piper: .onnx dosyası · ElevenLabs: voice_id')
+    ap.add_argument('--ses', default='Q2IX97JeHBY3vNGzgM5s', help='Piper: .onnx dosyası · ElevenLabs: voice_id')
     ap.add_argument('--model', default='eleven_multilingual_v2', help='ElevenLabs modeli')
-    ap.add_argument('--hiz', type=float, default=1.08, help='konuşma hızı (1.0 = normal)')
+    ap.add_argument('--hiz', type=float, default=1.05, help='konuşma hızı (1.0 = normal)')
     ap.add_argument('--baslik', default='NE KADAR ANKARALISIN?', help='üstteki etiket yazısı')
     ap.add_argument('--konu', default='', help="quizin konusu, örn. \"AVM'ler\" (başlık sabit, konu değişir)")
     ap.add_argument('--konu-okunus', default='', help='konunun seslendirmedeki hali (boşsa --konu)')
     ap.add_argument('--tema', choices=['kirmizi', 'lacivert'], default='kirmizi', help='renk teması')
+    ap.add_argument('--maskot', choices=['yok', 'var'], default='yok', help='alttaki sunucu karakteri ve kürsü (2026-12-08: kaldırıldı)')
+    ap.add_argument('--muzik', choices=['var', 'yok'], default='yok', help='kısık tempolu fon müziği (2026-12-08: kullanıcı kaldırttı)')
     ap.add_argument('--cikti', default=str(BUILD / 'harf-quiz.mp4'))
     ap.add_argument('--isci', type=int, default=4, help='paralel render sayısı')
     ap.add_argument('--sadece-ses', action='store_true')
@@ -315,22 +386,29 @@ def main():
         """Kısa cevaplarda ton bazen aşırı neşeli/tiz ya da tok çıkıyor: perdesi normal aralıkta
         olan okunuşu seç (birkaç deneme, en yakını)."""
         best = None
+        lo_ok, hi_ok = PITCH_OK
+        if ref_pitch[0]:     # sesin kendi soru tonuna göre ±%12 (her ses için ayrı aralık)
+            lo_ok, hi_ok = ref_pitch[0] * 0.88, ref_pitch[0] * 1.12
         for seed in (None, 101, 202, 303, 404, 505):
             x, starts = speak_fn(speakable(text), speakable(prev), seed)
             f = pitch_median(x)
-            score = 0 if PITCH_OK[0] <= f <= PITCH_OK[1] else min(abs(f - PITCH_OK[0]), abs(f - PITCH_OK[1]))
+            score = 0 if lo_ok <= f <= hi_ok else min(abs(f - lo_ok), abs(f - hi_ok))
             if best is None or score < best[0]:
                 best = (score, x, starts, f)
             if score == 0 or a.motor != 'elevenlabs':
                 break
         _, x, starts, f = best
+        x = level(x)
         clips.append((at, x, True))
         last_words[0] = starts
         return len(x) / SR
 
+    ref_pitch = [0.0]
     def say(text, at, prev=''):
         # prev: önceki cümle; tek kelimelik cevaplar bağlamsız okununca tonu abartılı çıkıyor
         x, starts = speak_fn(speakable(text), speakable(prev) if prev else '')
+        ref_pitch[0] = pitch_median(x)
+        x = level(x)
         clips.append((at, x, True))
         last_words[0] = starts
         return len(x) / SR
@@ -339,9 +417,10 @@ def main():
 
     t = 0.0
     intro_t0 = t
+    fx(sting(), 0.0)
     t += INTRO_LEAD
     konu_ses = a.konu_okunus or a.konu
-    giris = (f'Ne kadar Ankaralısın testi! Bugünkü konumuz: {konu_ses}. Hazır mısın? Başlıyoruz!' if konu_ses
+    giris = (f'Ne kadar Ankaralısın testi! Bugünkü konumuz: {konu_ses}.' if konu_ses
              else 'Ne kadar Ankaralısın testi! Hazır mısın? Başlıyoruz!')
     t += say(giris if lo == 1 else 'Kaldığımız yerden devam ediyoruz!', t) + INTRO_TAIL
 
@@ -353,6 +432,7 @@ def main():
             print(f"  uyarı: {q['img']} yok, soru {i + 1} görselsiz gösterilecek")
             q['img'] = ''
         q['tQ'] = round(t, 3)
+        fx(swoosh(), max(0, t - 0.25)); fx(pop(), t + 0.05)    # soru geçiş efekti
         s0 = t + Q_LEAD
         sq = it['spoken_q'] or it['q']
         d = say(sq, s0)
@@ -382,6 +462,7 @@ def main():
     last_part = hi >= len(allq)
     outro_t0 = t
     outro_text = 'Kaç tanesini bildin? Yorumlara yaz!' if last_part else 'Devamı diğer videoda! Takipte kal!'
+    fx(swoosh(), t - 0.1); fx(fanfare(), t + 0.1)
     t += 0.4
     t += say(outro_text, t) + OUTRO_TAIL
     duration = round(t, 3)
@@ -399,6 +480,9 @@ def main():
     env = np.convolve(np.abs(voice_track), np.ones(win) / win, mode='same')
     env = np.clip(env / 0.05, 0, 1)
     mix = voice_track + fx_track * (1 - 0.8 * env)
+    if a.muzik == 'var':
+        mb = music_bed(duration)
+        mix[:len(mb)] += mb * (1 - 0.7 * env[:len(mb)])     # müzik konuşmada daha da kısılır
     mix = np.tanh(mix * 1.1) * 0.95
     pcm = (mix[:int(duration * SR)] * 32767).astype(np.int16)
     with wave.open(str(BUILD / 'audio.wav'), 'wb') as w:
@@ -419,7 +503,7 @@ def main():
 
     tl = dict(fps=FPS, duration=duration, countdown=D, tickEvery=TICK_EVERY,
               title=(f'{len(allq)} SORU' if numbered else f'{len(allq)} HARF · {len(allq)} SORU'), total=len(allq),
-              pill=a.baslik, konu=a.konu, tema=a.tema, wheel=wheel, part=(f'{part_no}. BÖLÜM' if a.aralik else ''),
+              pill=a.baslik, konu=a.konu, tema=a.tema, maskot=(a.maskot == 'var'), wheel=wheel, part=(f'{part_no}. BÖLÜM' if a.aralik else ''),
               doneBefore=[allq[i]['letter'] for i in range(lo - 1)],
               intro=dict(t0=intro_t0), outro=dict(t0=round(outro_t0, 3), kind='son' if last_part else 'devam'),
               questions=questions, mouth=mouth)

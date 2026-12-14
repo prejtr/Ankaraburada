@@ -1,0 +1,14 @@
+# NO | Soru | Ekrandaki cevap | kısa açıklama | görsel (isteğe bağlı odak: dosya.jpg#x,y yüzde) | sunucunun okuyacağı cevap | okunacak soru (boşsa ekrandaki soru)
+# Quiz 3 — konu: AVM'ler · önceki quiz: quizler/quiz2-sorular.txt
+1 | 1989'da açılan, Ankara'nın ilk AVM'si sayılan yer? | ATAKULE | 1989 · Çankaya | gorseller/q2-01.jpg#50,45 | Atakule! | Bin dokuz yüz seksen dokuzda açılan, Ankara'nın ilk AVM'si sayılan yer neresi?
+2 | 1999'da "Migros AVM" adıyla açılan AVM'nin bugünkü adı? | ANKAMALL | Akköprü · 2006'da adı değişti | gorseller/q3-02.jpg#58,35 | Ankamol! | Bin dokuz yüz doksan dokuzda Migros AVM adıyla açılan yerin bugünkü adı ne?
+3 | Eskişehir yolunda Cepa'nın hemen yanındaki AVM? | KENTPARK | Eskişehir yolu · Çankaya | gorseller/q3-03.jpg#45,48 | Kentpark. | Eskişehir yolunda, Cepa'nın hemen yanındaki AVM hangisi?
+4 | Frig başkentiyle aynı adı taşıyan Ümitköy'deki AVM? | GORDION | Ümitköy · 2009 | gorseller/q3-04.jpg#55,45 | Gordion! | Frig başkentiyle aynı adı taşıyan, Ümitköy'deki AVM hangisi?
+5 | Kavaklıdere'de, Ankara'nın ilk AVM'lerinden biri? | KARUM | İran Caddesi · Kavaklıdere | gorseller/q3-05.jpg#45,45 | Karum! | Kavaklıdere'de, Ankara'nın ilk AVM'lerinden biri sayılan yer hangisi?
+6 | Adı "donanma, filo" anlamına gelen Söğütözü'ndeki AVM? | ARMADA | Söğütözü · 2002 | gorseller/q3-06.jpg | Armada! | Adı donanma, filo anlamına gelen Söğütözü'ndeki AVM hangisi?
+7 | Akrep takımyıldızının en parlak yıldızıyla aynı adı taşıyan AVM? | ANTARES | Ayvalı · Keçiören | gorseller/q3-07.jpg#55,40 | Antares! | Akrep takımyıldızının en parlak yıldızıyla aynı adı taşıyan AVM hangisi?
+8 | Oran'daki, adı "panorama"yı çağrıştıran AVM? | PANORA | Oran · Çankaya | gorseller/q3-08.jpg#50,55 | Panora! | Oran'daki, adı panoramayı çağrıştıran AVM hangisi?
+9 | Adı "bir üst seviye" demek olan Söğütözü'ndeki AVM? | NEXT LEVEL | Söğütözü · Çankaya | gorseller/q3-09.jpg | Next Level! | Adı bir üst seviye demek olan Söğütözü'ndeki AVM hangisi?
+10 | Toros Dağları'nın İngilizce adını taşıyan AVM? | TAURUS | Balgat · Çankaya | gorseller/q3-10.jpg#44,40 | Taurus. | Toros Dağları'nın İngilizce adını taşıyan AVM hangisi?
+11 | Eryaman'da, M3 metro hattının hemen yanındaki AVM? | METROMALL | Eryaman · Etimesgut | gorseller/q3-11.jpg#66,45 | Metromol! | Eryaman'da, metro hattının hemen yanındaki AVM hangisi?
+12 | İstanbul yolunda, Macun Mahallesi'ndeki AVM? | ACITY | İstanbul yolu · Yenimahalle | gorseller/q3-12.jpg#12,50 | Ey Siti. | İstanbul yolu üzerinde, Macun Mahallesi'ndeki AVM hangisi?
