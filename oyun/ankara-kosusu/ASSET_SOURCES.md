@@ -62,3 +62,10 @@ Bu bölümdeki her şey `index.html` içinde kodla üretilir; dışarıdan model
 | Kuğu karakteri | Kullanıcının Mogan kuğusu fotoğrafına bakılarak kodla modellendi (fotoğraf oyunda kullanılmaz) |
 
 Tabelalarda gerçek marka logoları kullanılmadı; dükkân adları genel türlerdir (kullanıcının verdiği dükkân adları hariç).
+
+## Gerçek rota (Kuğulu Park → İktisadi Bağımsızlık Müzesi)
+
+| Varlık | Kaynak | Lisans |
+|---|---|---|
+| Rota koordinatları (Atatürk Bulvarı, Tunalı Hilmi, Esat, Bankacı, Mithatpaşa, Gençlik Parkı yanı) ve mini harita | © OpenStreetMap katkıcıları; Nominatim ve OSRM demo sunucusu üzerinden alındı, oyunda sadeleştirilmiş çizgi olarak gömülü | ODbL 1.0 (oyun menüsünde atıf var) |
+| Yol ayrımı tabelaları, ayırıcı, bitiş kapısı, müze binası, Sıhhiye Hitit Güneşi anıtı | Kodla modellendi | — |
