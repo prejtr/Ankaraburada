@@ -4,3 +4,4 @@ supabase/**/*.sql
 **/.next
 **/.expo
 **/next-env.d.ts
+yakinlik-rehberi/public/assets/vendor/

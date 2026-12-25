@@ -14,6 +14,7 @@ apps/admin       Next.js yönetim + moderatör paneli   (port 3001)
 apps/business    Next.js işletme paneli               (port 3002)
 apps/web         Statik tanıtım + gizlilik/koşullar/hesap silme/destek (port 3003)
 packages/        Ortak kod: tasarım token'ları, i18n, yasal metinler, doğrulama, yardımcılar, veritabanı tipleri
+yakinlik-rehberi/ Konuma göre yakınlık rehberi (bağımsız PHP + MySQL web uygulaması)
 supabase/        Migration'lar, RLS politikaları, demo veri, pgTAP testleri
 docs/            Mimari, veritabanı, yetki matrisi, yol haritası, yayın rehberi (RELEASE.md)
 ```

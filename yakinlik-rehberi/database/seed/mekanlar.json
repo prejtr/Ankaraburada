@@ -1,0 +1,272 @@
+[
+  {
+    "name": "Anıtkabir",
+    "category": "tarihi-yerler",
+    "district": "cankaya",
+    "lat": 39.92501,
+    "lng": 32.8369,
+    "address": "Mebusevleri Mahallesi, Çankaya, Ankara",
+    "summary": "Mustafa Kemal Atatürk'ün anıt mezarı; Aslanlı Yol, tören meydanı ve müze bir arada.",
+    "description": "Yapımı 1944'te başlayan ve 1953'te tamamlanan Anıtkabir, Emin Onat ile Orhan Arda'nın tasarımıdır. Ziyaret Aslanlı Yol'dan başlar, tören meydanından mozoleye uzanır.\n\nKompleksin içindeki Atatürk ve Kurtuluş Savaşı Müzesi'nde Atatürk'ün kişisel eşyaları ve Kurtuluş Savaşı'nı anlatan bölümler yer alır."
+  },
+  {
+    "name": "Anadolu Medeniyetleri Müzesi",
+    "category": "muzeler",
+    "district": "altindag",
+    "lat": 39.93794,
+    "lng": 32.86176,
+    "address": "Kale Mahallesi, Çıkrıkçılar Yokuşu Sokak No: 2, Altındağ, Ankara",
+    "summary": "Çatalhöyük'ten Hititlere ve Friglere, Anadolu'nun binlerce yılını anlatan arkeoloji müzesi.",
+    "description": "Osmanlı döneminden kalma Mahmut Paşa Bedesteni ile Kurşunlu Han'da kurulu müze, Anadolu'nun Paleolitik Çağ'dan başlayan tarihini dönem sırasıyla gezdirir.\n\nHitit kabartmaları, Alacahöyük güneş kursları ve Çatalhöyük buluntuları öne çıkan eserlerdir. Müze 1997'de Avrupa'da Yılın Müzesi seçildi. Ankara Kalesi'ne yürüyerek birkaç dakikadır."
+  },
+  {
+    "name": "Ankara Kalesi",
+    "category": "tarihi-yerler",
+    "district": "altindag",
+    "lat": 39.94149,
+    "lng": 32.86542,
+    "address": "Kale Mahallesi, Altındağ, Ankara",
+    "summary": "Surların içinde eski Ankara evleri, dar sokaklar ve şehrin en geniş manzaralarından biri.",
+    "description": "Şehrin en eski yerleşim noktasında yükselen kale, iç ve dış surlardan oluşur. Surların yapımında Roma dönemi yapılarından taşınan taşlar da kullanılmıştır.\n\nİç kalede eski Ankara evlerinin arasından yürüyerek burçlara çıkılabilir. Taş yollar yokuşlu olduğu için rahat bir ayakkabı iyi gelir."
+  },
+  {
+    "name": "Kuğulu Park",
+    "category": "parklar",
+    "district": "cankaya",
+    "lat": 39.90185,
+    "lng": 32.86021,
+    "address": "Çankaya Mahallesi, Atatürk Bulvarı, Çankaya, Ankara",
+    "summary": "Kavaklıdere'de, göletinde kuğuların yüzdüğü küçük ve sevilen bir şehir parkı.",
+    "description": "Tunalı Hilmi Caddesi'nin ucundaki park, kalabalığın ortasında kısa bir mola için birebirdir. Göletin çevresindeki banklar kuğuları ve ördekleri izlemek için en iyi yerdir."
+  },
+  {
+    "name": "Seğmenler Parkı",
+    "category": "parklar",
+    "district": "cankaya",
+    "lat": 39.89601,
+    "lng": 32.86277,
+    "address": "Çankaya Mahallesi, Çankaya, Ankara",
+    "summary": "Çimlere yayılmak, yürümek ve köpek gezdirmek için Çankaya'nın geniş yeşil alanı.",
+    "description": "Kuğulu Park'ın yukarısında, yamaca yayılan park 1983'te açıldı. Çimenlik alanları ve yürüyüş yollarıyla özellikle hafta sonları canlıdır."
+  },
+  {
+    "name": "Dikmen Vadisi",
+    "category": "parklar",
+    "district": "cankaya",
+    "lat": 39.88542,
+    "lng": 32.84459,
+    "address": "Güzeltepe Mahallesi, Çankaya, Ankara",
+    "summary": "Şehrin içinde uzanan vadide yürüyüş yolları, göletler ve yeşil alanlar.",
+    "description": "Vadi boyunca uzanan park, uzun ve kesintisiz bir yürüyüş isteyenler için Çankaya'nın en uygun rotalarından biridir. Farklı noktalardan giriş yapılabilir."
+  },
+  {
+    "name": "Gençlik Parkı",
+    "category": "parklar",
+    "district": "altindag",
+    "lat": 39.93724,
+    "lng": 32.84961,
+    "address": "Hacı Bayram Mahallesi, Altındağ, Ankara",
+    "summary": "Ulus'ta, büyük havuzu ve lunaparkıyla Cumhuriyet döneminin simge parkı.",
+    "description": "1943'te açılan park, Ankara'nın ilk büyük şehir parklarındandır. Ortasındaki büyük havuzun çevresinde yürüyüş yolları, yanında lunapark bulunur. Ulus metro istasyonuna yürüme mesafesindedir."
+  },
+  {
+    "name": "Hamamönü",
+    "category": "gezilecek-yerler",
+    "district": "altindag",
+    "lat": 39.93346,
+    "lng": 32.86607,
+    "address": "Hacettepe Mahallesi, Altındağ, Ankara",
+    "summary": "Restore edilmiş Ankara evleri, el sanatları dükkânları ve avlulu mekânlarla tarihi semt.",
+    "description": "Adını 15. yüzyıldan kalma Karacabey Hamamı'ndan alan semtte, restore edilmiş geleneksel Ankara evlerinin arasında yürünür. Dar sokaklarda el işi dükkânları ve oturacak avlular vardır."
+  },
+  {
+    "name": "Atakule",
+    "category": "gezilecek-yerler",
+    "district": "cankaya",
+    "lat": 39.88614,
+    "lng": 32.85613,
+    "address": "Çankaya Mahallesi, Cinnah Caddesi, Çankaya, Ankara",
+    "summary": "125 metrelik kulesiyle Ankara'yı tepeden gören şehir simgesi.",
+    "description": "1989'da açılan Atakule, 125 metrelik yüksekliğiyle şehrin birçok noktasından görünür. Altındaki alışveriş merkezinin hemen yanında Botanik Parkı bulunur."
+  },
+  {
+    "name": "Kocatepe Camii",
+    "category": "gezilecek-yerler",
+    "district": "cankaya",
+    "lat": 39.91675,
+    "lng": 32.86068,
+    "address": "Kültür Mahallesi, Çankaya, Ankara",
+    "summary": "Dört minaresi ve geniş kubbesiyle Ankara siluetinin en belirgin yapılarından.",
+    "description": "1967'de başlayan yapımı 1987'de tamamlanan cami, klasik Osmanlı mimarisinden esinlenir. Kızılay'dan yürüyerek ulaşılır. Namaz vakitleri dışında ziyaret daha rahattır."
+  },
+  {
+    "name": "Etnografya Müzesi",
+    "category": "muzeler",
+    "district": "altindag",
+    "lat": 39.93267,
+    "lng": 32.85529,
+    "address": "Hacettepe Mahallesi, Türkocağı Sokak No: 4, Altındağ, Ankara",
+    "summary": "Halı, giysi, ahşap ve maden işçiliğiyle Türk kültürünün günlük yaşamı.",
+    "description": "Mimar Arif Hikmet Koyunoğlu'nun tasarladığı yapı, Cumhuriyet'in müze olarak inşa edilen ilk binalarındandır ve 1930'da ziyarete açıldı. Atatürk'ün naaşı 1938'den 1953'te Anıtkabir'e nakledilene kadar burada korundu.\n\nGirişteki atlı Atatürk heykeli Pietro Canonica'nın eseridir."
+  },
+  {
+    "name": "Kurtuluş Savaşı Müzesi",
+    "category": "muzeler",
+    "district": "altindag",
+    "lat": 39.94189,
+    "lng": 32.85368,
+    "address": "Hacı Bayram Mahallesi, Cumhuriyet Caddesi, Ulus, Altındağ, Ankara",
+    "summary": "23 Nisan 1920'de açılan ilk Meclis binası, bugün müze.",
+    "description": "Türkiye Büyük Millet Meclisi 1920'den 1924'e kadar bu binada çalıştı. Genel kurul salonu, dönemin sıraları ve belgeleriyle Kurtuluş Savaşı yıllarını anlatır."
+  },
+  {
+    "name": "Ankara Rahmi M. Koç Müzesi",
+    "category": "muzeler",
+    "district": "altindag",
+    "lat": 39.93706,
+    "lng": 32.86342,
+    "address": "Kale Mahallesi, Depo Sokak No: 1, Altındağ, Ankara",
+    "summary": "Tarihi Çengelhan'da ulaşım, sanayi ve iletişim tarihinden parçalar.",
+    "description": "Kale kapısının karşısındaki Çengelhan, 16. yüzyıldan kalma bir handır ve 2005'ten beri sanayi müzesidir. Klasik otomobiller, maketler ve eski dükkân canlandırmaları çocuklu aileler için de keyiflidir."
+  },
+  {
+    "name": "Augustus Tapınağı",
+    "category": "tarihi-yerler",
+    "district": "altindag",
+    "lat": 39.94417,
+    "lng": 32.85823,
+    "address": "Hacı Bayram Mahallesi, Ulus, Altındağ, Ankara",
+    "summary": "Roma imparatoru Augustus'un vasiyet yazıtını taşıyan iki bin yıllık tapınak.",
+    "description": "Hacı Bayram Camii'nin hemen yanındaki tapınak, Augustus'un yaptıklarını anlatan Res Gestae metninin günümüze en iyi ulaşmış kopyasını duvarlarında taşır. Yapı dışarıdan görülebilir."
+  },
+  {
+    "name": "Roma Hamamı",
+    "category": "tarihi-yerler",
+    "district": "altindag",
+    "lat": 39.94599,
+    "lng": 32.85313,
+    "address": "Hacı Bayram Mahallesi, Çankırı Caddesi No: 43, Ulus, Altındağ, Ankara",
+    "summary": "3. yüzyıldan kalma büyük hamamın kalıntıları ve açık havada sergilenen yazıtlar.",
+    "description": "İmparator Caracalla dönemine tarihlenen hamamın ısıtma sistemini taşıyan tuğla ayaklar bugün de görülür. Alanda Roma ve Bizans dönemlerinden mezar taşları, sütun başlıkları ve yazıtlar sergilenir."
+  },
+  {
+    "name": "CerModern",
+    "category": "etkinlik-alanlari",
+    "district": "altindag",
+    "lat": 39.93175,
+    "lng": 32.85021,
+    "address": "Hacı Bayram Mahallesi, Altınsoy Caddesi No: 3, Altındağ, Ankara",
+    "summary": "Eski demiryolu atölyelerinde sergi, konser ve açık hava etkinlikleri.",
+    "description": "Devlet Demiryolları'nın eski cer atölyelerinden dönüştürülen sanat merkezi 2010'da açıldı. Çağdaş sanat sergilerinin yanında konser, film gösterimi ve atölyelere ev sahipliği yapar. Güncel programı gitmeden önce merkezin kendi sitesinden denetleyin."
+  },
+  {
+    "name": "CSO Ada Ankara",
+    "category": "etkinlik-alanlari",
+    "district": "altindag",
+    "lat": 39.93295,
+    "lng": 32.85057,
+    "address": "Hacı Bayram Mahallesi, Altınsoy Caddesi, Altındağ, Ankara",
+    "summary": "Cumhurbaşkanlığı Senfoni Orkestrası'nın konser salonları ve kültür alanı.",
+    "description": "2020'de açılan yapı, farklı büyüklükteki konser salonlarını tek çatı altında toplar. Klasik müzikten caza uzanan bir programı vardır. Bilet ve takvim için kurumun kendi sitesine bakın."
+  },
+  {
+    "name": "Göksu Parkı",
+    "category": "parklar",
+    "district": "etimesgut",
+    "lat": 39.99283,
+    "lng": 32.65065,
+    "address": "Göksu Mahallesi, Etimesgut, Ankara",
+    "summary": "Eryaman'da büyük göletin çevresinde yürüyüş, bisiklet ve oyun alanları.",
+    "description": "Göletin çevresini dolaşan yol yürüyüş ve bisiklet için uygundur. Geniş çimenlik alanlar ve çocuk oyun alanları hafta sonu aileleri çeker."
+  },
+  {
+    "name": "Harikalar Diyarı",
+    "category": "parklar",
+    "district": "sincan",
+    "lat": 39.98049,
+    "lng": 32.59158,
+    "address": "Yunus Emre Mahallesi, Sincan, Ankara",
+    "summary": "Masal kahramanları, göletler ve geniş oyun alanlarıyla Sincan'ın büyük parkı.",
+    "description": "Çocuklar için masal kahramanlarının heykellerinin bulunduğu bölüm parkın en çok ilgi gören yeridir. Geniş alanı sayesinde uzun yürüyüşlere de elverişlidir."
+  },
+  {
+    "name": "Çubuk 1 Barajı Rekreasyon Alanı",
+    "category": "piknik-alanlari",
+    "district": "altindag",
+    "lat": 40.00142,
+    "lng": 32.92626,
+    "address": "Baraj Mahallesi, Altındağ, Ankara",
+    "summary": "1936'da açılan barajın çevresinde ağaçlık piknik ve yürüyüş alanı.",
+    "description": "Çubuk 1 Barajı, Cumhuriyet döneminde yapılan ilk barajdır. Çevresindeki ağaçlık alan bugün piknik ve yürüyüş için kullanılır."
+  },
+  {
+    "name": "Mavi Göl Rekreasyon Alanı",
+    "category": "piknik-alanlari",
+    "district": "mamak",
+    "lat": 39.91458,
+    "lng": 32.99364,
+    "address": "Bayındır, Mamak, Ankara",
+    "summary": "Bayındır Barajı kıyısında, göl manzaralı piknik ve yürüyüş alanı.",
+    "description": "Şehir merkezinin doğusunda, Bayındır Barajı'nın kıyısında yer alır. Göl kenarındaki masalar ve yürüyüş yolları hafta sonu pikniği için uygundur."
+  },
+  {
+    "name": "Mogan Parkı",
+    "category": "piknik-alanlari",
+    "district": "golbasi",
+    "lat": 39.77462,
+    "lng": 32.78665,
+    "address": "Karşıyaka Mahallesi, Haymana Bulvarı, Gölbaşı, Ankara",
+    "summary": "Mogan Gölü kıyısında piknik alanları, yürüyüş yolları ve kuş gözlemi.",
+    "description": "Gölbaşı'ndaki Mogan Gölü'nün kıyısına yayılan park, şehirden çok uzaklaşmadan su kenarında vakit geçirmek için uygundur. Göl, göçmen kuşların da uğrak yeridir."
+  },
+  {
+    "name": "Karagöl Tabiat Parkı",
+    "category": "dogal-guzellikler",
+    "district": "cubuk",
+    "lat": 40.41033,
+    "lng": 32.90963,
+    "address": "Yaylak Mahallesi, Çubuk, Ankara",
+    "summary": "Çubuk'un kuzeyinde, çam ormanlarıyla çevrili küçük bir krater gölü.",
+    "description": "Ormanın içindeki göl çevresinde kısa bir yürüyüş yapılabilir. Yükseklik nedeniyle hava şehir merkezinden serindir; kışın gitmeden önce yol durumunu denetleyin."
+  },
+  {
+    "name": "Soğuksu Milli Parkı",
+    "category": "dogal-guzellikler",
+    "district": "kizilcahamam",
+    "lat": 40.4591,
+    "lng": 32.61329,
+    "address": "Kızılcahamam, Ankara",
+    "summary": "Kızılcahamam'da çam ormanları, yürüyüş rotaları ve kara akbabaların yaşam alanı.",
+    "description": "1959'da milli park ilan edilen alan, Ankara'ya en yakın büyük ormanlardandır. İşaretli yürüyüş yolları ve piknik yerleri vardır. Park, nesli tehdit altındaki kara akbabanın önemli üreme alanlarından biridir."
+  },
+  {
+    "name": "İnözü Vadisi",
+    "category": "dogal-guzellikler",
+    "district": "beypazari",
+    "lat": 40.17851,
+    "lng": 31.91958,
+    "address": "Kurtuluş Mahallesi, Beypazarı, Ankara",
+    "summary": "Beypazarı'nın hemen yanında, kayalara oyulmuş mağaralarla çevrili yeşil vadi.",
+    "description": "Dere boyunca uzanan bağ ve bahçelerin iki yanında dik kayalıklar yükselir. Kayalıklardaki oyma mekânlar ve vadi, doğal ve arkeolojik özellikleriyle koruma altındadır. Beypazarı çarşısından kısa sürede ulaşılır."
+  },
+  {
+    "name": "Yaşayan Müze",
+    "category": "muzeler",
+    "district": "beypazari",
+    "lat": 40.17097,
+    "lng": 31.9178,
+    "address": "İstiklal Mahallesi, Çınar Sokak, Beypazarı, Ankara",
+    "summary": "Tarihi bir Beypazarı konağında el sanatlarını deneyerek öğrenilen uygulamalı müze.",
+    "description": "Ziyaretçiler 19. yüzyıldan kalma konakta ebru gibi geleneksel sanatları deneyebilir, masal ve gölge oyunu gösterilerine katılabilir. Beypazarı'nın eski sokaklarıyla birlikte gezmek iyi bir günlük rotadır."
+  },
+  {
+    "name": "Gordion Müzesi",
+    "category": "muzeler",
+    "district": "polatli",
+    "lat": 39.65254,
+    "lng": 31.9967,
+    "address": "Yassıhöyük, Polatlı, Ankara",
+    "summary": "Friglerin başkenti Gordion'dan buluntular ve hemen karşısında Midas Tümülüsü.",
+    "description": "Yassıhöyük'teki müze, Frig başkenti Gordion kazılarından çıkan eserleri sergiler. Karşısındaki büyük tümülüsün içindeki ahşap mezar odası, dünyanın ayakta kalan en eski ahşap yapılarından sayılır.\n\nGordion 2023'te UNESCO Dünya Mirası Listesi'ne alındı."
+  }
+]

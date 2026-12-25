@@ -1,0 +1,5 @@
+# Yüklenen dosyalar asla çalıştırılmaz; yalnızca görseller sunulur.
+Require all denied
+<FilesMatch "^[a-f0-9]+-[a-z]+\.(webp|jpg)$">
+Require all granted
+</FilesMatch>
