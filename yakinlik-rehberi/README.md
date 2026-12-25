@@ -6,6 +6,9 @@ Mimari ve güvenlik kararları: [docs/MIMARI.md](docs/MIMARI.md)
 
 ## Sunucuya kurulum
 
+**Kolay yol:** `bash bin/paketle.sh` bir zip ve tek kullanımlık kurulum anahtarı üretir. Zip'i site
+klasöründe açın, `https://siteniz/kur.php` sayfasını doldurun. Aşağıdaki adımlar elle kurulum içindir.
+
 Gereken PHP eklentileri: `pdo_mysql`, `mbstring`, `gd` (WebP destekli), `exif`, `fileinfo`.
 Konum izni tarayıcılarda yalnızca **https** ile çalışır; alan adının SSL sertifikası açık olmalıdır.
 

@@ -1,3 +1,5 @@
 .env
 public/uploads/*
 !public/uploads/.htaccess
+kurulum-anahtari.txt
+*.zip

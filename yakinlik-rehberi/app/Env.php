@@ -28,6 +28,11 @@ final class Env
         }
     }
 
+    public static function ata(string $ad, string $deger): void
+    {
+        self::$degerler[$ad] = $deger;
+    }
+
     public static function al(string $ad, string $varsayilan = ''): string
     {
         $ortam = getenv($ad);

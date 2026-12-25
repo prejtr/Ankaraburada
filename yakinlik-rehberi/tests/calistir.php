@@ -48,9 +48,7 @@ bekle('Ankara içi', Geo::ankarada(39.92, 32.85), true);
 bekle('enlem/boylam karışık', Geo::ankarada(32.85, 39.92), false);
 
 // --- Veritabanı
-foreach (array_filter(array_map('trim', preg_split('/;\s*$/m', (string) preg_replace('/^--.*$/m', '', (string) file_get_contents(KOK . '/database/schema.sql'))) ?: [])) as $komut) {
-    Database::pdo()->exec($komut);
-}
+App\Kurulum::tablolar();
 Database::pdo()->exec('DELETE FROM places');
 $ben = ['lat' => 39.9208, 'lng' => 32.8541];
 $ekle = static fn (string $ad, float $lat, float $lng, int $kat = 3, int $ilce = 7, int $yayin = 1) => PlaceRepository::ekle([
