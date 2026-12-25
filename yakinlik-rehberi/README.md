@@ -37,7 +37,8 @@ location = /index.php { include fastcgi_params; fastcgi_param SCRIPT_FILENAME $d
 
 `database/seed/mekanlar.json` gerçek yerlerdir. Koordinatlar OpenStreetMap'ten alınmıştır; büyük
 parklarda nokta giriş kapısı değil alanın ortasıdır, yayına almadan önce panelden denetleyin.
-Kahvaltı, restoran ve kafe kategorileri bilerek boştur: hangi işletmenin önerileceği editoryal karardır.
+Dokuzunun Wikimedia Commons'tan açık lisanslı fotoğrafı vardır; lisans gereği fotoğrafçı adı detay
+sayfasında yazar, silmeyin. Kahvaltı, restoran ve kafe kategorileri bilerek boştur: hangi işletmenin önerileceği editoryal karardır.
 
 ## Yerelde çalıştırma
 

@@ -7,7 +7,10 @@
     "lng": 32.8369,
     "address": "Mebusevleri Mahallesi, Çankaya, Ankara",
     "summary": "Mustafa Kemal Atatürk'ün anıt mezarı; Aslanlı Yol, tören meydanı ve müze bir arada.",
-    "description": "Yapımı 1944'te başlayan ve 1953'te tamamlanan Anıtkabir, Emin Onat ile Orhan Arda'nın tasarımıdır. Ziyaret Aslanlı Yol'dan başlar, tören meydanından mozoleye uzanır.\n\nKompleksin içindeki Atatürk ve Kurtuluş Savaşı Müzesi'nde Atatürk'ün kişisel eşyaları ve Kurtuluş Savaşı'nı anlatan bölümler yer alır."
+    "description": "Yapımı 1944'te başlayan ve 1953'te tamamlanan Anıtkabir, Emin Onat ile Orhan Arda'nın tasarımıdır. Ziyaret Aslanlı Yol'dan başlar, tören meydanından mozoleye uzanır.\n\nKompleksin içindeki Atatürk ve Kurtuluş Savaşı Müzesi'nde Atatürk'ün kişisel eşyaları ve Kurtuluş Savaşı'nı anlatan bölümler yer alır.",
+    "photo": "anitkabir.webp",
+    "photo_credit": "Alicembasli, CC BY-SA 4.0, Wikimedia Commons",
+    "photo_source": "https://commons.wikimedia.org/wiki/File:An%C4%B1tkabir_01.jpg"
   },
   {
     "name": "Anadolu Medeniyetleri Müzesi",
@@ -57,7 +60,10 @@
     "lng": 32.84459,
     "address": "Güzeltepe Mahallesi, Çankaya, Ankara",
     "summary": "Şehrin içinde uzanan vadide yürüyüş yolları, göletler ve yeşil alanlar.",
-    "description": "Vadi boyunca uzanan park, uzun ve kesintisiz bir yürüyüş isteyenler için Çankaya'nın en uygun rotalarından biridir. Farklı noktalardan giriş yapılabilir."
+    "description": "Vadi boyunca uzanan park, uzun ve kesintisiz bir yürüyüş isteyenler için Çankaya'nın en uygun rotalarından biridir. Farklı noktalardan giriş yapılabilir.",
+    "photo": "dikmen.webp",
+    "photo_credit": "Omer Unlu, CC BY 2.0, Wikimedia Commons",
+    "photo_source": "https://commons.wikimedia.org/wiki/File:Dikmen_Vadisi_(2011).jpg"
   },
   {
     "name": "Gençlik Parkı",
@@ -67,7 +73,10 @@
     "lng": 32.84961,
     "address": "Hacı Bayram Mahallesi, Altındağ, Ankara",
     "summary": "Ulus'ta, büyük havuzu ve lunaparkıyla Cumhuriyet döneminin simge parkı.",
-    "description": "1943'te açılan park, Ankara'nın ilk büyük şehir parklarındandır. Ortasındaki büyük havuzun çevresinde yürüyüş yolları, yanında lunapark bulunur. Ulus metro istasyonuna yürüme mesafesindedir."
+    "description": "1943'te açılan park, Ankara'nın ilk büyük şehir parklarındandır. Ortasındaki büyük havuzun çevresinde yürüyüş yolları, yanında lunapark bulunur. Ulus metro istasyonuna yürüme mesafesindedir.",
+    "photo": "genclik.webp",
+    "photo_credit": "Dosseman, CC BY-SA 4.0, Wikimedia Commons",
+    "photo_source": "https://commons.wikimedia.org/wiki/File:Ankara_Gen%C3%A7lik_Park_in_2011_01.jpg"
   },
   {
     "name": "Hamamönü",
@@ -87,7 +96,10 @@
     "lng": 32.85613,
     "address": "Çankaya Mahallesi, Cinnah Caddesi, Çankaya, Ankara",
     "summary": "125 metrelik kulesiyle Ankara'yı tepeden gören şehir simgesi.",
-    "description": "1989'da açılan Atakule, 125 metrelik yüksekliğiyle şehrin birçok noktasından görünür. Altındaki alışveriş merkezinin hemen yanında Botanik Parkı bulunur."
+    "description": "1989'da açılan Atakule, 125 metrelik yüksekliğiyle şehrin birçok noktasından görünür. Altındaki alışveriş merkezinin hemen yanında Botanik Parkı bulunur.",
+    "photo": "atakule.webp",
+    "photo_credit": "Jaba1977, CC BY-SA 4.0, Wikimedia Commons",
+    "photo_source": "https://commons.wikimedia.org/wiki/File:Ankara_by_Jaba1977_11.jpg"
   },
   {
     "name": "Kocatepe Camii",
@@ -97,7 +109,10 @@
     "lng": 32.86068,
     "address": "Kültür Mahallesi, Çankaya, Ankara",
     "summary": "Dört minaresi ve geniş kubbesiyle Ankara siluetinin en belirgin yapılarından.",
-    "description": "1967'de başlayan yapımı 1987'de tamamlanan cami, klasik Osmanlı mimarisinden esinlenir. Kızılay'dan yürüyerek ulaşılır. Namaz vakitleri dışında ziyaret daha rahattır."
+    "description": "1967'de başlayan yapımı 1987'de tamamlanan cami, klasik Osmanlı mimarisinden esinlenir. Kızılay'dan yürüyerek ulaşılır. Namaz vakitleri dışında ziyaret daha rahattır.",
+    "photo": "kocatepe.webp",
+    "photo_credit": "Dosseman, CC BY-SA 4.0, Wikimedia Commons",
+    "photo_source": "https://commons.wikimedia.org/wiki/File:Ankara_Kocatepe_Mosque_Exterior_in_2011_05.jpg"
   },
   {
     "name": "Etnografya Müzesi",
@@ -177,7 +192,10 @@
     "lng": 32.65065,
     "address": "Göksu Mahallesi, Etimesgut, Ankara",
     "summary": "Eryaman'da büyük göletin çevresinde yürüyüş, bisiklet ve oyun alanları.",
-    "description": "Göletin çevresini dolaşan yol yürüyüş ve bisiklet için uygundur. Geniş çimenlik alanlar ve çocuk oyun alanları hafta sonu aileleri çeker."
+    "description": "Göletin çevresini dolaşan yol yürüyüş ve bisiklet için uygundur. Geniş çimenlik alanlar ve çocuk oyun alanları hafta sonu aileleri çeker.",
+    "photo": "goksu.webp",
+    "photo_credit": "Kayra, CC BY 4.0, Wikimedia Commons",
+    "photo_source": "https://commons.wikimedia.org/wiki/File:G%C3%B6ksu_Park_2024_10.jpg"
   },
   {
     "name": "Harikalar Diyarı",
@@ -197,7 +215,10 @@
     "lng": 32.92626,
     "address": "Baraj Mahallesi, Altındağ, Ankara",
     "summary": "1936'da açılan barajın çevresinde ağaçlık piknik ve yürüyüş alanı.",
-    "description": "Çubuk 1 Barajı, Cumhuriyet döneminde yapılan ilk barajdır. Çevresindeki ağaçlık alan bugün piknik ve yürüyüş için kullanılır."
+    "description": "Çubuk 1 Barajı, Cumhuriyet döneminde yapılan ilk barajdır. Çevresindeki ağaçlık alan bugün piknik ve yürüyüş için kullanılır.",
+    "photo": "cubuk1.webp",
+    "photo_credit": "Modern primat, CC BY-SA 4.0, Wikimedia Commons",
+    "photo_source": "https://commons.wikimedia.org/wiki/File:%C3%87ubuk-1_Baraj%C4%B1,_%C3%B6nden.jpg"
   },
   {
     "name": "Mavi Göl Rekreasyon Alanı",
@@ -217,7 +238,10 @@
     "lng": 32.78665,
     "address": "Karşıyaka Mahallesi, Haymana Bulvarı, Gölbaşı, Ankara",
     "summary": "Mogan Gölü kıyısında piknik alanları, yürüyüş yolları ve kuş gözlemi.",
-    "description": "Gölbaşı'ndaki Mogan Gölü'nün kıyısına yayılan park, şehirden çok uzaklaşmadan su kenarında vakit geçirmek için uygundur. Göl, göçmen kuşların da uğrak yeridir."
+    "description": "Gölbaşı'ndaki Mogan Gölü'nün kıyısına yayılan park, şehirden çok uzaklaşmadan su kenarında vakit geçirmek için uygundur. Göl, göçmen kuşların da uğrak yeridir.",
+    "photo": "mogan.webp",
+    "photo_credit": "Babbsack, CC BY-SA 3.0, Wikimedia Commons",
+    "photo_source": "https://commons.wikimedia.org/wiki/File:G%C3%B6lba%C5%9F%C4%B1_lake_next_to_Ankara,_Turkey.jpg"
   },
   {
     "name": "Karagöl Tabiat Parkı",
@@ -237,7 +261,10 @@
     "lng": 32.61329,
     "address": "Kızılcahamam, Ankara",
     "summary": "Kızılcahamam'da çam ormanları, yürüyüş rotaları ve kara akbabaların yaşam alanı.",
-    "description": "1959'da milli park ilan edilen alan, Ankara'ya en yakın büyük ormanlardandır. İşaretli yürüyüş yolları ve piknik yerleri vardır. Park, nesli tehdit altındaki kara akbabanın önemli üreme alanlarından biridir."
+    "description": "1959'da milli park ilan edilen alan, Ankara'ya en yakın büyük ormanlardandır. İşaretli yürüyüş yolları ve piknik yerleri vardır. Park, nesli tehdit altındaki kara akbabanın önemli üreme alanlarından biridir.",
+    "photo": "soguksu.webp",
+    "photo_credit": "Ahmet Yozgatlı, CC BY-SA 4.0, Wikimedia Commons",
+    "photo_source": "https://commons.wikimedia.org/wiki/File:Mountains_of_So%C4%9Fuksu_Milli_Park%C4%B1.jpg"
   },
   {
     "name": "İnözü Vadisi",

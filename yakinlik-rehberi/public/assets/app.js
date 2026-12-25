@@ -460,6 +460,11 @@
 
       kutu.replaceChildren(ic, el('p', 'kart-ozet', m.ozet), dugmeler, kapat);
       kutu.hidden = false;
+      // Seçilen iğne açılan kartın altında kalmasın.
+      harita.h.panInside(isaret.getLatLng(), {
+        paddingTopLeft: [30, 60],
+        paddingBottomRight: [30, kutu.offsetHeight + 40],
+      });
     }
 
     function beniGoster() {

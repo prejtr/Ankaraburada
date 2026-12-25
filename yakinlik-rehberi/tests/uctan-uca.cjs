@@ -212,6 +212,10 @@ const adim = (ad) => console.log(`✓ ${(say++, ad)}`);
   await z.click('.cip[data-kategori=muzeler]'); // tek işaret kalsın, küme oluşmasın
   await z.click('.leaflet-marker-icon[title="Işıklı Müze"]');
   assert.match(await z.textContent('[data-harita-kart]'), /Işıklı Müze.*2,1 km/s);
+  await z.waitForTimeout(400);
+  const igne = await z.locator('.igne.secili').boundingBox();
+  const kart = await z.locator('[data-harita-kart]').boundingBox();
+  assert.ok(igne.y + igne.height <= kart.y, 'seçili iğne kartın üstünde görünmeli');
   await z.click('[data-harita-kart] .ikincil');
   await z.waitForURL(/\/mekan\/isikli-muze$/);
   assert.equal(await z.textContent('[data-detay-mesafe] b'), '2,1 km');
