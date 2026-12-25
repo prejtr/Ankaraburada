@@ -12,6 +12,12 @@ if (PHP_SAPI === 'cli-server') {
 
 require __DIR__ . '/../app/bootstrap.php';
 
+// Paket yüklendi ama henüz kurulmadı: kurulum ekranına götür.
+if (!is_file(KOK . '/.env') && is_file(KOK . '/kurulum-anahtari.txt')) {
+    header('Location: ' . rtrim(str_replace('/public', '', dirname($_SERVER['SCRIPT_NAME'])), '/') . '/kur.php', true, 302);
+    exit;
+}
+
 try {
     App\Router::calistir();
 } catch (Throwable $hata) {
