@@ -13,8 +13,8 @@ def mat(name, col=(.8,.8,.8), rough=.6, metal=0, emit=0, tex=None, scale=.2, tin
     if alpha < 1: b.inputs['Alpha'].default_value = alpha
     if emit: b.inputs['Emission Color'].default_value = (*col, 1); b.inputs['Emission Strength'].default_value = emit
     if tex:
-        g = N.new('ShaderNodeNewGeometry'); mp = N.new('ShaderNodeMapping'); mp.inputs['Scale'].default_value = (scale,)*3
-        L.new(g.outputs['Position'], mp.inputs[0])
+        g = N.new('ShaderNodeTexCoord'); mp = N.new('ShaderNodeMapping'); mp.inputs['Scale'].default_value = (scale,)*3
+        L.new(g.outputs['Object'], mp.inputs[0])
         def im(s, nc):
             t = N.new('ShaderNodeTexImage'); t.image = bpy.data.images.load(f'{A}/tex/{tex}_{s}.jpg', check_existing=True); t.projection = 'BOX'; t.projection_blend = .25
             if nc: t.image.colorspace_settings.name = 'Non-Color'
@@ -88,6 +88,8 @@ POSES = {
  'carry': dict(er=(.16,-.05,.64), hr=(.11,-.20,.64), el=(-.16,-.05,.64), hl=(-.11,-.20,.64)),
  'wave': dict(er=(.21,-.02,.86), hr=(.20,-.03,1.02)),
 }
+def _mir(p): return {k[:-1]+('r' if k[-1]=='l' else 'l') if k not in ('hip','ch','nk','hd') and k[-1] in 'lr' else k:(-v[0],v[1],v[2]) for k,v in p.items()}
+POSES['walkB'] = _mir(POSES['walk'])
 def skin(pts, edges, m, col, sub=2):
     ks = list(pts); me = bpy.data.meshes.new('sk'); me.from_pydata([pts[k][0] for k in ks], [(ks.index(a), ks.index(b)) for a,b in edges], [])
     me.materials.append(m); o = bpy.data.objects.new('sk', me); col.objects.link(o)
@@ -133,11 +135,11 @@ def world(hdr, rz=0, strength=1, sat=1.35):
     t = N.new('ShaderNodeTexEnvironment'); t.image = bpy.data.images.load(f'{A}/{hdr}.hdr'); c = N.new('ShaderNodeTexCoord'); m = N.new('ShaderNodeMapping'); m.inputs['Rotation'].default_value = (0,0,rz)
     L.new(c.outputs['Generated'], m.inputs[0]); L.new(m.outputs[0], t.inputs[0]); b = N['Background']; hs=N.new('ShaderNodeHueSaturation'); hs.inputs['Saturation'].default_value=sat; L.new(t.outputs[0],hs.inputs['Color']); L.new(hs.outputs[0], b.inputs[0]); b.inputs[1].default_value = strength
 def sun(rot, e, col=(1,.95,.86), ang=1.2):
-    l = bpy.data.lights.new('s','SUN'); l.energy = e; l.color = col; l.angle = radians(ang); o = bpy.data.objects.new('s', l); o.rotation_euler = [radians(a) for a in rot]; bpy.context.scene.collection.objects.link(o)
+    l = bpy.data.lights.new('s','SUN'); l.energy = e; l.color = col; l.angle = radians(ang); o = bpy.data.objects.new('s', l); o.rotation_euler = [radians(a) for a in rot]; bpy.context.scene.collection.objects.link(o); return o
 def lamp(loc, e, col=(1,.6,.25), size=.5):
     l = bpy.data.lights.new('p','POINT'); l.energy = e; l.color = col; l.shadow_soft_size = size; o = bpy.data.objects.new('p', l); o.location = loc; bpy.context.scene.collection.objects.link(o)
 def render(out, pct, spp, expo=0, look='AgX - Medium High Contrast'):
     s = bpy.context.scene; r = s.render; r.engine = 'CYCLES'; r.resolution_x, r.resolution_y = 1080, 1920; r.resolution_percentage = pct
-    s.cycles.samples = spp; s.cycles.use_denoising = True; s.cycles.denoiser = 'OPENIMAGEDENOISE'; s.cycles.adaptive_threshold = .03; s.cycles.max_bounces = 6; s.cycles.transparent_max_bounces = 8; s.cycles.sample_clamp_indirect = 4; s.cycles.caustics_reflective = s.cycles.caustics_refractive = False
+    s.cycles.samples = spp; s.cycles.use_denoising = True; s.cycles.denoiser = 'OPENIMAGEDENOISE'; s.cycles.adaptive_threshold = .03; s.cycles.max_bounces = int(os.environ.get('BNC',6)); s.cycles.transparent_max_bounces = 8; s.cycles.sample_clamp_indirect = 4; s.cycles.caustics_reflective = s.cycles.caustics_refractive = False
     s.view_settings.view_transform = 'AgX'; s.view_settings.look = look; s.view_settings.exposure = expo
     r.image_settings.file_format = 'PNG'; r.filepath = out; bpy.ops.render.render(write_still=True)

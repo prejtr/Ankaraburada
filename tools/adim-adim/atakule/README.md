@@ -12,3 +12,8 @@ Blender (bpy, Cycles) ile kodla kurulan sahneler: `open`, `build`, `rest`, `old`
 - `led.png` (AVM köşesindeki ekran) `assets/` içine kopyalanır.
 - `cap.cjs`: Baloo 2 altyazı ve sarı etiketleri (@fontsource/baloo-2 800 woff2) karelerin üstüne basar.
 - Doku, ağaç ve gökyüzü: Poly Haven (CC0). Kule ve AVM ölçüleri fotoğraflardan göz kararıdır.
+
+## Animasyon
+1. `tts.py` ile ses + hizalama; `words.json` = [kelime, başlangıç, bitiş] (onaylanan ses: A, 53,5 sn).
+2. `FAST=1 BNC=3 bl/bin/python anim.py SAHNE pct spp fps DİZİN` — sahneler: open build old terr rest empt demo elev final (kalınan kareden sürer; aynı anda en fazla 2 süreç, bellek).
+3. `node words.cjs words.json WP` altyazı PNG'leri, `mix.sh` ses miksi, `assemble.py` birleştirme (SES, WP, WORDS ortam değişkenleri).

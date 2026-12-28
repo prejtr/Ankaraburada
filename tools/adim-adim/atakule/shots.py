@@ -7,6 +7,7 @@ def trees(which=('jacaranda_tree','island_tree_02')):
         c=load(n); a,b=bounds(c); print(n,a,b); out.append((c,h/(b.z-a.z)))
     return out
 C=(0,6)
+HOOK=lambda *a:None
 def city_flat(f):
     import city; city.FLAT=f
 def base(m, T, lit=0, seed=1, rmin=44, keep=None, n=420, flat=None):
@@ -76,7 +77,7 @@ def cafe(m, c, z):
     lathe([(8.02,.29),(8.2,.29),(8.2,.34),(8.02,.34)],mat('goldr',(1,.62,.12),.25,.9),c=(c[0],c[1],z),n=120); lathe([(4.1,.29),(4.3,.29),(4.3,.34),(4.1,.34)],mat('goldr'),c=(c[0],c[1],z),n=120)
     N=11
     for i in range(N):
-        a=2*pi*i/N-pi/2+pi/N; r=6.75; x,y=c[0]+r*cos(a),c[1]+r*sin(a); t=a+pi/2
+        HOOK('table',i); a=2*pi*i/N-pi/2+pi/N; r=6.75; x,y=c[0]+r*cos(a),c[1]+r*sin(a); t=a+pi/2
         lathe([(0,1.32),(.62,1.32),(.62,1.24),(0,1.24)],cl,n=28,c=(x,y,z)); lathe([(.62,1.27),(.66,.95)],cl,n=28,c=(x,y,z)); lathe([(.08,.28),(.08,1.25)],m['dark'],n=10,c=(x,y,z)); lathe([(0,.3),(.35,.3)],m['dark'],n=20,c=(x,y,z+.02))
         for s in (-1,1):
             px,py=x+s*1.12*cos(t),y+s*1.12*sin(t); fa=t+(-pi/2 if s<0 else pi/2)+pi  # masaya bak
@@ -89,6 +90,7 @@ def cafe(m, c, z):
             if (i*2+(s>0))%7!=3: person((px,py,z+.0),1.85,rz,'sit',R.choice(SH),R.choice([(.1,.12,.2),(.2,.15,.1),(.3,.3,.32)]),R.choice([(.05,.03,.02),(.25,.12,.05),(.5,.33,.15),(.35,.34,.33)]),long=R.random()<.45)
         lathe([(0,.0),(.05,.0),(.05,.22),(0,.22)],lampm,n=12,c=(x,y,z+1.35)); 
         lathe([(.03,.42),(.3,.12),(.33,.12)],mat('shade',(.85,.42,.08),.4,.6),n=24,c=(x,y,z+3.0)); tubes([[(x,y,z+3.4),(x,y,z+4.3 if i not in () else z+4)]],.02,m['dark']); lathe([(0,0),(.12,0),(.12,.12),(0,.12)],lampm,n=12,c=(x,y,z+3.05)); lamp((x,y,z+2.85),16,(1,.7,.4),.15)
+    HOOK('core',0)
     # sabit çekirdek: asansör + tezgah
     lathe([(4.0,.0),(4.0,.27),(0,.27)],mat('cflo',(.68,.62,.54),.4),c=(c[0],c[1],z)); lathe([(2.1,.27),(2.1,4.9)],mat('core',(.75,.70,.62),.5),n=12,smooth=False,c=(c[0],c[1],z))
     for q in (-1,1): 
