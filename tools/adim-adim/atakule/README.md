@@ -10,5 +10,5 @@ Blender (bpy, Cycles) ile kodla kurulan sahneler: `open`, `build`, `rest`, `old`
     ASSETS=$PWD/assets bl/bin/python shots.py final final.png 100 48   # sahne, çıktı, ölçek %, örnek
 
 - `led.png` (AVM köşesindeki ekran) `assets/` içine kopyalanır.
-- `cap.cjs`: Baloo 2 altyazı ve sarı etiketleri karelerin üstüne basar.
+- `cap.cjs`: Baloo 2 altyazı ve sarı etiketleri (@fontsource/baloo-2 800 woff2) karelerin üstüne basar.
 - Doku, ağaç ve gökyüzü: Poly Haven (CC0). Kule ve AVM ölçüleri fotoğraflardan göz kararıdır.

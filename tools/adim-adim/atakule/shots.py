@@ -100,6 +100,14 @@ def shot_rest(T):
     person((X+.1,Y-3.1,54.0),1.85,.9,'carry',(.9,.9,.9),(.05,.05,.06)); person((X-3.6,Y-5.0,49.78),1.75,.3,'photo',(.2,.45,.35),(.12,.12,.2)); person((X+2.5,Y-5.55,49.78),1.75,-.4,'point',(.8,.25,.12),(.1,.12,.25),long=True); person((X+3.6,Y-4.9,49.78),1.75,.2,'stand',(.85,.65,.2),(.2,.2,.22))
     lamp((X,Y-4.5,59),260,(1,.82,.6),1.2)
     camera((X+5,Y-31,72),(X,Y+1,50.5),33); return .1
+def shot_open(T):
+    import city
+    m=M(); terrain(m,flat=9); V=variants(m); city.FLAT=9; scatter_city(V,T,6,rmin=46,n=430,y0=45)
+    big=[apartment(m,10,9,12,(.62,.42,.24),False,31),apartment(m,9,9,15,(.50,.20,.12),False,32),apartment(m,10,9,10,(.30,.42,.45),False,33)]
+    inst(big[0],(8.5,30,-11)); inst(big[1],(20,27,-13)); inst(big[2],(-2.5,42,-14))
+    person((-3.6,2.0,hill(-3.6,2.0)+.05),5.2,2.1,'shade',(.80,.16,.08),(.08,.12,.25))
+    s=T[1][1]; inst(T[1][0],(-12.5,6,hill(-12.5,6)-.2),1,s*1.5)
+    camera((-2,-34,10),(3.2,10,6.6),36); return 0
 def car(m,col,taxi=False):
     c=newcol('car'); b=mat('car%s'%(col,),col,.25,.1); W=mat('tyre',(.02,.02,.02),.8); hl=mat('hl',(1,.9,.7),.3,emit=5); tl=mat('tl',(.9,.02,.01),.3,emit=2.5)
     box((0,0,.78),(5.0,2.1,.72),b,bevel=.22,col=c); box((-.2,0,1.36),(2.7,1.8,.75),mat('cg',(.03,.05,.07),.08),bevel=.28,col=c); box((-.2,0,1.72),(2.0,1.6,.12),b,bevel=.05,col=c)
