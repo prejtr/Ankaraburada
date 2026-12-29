@@ -21,7 +21,7 @@ for f in range(F):
         e=min(WR[i+1][1] if i+1<len(WR) else b+.6,b+.45)
         if a<=t<e: x=min(1,(t-a+.5/fps)/.12); put(im,f'w{i}',W/2,1400*k,.78+.22*x+.06*math.sin(x*math.pi)); break
     if lab:
-        n=lab; g=n[0] if n[1:].isdigit() else n; st.setdefault(g,t); s=min(1,.4+(t-st[g])/.2*.6)
+        n=lab; pos=[.5,.52] if n=='santim' else pos; g=n[0] if n[1:].isdigit() else n; st.setdefault(g,t); s=min(1,.4+(t-st[g])/.2*.6)
         x,y=(.5,.158) if pos=='top' else pos; put(im,n,min(max(x*W,290*k),W-290*k),max(y*H,300*k),s)
     ff.stdin.write(im.tobytes())
 ff.stdin.close(); ff.wait(); print('eksik kare',miss)

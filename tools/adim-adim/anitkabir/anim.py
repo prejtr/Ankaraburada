@@ -127,7 +127,7 @@ def W_yol(T):
     front=lambda t: X0-30+300*sm(t,14.6,20.7)**1.25
     def upd(t):
         f=front(t); w=np.clip((f-S.c[:,0])/9-gec,0,1); S.koy(w*w*(3-2*w),dz=.5)
-        k=cl((f-3-RX[0])/262); toprak.scale.x=max(.001,1-k); toprak.location.x=RX[1]*(1-toprak.scale.x); toprak.hide_render=k>.99
+        k=cl((f-9.5-RX[0])/262); toprak.scale.x=max(.001,1-k); toprak.location.x=RX[1]*(1-toprak.scale.x); toprak.hide_render=k>.99
         for o in ken: k=cl((f-RX[0])/262); o.scale.x=max(k,.001); o.location.x=RX[0]*(1-o.scale.x)
         for o in G['jun']:
             if 'q' not in o: o['q']=o.scale.x
@@ -135,7 +135,7 @@ def W_yol(T):
         for L in (G['lion'],):
             for o in L: t0=21.35+(o.location.x-X0)*.0105; k=lin(t,t0,t0+.45); o.hide_render=k<=0; o.location.z=.6+7*(1-k*k)
         for o,x in G['ped']: t0=20.9+(x-X0)*.0105; zbuy(o,0,back(t,t0,t0+.4))
-        for y in Y: y.at(t-14.8,on=f-6>y.p[0]+y.v*(t-14.8)); 
+        for y in Y: y.at(t-14.8,on=f-13>y.p[0]+y.v*(t-14.8)); 
         u=sm(t,14.8,23.95); setcam(cam,mixv((X0-4,RY-1.0,4.2),(X0+4,RY-1.6,6.4),u),mixv((X0+50,RY+.4,4.0),(X0+62,RY+.4,4.6),u))
         return ('m%d'%round(262*sm(t,17.9,19.6)) if 17.95<t<21.2 else None),'top'
     return upd
@@ -150,7 +150,7 @@ def W_derz(T):
     def upd(t):
         u=sm(t,27.0,29.2); g=(1+(.07/np.minimum(boy[:,0],boy[:,1]))*(1-u))[:,None]; S.koy(np.ones(len(S.c),'f4'),gen=np.round(g,4))
         for y in Y: y.at(t-23.95)
-        a=sm(t,26.3,28.4); setcam(cam,mixv((X-5.0,RY-.4,2.0),(X-5.6,RY-.2,1.75),a),mixv((X+6,RY+.3,1.55),(X-1.9,RY+.1,.1),a)); return ('santim' if 28.4<t<30.8 else None),'top'
+        a=sm(t,26.3,28.4); setcam(cam,mixv((X-5.0,RY-.4,2.0),(X-5.6,RY-.2,1.75),a),mixv((X+6,RY+.3,1.55),(X-1.9,RY+.1,.1),a)); return ('santim' if 28.4<t<30.8 else None),[.5,.52]
     return upd
 
 def ayir(m,T,rd=False,scn=520,lit=0):
