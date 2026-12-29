@@ -30,10 +30,10 @@ class Walker:
     def at(s,t,rng=34):
         x=(s.x+s.v*t+rng)%(2*rng)-rng; k=int(t*7+s.i*1.3)%4; s.e.instance_collection=s.c[[0,1,2,1][k]]; s.e.location=(x,s.y,s.z+(.07 if k%2 else 0)); s.e.rotation_euler[2]=pi/2 if s.v>0 else -pi/2; s.e.hide_render=not s.on
 def puffs(n,pos,seed=1):
-    M1=mat('dust',(.74,.66,.55),.95); R=random.Random(seed); L=[]
+    M1=mat('dust',(.50,.39,.28),1,alpha=.5); R=random.Random(seed); L=[]
     for i in range(n):
         c=newcol('pf'); 
-        for k in range(4): ball((R.uniform(-.7,.7),R.uniform(-.5,.5),R.uniform(-.2,.6)),R.uniform(.5,.9),M1,c)
+        for k in range(9): ball((R.uniform(-1.1,1.1),R.uniform(-.7,.7),R.uniform(-.3,.7)),R.uniform(.22,.62),M1,c)
         p=pos(R,i); L.append((inst(c,p,R.random()*6),p,R.uniform(1.4,2.9),R.random()*.5,R.uniform(1,3.2)))
     return L
 def puff_at(L,t,t0,dur=1.5):
@@ -60,7 +60,7 @@ def W_open(T):
     B=[(inst(c,p),p,t) for c,p,t in B]; s=T[1][1]; inst(T[1][0],(-14.5,6,hill(-14.5,6)-.2),1,s*1.5)
     kw=dict(shirt=(.80,.16,.08),pants=(.08,.12,.25)); P={}
     for p in ('walk','stand','walkB','shade'): e=person((0,0,-500),5.2,0,p,**kw); P[p]=e.instance_collection; last=e
-    me=last; D=puffs(26,lambda R,i:(B[i%4][1][0]+R.uniform(-6,6),B[i%4][1][1]-7,hill(B[i%4][1][0],B[i%4][1][1]-7)+1),2)
+    me=last; D=puffs(44,lambda R,i:(B[i%4][1][0]+R.uniform(-6,6),B[i%4][1][1]-7,hill(B[i%4][1][0],B[i%4][1][1]-7)+1),2)
     cam=camera((0,0,0),(0,1,0),36); world('kloofendal_48d_partly_cloudy_puresky',radians(200),1.0); sun((50,0,-28),4.2)
     def upd(t):
         for e,p,t0 in B: k=back(t,t0,t0+.9,.9); mv_z=-42*(1-k); e.location=(p[0],p[1],p[2]+mv_z); e.hide_render=t<t0
@@ -141,11 +141,19 @@ def W_big(T):
     marks=[]; shots.HOOK=lambda k,i: marks.append((k,i,set(o.name for o in SC().collection.objects)))
     b0=set(o.name for o in SC().collection.objects); cafe(m,CF,53.72); shots.HOOK=lambda *a:None
     seq=marks+[('end',0,set(o.name for o in SC().collection.objects))]; ring=[o for o in SC().collection.objects if o.name in seq[0][2]-b0]
+    n0=set(o.name for o in SC().collection.objects)
+    for i in range(22):
+        if i%2: continue
+        a0,a1=2*pi*i/22,2*pi*(i+1)/22; P=[(X+q*cos(a0+(a1-a0)*k/6),Y+q*sin(a0+(a1-a0)*k/6),54.012) for q in (4.32,8.0) for k in range(7)]; mesh('dl',P,[(k+7,k+8,k+1,k) for k in range(6)],mat('ringd',(.26,.115,.045),.35))
+    ring+=[o for o in SC().collection.objects if o.name not in n0]
     RI=wrap(ring,(X,Y,53.72),'RI'); TB=[]; CO=None
     for (k,i,s0),(_,_,s1) in zip(seq,seq[1:]):
         L=[o for o in SC().collection.objects if o.name in s1-s0]
         if k=='table': a=2*pi*i/11-pi/2+pi/11; e=wrap(L,(X+6.75*cos(a),Y+6.75*sin(a),53.72),'TB'); TB.append(e)
         else: CO=wrap(L,(X,Y,53.72),'CO')
+    GD=mat('goldcloth',(1,.62,.06),.45)
+    for c in TB[0].children:
+        if c.type=='MESH' and c.data.materials and c.data.materials[0].name.startswith('cloth'): c.data.materials[0]=GD
     for e in TB: e.parent=RI; e.matrix_parent_inverse=Matrix.Translation((-X,-Y,-53.72))
     ppl=[[c for c in e.children if c.instance_collection and c.instance_collection.name.startswith('person')] for e in TB]; pz={c.name:c.location.z for L in ppl for c in L}
     WA=person((X+.1,Y-3.1,54.0),1.85,.9,'carry',(.9,.9,.9),(.05,.05,.06)); lamp((X,Y-4.5,59),260,(1,.82,.6),1.2); 
@@ -167,7 +175,7 @@ def W_big(T):
             z=hill(x,y); g=mat(f'rv{i}',col,.12); box((x,y,z+h/2),(w,12,h),g,bevel=.6); tubes([[(x-w/2,y-6.05,z+k*2.2),(x+w/2,y-6.05,z+k*2.2)] for k in range(1,int(h/2.2)+1)]+[[(x+k*2-w/2,y-6.05,z),(x+k*2-w/2,y-6.05,z+h)] for k in range(1,int(w/2))],.09,m['white']); box((x,y-6.3,z+h-3),(w*.6,.4,3.4),mat(f'rs{i}',[(1,.8,.2),(1,.95,.9),(1,.5,.15)][i],.4,emit=2.5))
         RV.append(grp(f,(x,y,hill(x,y))))
     W=[Walker(x,y,v,i) for i,(x,y,v) in enumerate([(-12,16.2,2),(-5,16,-2.2),(1,15.6,2.4),(8,15.3,-2),(14,15.8,1.9),(-18,15.4,2.3),(-9,1.2,2.2),(6,1.1,-2.1),(20,1.3,2),(-24,1.2,-2.3)])]; CA=Cars(m)
-    per=lambda R,i:(R.uniform(-31,31),20.5 if i%3 else 34,.5) ; D1=puffs(46,per,3); D2=puffs(30,lambda R,i:(R.uniform(-30,30),18.5+abs(R.uniform(-1,1))*8,.5),4)
+    per=lambda R,i:(R.uniform(-31,31),20.5 if i%3 else 34,.5) ; D1=puffs(80,per,3); D2=puffs(55,lambda R,i:(R.uniform(-30,30),18.5+abs(R.uniform(-1,1))*8,.5),4)
     cam=camera((0,0,0),(0,1,0),36); world('kloofendal_48d_partly_cloudy_puresky',radians(200),1.0); SU=sun((48,0,-34),4.2)
     allg=dict(SK=SK,OM=OM,NM=NM,FC=FC,LO=LO,BO=BO,DO=DO,RI=RI,CO=CO)
     def show(**k):
@@ -188,13 +196,13 @@ def W_big(T):
         elif shot=='terr':
             show(OM=1,LO=1,TP=1); mv(LO,dz=26*(1-back(t,20.0,21.0,.5)))
             for i,e in enumerate(TP): e.location=tz[i]; scl(e,1.75*back(t,21.35+i*.13,21.75+i*.13,2))
-            u=sm(t,19.85,23.2); setcam(cam,(X-9+7*u,Y-34,62-2*u),(X,Y,48.6),35)
+            u=sm(t,20.6,23.0); setcam(cam,mixv((X-22,Y-74,74),(X-2,Y-34,60),u),mixv((X-5,Y-10,34),(X,Y,48.6),u),35)
         elif shot=='rest':
             show(OM=1,LO=1,BO=1,DO=1,RI=1,CO=1,WA=1,TP=1); 
             for i,e in enumerate(TP): e.scale=(1.75,)*3; e.location=tz[i]
             mv(BO,dz=24*(1-back(t,23.3,24.2,.5))); scl(RI,back(t,24.2,24.8,1.2)); scl(CO,back(t,24.35,24.9,1.2)); scl(WA,1.85*back(t,24.9,25.3,1.5)); scl(DO,back(t,25.75,26.5,.9))
             for i,e in enumerate(TB): scl(e,back(t,24.75+i*.085,25.15+i*.085,1.7))
-            a=2*pi*.62*(lambda x:x*x/(.9) if x<.45 else x-.225)(cl((t-30.0)/4.0)*1.0)/.775; RI.rotation_euler[2]=a
+            a=2*pi*(lambda x:x*x/(.9) if x<.45 else x-.225)(cl((t-30.0)/4.0)*1.0)/.775; RI.rotation_euler[2]=a
             for j,L in enumerate(ppl):
                 for q,c in enumerate(L): h=max(0,sin((t*2.6+j*.37+q*.5)*pi)) if 26.9<t<29.6 else 0; c.location.z=pz[c.name]+.38*h
             u=sm(t,23.2,26.6); w=sm(t,26.6,33.9); setcam(cam,mixv(mixv((X-2,Y-34,60),(X+5,Y-31,72),u),(X-4,Y-29,71),w),mixv((X,Y,48.6),(X,Y+1,50.5+.6*w),u),35-2*u)
@@ -212,10 +220,10 @@ def W_big(T):
             u=sm(t,38.2,42.75); setcam(cam,mixv((-6,-66,34),(-9,-86,45),u),mixv((-3,34,21),(2.5,30,23),u),36)
         elif shot=='elev':
             show(NM=1,FC=1,CB=1,TP=1); 
-            for i,e in enumerate(TP): e.scale=(1.75,)*3; e.location=tz[i]+Vector((0,0,.12*max(0,sin((t*1.7+i*.4)*pi)) if t>45.5 else 0))
-            z=13.6+25.5*sm(t,42.9,45.6); 
+            for i,e in enumerate(TP): e.scale=(1.75,)*3; e.location=tz[i]+Vector((0,0,.12*max(0,sin((t*1.7+i*.4)*pi)) if t>46 else 0))
+            z=13.6+25.5*sm(t,42.8,46.4); 
             for q,e in enumerate(CB): zz=z if q==0 else max(13.6,z-4.5+0*t); f=(zz/43.5); e.location=(0,-(8-2*min(1,f))/2*(1-.312)+3.05-.1,zz)
-            u=sm(t,44.6,46.3); w=sm(t,46.0,48.7); setcam(cam,mixv((X-9,Y-27,z+5),(X-8+5*w,Y-20,53.2),u),mixv((X,Y,z+1.2),(X,Y-3,50.9),u),35)
+            u=sm(t,45.7,46.9); w=sm(t,46.6,48.7); setcam(cam,mixv((X-9,Y-27,z+5),(X-8+5*w,Y-20,53.2),u),mixv((X,Y,z+1.2),(X,Y-3,50.9),u),35)
         return lab,pos
     return upd
 def W_final(T):
@@ -231,7 +239,7 @@ def W_final(T):
     walkers([(-7,1.2,'photo',2.9),(-9.5,1.3,'point',3.3)]); W=[Walker(x,y,v,i+2) for i,(x,y,v) in enumerate([(3,1.2,2),(9,1.4,2.2),(20,1.1,-2),(-19,1.3,2.1),(-3,15.5,1.8),(4,15.9,-2),(12,15.4,-1.8),(-14,15.8,2.1)])]; CA=Cars(m)
     cam=camera((0,0,0),(0,1,0),35); world('belfast_sunset_puresky',radians(200),.42,1.5); sun((72,0,-52),3.4,(1,.55,.24),2)
     def upd(t):
-        CA.at(t); [w.at(t) for w in W]; u=sm(t,48.2,54.5); setcam(cam,mixv((X-16,Y-62,58),(-9,-88,47),u),mixv((X-1,Y,42),(2.5,30,22),u),35); return None,None
+        CA.at(t); [w.at(t) for w in W]; u=sm(t,48.2,51.6); w=sm(t,51.0,56.6); setcam(cam,mixv(mixv((X-16,Y-62,58),(-7,-66,40),u),(-4.5,-49,32.5),w),mixv(mixv((X-1,Y,42),(3,30,25),u),(3,30,24.3),w),31); return None,None
     return upd
 def fast():
     s=SC(); s.cycles.denoising_quality='FAST'; s.cycles.denoising_prefilter='FAST'; s.cycles.denoising_input_passes='RGB_ALBEDO'
