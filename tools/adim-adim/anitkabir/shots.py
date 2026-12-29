@@ -28,7 +28,7 @@ def k_frig():
         y=30+380*R.random()**1.2; x=(R.random()*2-1)*(50+y*.5)
         if math.hypot(x,y)<92 or any(abs(x-a)<12 and abs(y-b)<12 for a,b in P) or len(P)>230: continue
         P.append((x,y)); inst(V[R.choice([0,1,2,6])],(x,y,h(x,y)-.4),R.choice([0,pi/2]),1)
-    W=m['wood']; so=m['soil']; box((0,.25,-.66),(19,1.7,1.0),so); box((0,.25,-6.35),(19,1.7,1.1),so); [box((s*8.5,.25,-3.4),(1.8,1.7,7),so) for s in (-1,1)]; x0,x1,z0,z1,D=-7.4,7.4,-5.6,-1.2,7
+    W=m['wood']; so=m['soil']; box((0,.25,-.72),(17.6,1.7,.8),W); box((0,.25,-6.2),(17.6,1.7,.8),W); [box((s*8.05,.22,-3.46),(1.0,1.6,4.7),W) for s in (-1,1)]; x0,x1,z0,z1,D=-7.4,7.4,-5.6,-1.2,7
     box((0,D/2,z0-.1),(14.8,D,.3),W); box((0,D,(z0+z1)/2),(14.8,.3,z1-z0),W); [box((s*7.4,D/2,(z0+z1)/2),(.35,D,z1-z0),W) for s in (-1,1)]
     for i in range(12): box((-7+i*14/11,D/2,z1+.15),(1.1,D+.6,.42),W)
     for i in range(1,6): tubes([[(x0,D-.25,z0+i*.75),(x1,D-.25,z0+i*.75)]],.05,mat('drz',(.05,.03,.02),.9))
