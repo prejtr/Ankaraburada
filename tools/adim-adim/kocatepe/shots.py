@@ -21,10 +21,10 @@ def sehir(m,T,x=520,y0=-260,y1=1100,seed=1,yol=lambda x,y:False):
             if R.random()<.55: t,s=R.choice(T); inst(t,(a+10.5,b+4,khill(a+10.5,b+4)-.2),R.random()*6,s*1.1)
         X+=st+(8 if int(X/21)%3==0 else 0)
     print('BİNA',n)
-def kur(yol=lambda a,b:False,ortu=True):
-    m=KM(); T=trees(); city.hill=khill; terrain(m,-640,640,1300,cut=-330); cami(m); sehir(m,T,yol=yol); return m
+def kur(yol=lambda a,b:False,ortu=True,y1=1100):
+    m=KM(); T=trees(); city.hill=khill; terrain(m,-640,640,1300,cut=-330); cami(m); sehir(m,T,yol=yol,y1=y1); return m
 def k_dis():
-    kur(lambda a,b: b<-60 and 0<a<260); R=random.Random(2); crowd([(R.uniform(38,98),R.uniform(-26,54),.08) for _ in range(34)],2.0); crowd([(R.uniform(-30,60),R.uniform(PY[0]+2,YA-5),.02) for _ in range(14)],2.0,3)
+    kur(lambda a,b: b<-60 and -40<a<260,y1=330); R=random.Random(2); crowd([(R.uniform(38,98),R.uniform(-26,54),.08) for _ in range(34)],2.0); crowd([(R.uniform(-30,60),R.uniform(PY[0]+2,YA-5),.02) for _ in range(14)],2.0,3)
     camera((103,-104,12),(4,-6,31),24); world(KL,radians(120),.9); sun((50,0,40),4.2)
 def k_hava():
     kur(lambda a,b: a>95 and b<-70); R=random.Random(2); crowd([(R.uniform(38,98),R.uniform(-26,54),.08) for _ in range(46)],2.0); crowd([(R.uniform(-30,60),R.uniform(PY[0]+2,YA-5),.02) for _ in range(14)],2.0,3)
