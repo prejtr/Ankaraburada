@@ -26,6 +26,9 @@ def kur(yol=lambda a,b:False,ortu=True,y1=1100):
 def k_dis():
     kur(lambda a,b: b<-60 and -40<a<260,y1=330); R=random.Random(2); crowd([(R.uniform(38,98),R.uniform(-26,54),.08) for _ in range(34)],2.0); crowd([(R.uniform(-30,60),R.uniform(PY[0]+2,YA-5),.02) for _ in range(14)],2.0,3)
     camera((103,-104,12),(4,-6,31),24); world(KL,radians(120),.9); sun((50,0,40),4.2)
+def k_sokak():
+    kur(lambda a,b: b<-60 and -60<a<260,y1=330); R=random.Random(2); crowd([(R.uniform(-30,70),R.uniform(PY[0]+2,YA-3),.02) for _ in range(16)],1.95,3); crowd([(R.uniform(38,98),R.uniform(-26,54),.08) for _ in range(20)],2.0)
+    camera((62,YA-31.5,4.6),(6,-28,24),24); world(KL,radians(120),.9); sun((50,0,40),4.2)
 def k_hava():
     kur(lambda a,b: a>95 and b<-70); R=random.Random(2); crowd([(R.uniform(38,98),R.uniform(-26,54),.08) for _ in range(46)],2.0); crowd([(R.uniform(-30,60),R.uniform(PY[0]+2,YA-5),.02) for _ in range(14)],2.0,3)
     camera((122,-154,80),(8,-15,24),30); world(KL,radians(120),.9); sun((50,0,40),4.2)

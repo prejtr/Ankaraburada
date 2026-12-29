@@ -2,6 +2,7 @@
 import sys; sys.path.insert(0,__import__('os').path.dirname(__import__('os').path.abspath(__file__)))
 import city
 from city import *
+from araba import filo
 R0=12.9; ZD=30.2; HW=30.5; HH=19.5   # ana kubbe yarıçapı, kasnak tabanı, harim yarım genişlik, duvar
 def KM():
     m=M(); m.update(tas=mat('tas',(.8,.78,.73),.7,tex='concrete_wall_004',scale=.1,tint=(2.95,2.82,2.55),bump=.2),beyaz=mat('beyaz',(.70,.68,.64),.6),kursun=mat('kursun',(.085,.125,.18),.62,.1),derz2=mat('derz2',(.045,.07,.105),.7),kulah=mat('kulah',(.045,.05,.06),.5,.2),mer=mat('mer',(.80,.79,.77),.5,tex='concrete_wall_004',scale=.05,tint=(2.9,2.86,2.78),bump=.15),dos2=mat('dos2',(.17,.165,.14),.85,tex='concrete_wall_004',scale=.05,tint=(.80,.78,.66),bump=.2),kapi=mat('kapi',(.02,.16,.10),.5),ortu=mat('ortu',(.40,.34,.25),.9),cam=mat('kcam',(.035,.055,.08),.12),alt=mat('alt',(1,.62,.16),.28,.85),
@@ -156,9 +157,9 @@ def platform(m,on=True):
     # çevre yolu, kaldırım, park etmiş arabalar (meydan yerle bir)
     for (a,b,w,d) in ((cx,y0-9,x1-x0+36,9),(cx,y1+9,x1-x0+36,9),(x0-9,cy,9,y1-y0+27),(x1+9,cy,9,y1-y0+27)): box((a,b,-.42),(w,d,.12),m['asf'])
     for (a,b,w,d) in ((cx,y0-2.3,x1-x0+9,4.4),(cx,y1+2.3,x1-x0+9,4.4),(x0-2.3,cy,4.4,y1-y0),(x1+2.3,cy,4.4,y1-y0)): box((a,b,-.28),(w,d,.24),m['kon'])
-    C=[car(m,c) for c in ((.75,.75,.76),(.55,.04,.03),(.04,.13,.36),(.08,.08,.09))]; R=random.Random(6)
-    for i in range(22): R.random()<.75 and inst(C[i%4],(x0+4+i*6.9,y0-6.2,-.36),0)
-    for i in range(20): R.random()<.75 and inst(C[(i+1)%4],(x1+6.2,y0+4+i*6.9,-.36),pi/2)
-    for i in range(6): inst(C[i%4],(x0+R.uniform(0,150),y0-(10.8 if i%2 else 8.6),-.36),pi if i%2 else 0)
+    C=filo(); R=random.Random(6)
+    for i in range(22): R.random()<.75 and inst(C[(i*5)%8],(x0+4+i*5.7,y0-6.0,-.36),0)
+    for i in range(20): R.random()<.75 and inst(C[(i*3+1)%8],(x1+6.2,y0+4+i*5.7,-.36),pi/2)
+    for i in range(6): inst(C[(i*5)%8],(x0+R.uniform(0,150),y0-(10.8 if i%2 else 8.6),-.36),pi if i%2 else 0)
     mesh('sundurma',[(40,58.5,4.2),(100,58.5,4.2),(100,52,3.4),(40,52,3.4)],[(0,1,2,3)],m['kursun']); [box((42+i*8,s,1.8),(.4,.4,3.6),m['beyaz']) for i in range(8) for s in (53,57.5)]
 def cami(m): harim(m); koseler(m); govde(m); [yarim(m,i) for i in range(4)]; anakubbe(m); o=avlu(m); [minare(m,sx*(HW+1.5),sy*(HW+1.5)) for sx in (-1,1) for sy in (-1,1)]; platform(m); return o
