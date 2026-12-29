@@ -4,13 +4,14 @@ import city
 from city import *
 from araba import filo
 R0=12.9; ZD=30.2; HW=30.5; HH=19.5   # ana kubbe yarıçapı, kasnak tabanı, harim yarım genişlik, duvar
+KAP=False   # kesit için: kütleler kapalı katı üretilir
 def KM():
     m=M(); m.update(tas=mat('tas',(.8,.78,.73),.7,tex='concrete_wall_004',scale=.1,tint=(2.95,2.82,2.55),bump=.2),beyaz=mat('beyaz',(.70,.68,.64),.6),kursun=mat('kursun',(.085,.125,.18),.62,.1),derz2=mat('derz2',(.045,.07,.105),.7),kulah=mat('kulah',(.045,.05,.06),.5,.2),mer=mat('mer',(.80,.79,.77),.5,tex='concrete_wall_004',scale=.05,tint=(2.9,2.86,2.78),bump=.15),dos2=mat('dos2',(.17,.165,.14),.85,tex='concrete_wall_004',scale=.05,tint=(.80,.78,.66),bump=.2),kapi=mat('kapi',(.02,.16,.10),.5),ortu=mat('ortu',(.40,.34,.25),.9),cam=mat('kcam',(.035,.055,.08),.12),alt=mat('alt',(1,.62,.16),.28,.85),
       dos=mat('dos',(.56,.54,.50),.7,tex='concrete_wall_004',scale=.06,tint=(2.5,2.4,2.2),bump=.2),kon=mat('kon',(.42,.40,.37),.85),asf=mat('asf',(.06,.06,.065),.9),hali=mat('hali',(.36,.05,.04),.95),mavi=mat('mavi',(.08,.20,.38),.45),trv=mat('trv',(.66,.57,.44),.6)); m['grass']=mat('zeminm',(.09,.105,.06),.95,tex='concrete_wall_004',scale=.03,tint=(.42,.50,.27),bump=.2); return m
 def kubbe(c,r,m,h=None,a0=0,a1=2*pi,n=72,alem=True,dilim=True,col=None):
     """kurşun kaplı kubbe; h: yükseklik (basıklık)"""
     h=h or r*.92; pr=[(r*1.04,0),(r*1.04,.18),(r,.22)]+[(r*cos(t*pi/2/14),.22+h*sin(t*pi/2/14)) for t in range(1,15)]; pr[-1]=(0,.22+h)
-    o=[lathe(pr,m['kursun'],n=n,a0=a0,a1=a1,c=c,sharp=60,col=col)]
+    o=[lathe([(0,0)]+pr,m['kursun'],n=n,c=c,sharp=60,col=col) if KAP else lathe(pr,m['kursun'],n=n,a0=a0,a1=a1,c=c,sharp=60,col=col)]
     if dilim: k=max(16,int(r*3.4)); k=round(k*(a1-a0)/(2*pi)); o.append(tubes([[(c[0]+(r+.03)*cos(t*pi/2/14)*cos(a),c[1]+(r+.03)*cos(t*pi/2/14)*sin(a),c[2]+.24+h*sin(t*pi/2/14)) for t in range(0,14)] for a in [a0+(a1-a0)*(i+.5)/k for i in range(k)]],max(.04,r*.007),m['derz2'],col=col,res=1))
     if alem: z=c[2]+h+.2; s=max(.45,r*.085); o.append(lathe([(0,0),(s*.55,.1*s),(s*.2,.5*s),(s*.62,1.1*s),(s*.15,1.7*s),(s*.42,2.2*s),(s*.1,2.7*s),(s*.07,3.9*s),(0,4*s)],m['alt'],n=16,c=(c[0],c[1],z),col=col))
     return o
@@ -23,7 +24,7 @@ def kemerpen(P,w,h,yon,m,t=.22,cer=True,col=None):
         q=[(P[0]+ux*a+yon[0]*.06,P[1]+uy*a+yon[1]*.06,P[2]+b) for a,b in K[1:]+[K[0]]]; tubes([q+[q[0]]],w*.055+.03,m['beyaz'],col=col,res=1)
 def kasnak(c,r,z0,z1,n,m,w,a0=0,a1=2*pi,pay=True,col=None):
     """pencereli kubbe kasnağı + payandalar"""
-    lathe([(0,z0),(r,z0),(r,z1-.35),(r+.35,z1-.3),(r+.35,z1),(0,z1)],m['tas'],n=96,a0=a0,a1=a1,c=(c[0],c[1],0),col=col)
+    lathe([(0,z0),(r,z0),(r,z1-.35),(r+.35,z1-.3),(r+.35,z1),(0,z1)],m['tas'],n=96,a0=0 if KAP else a0,a1=2*pi if KAP else a1,c=(c[0],c[1],0),col=col)
     for i in range(n):
         a=a0+(a1-a0)*(i+.5)/n; d=(cos(a),sin(a)); kemerpen((c[0]+d[0]*r,c[1]+d[1]*r,z0+(z1-z0)*.16),w,(z1-z0)*.66,d,m,col=col)
         if pay: b=a0+(a1-a0)*i/n; e=(cos(b),sin(b)); box((c[0]+e[0]*(r+.25),c[1]+e[1]*(r+.25),(z0+z1)/2-.1),(1.1,w*.42,(z1-z0)-.5),m['tas'],rz=b,col=col)
