@@ -2,8 +2,9 @@ import bpy, bmesh, math, random, os
 from math import sin, cos, pi, radians
 from mathutils import Vector, Matrix
 A = os.environ['ASSETS']
-MATS = {}
+MATS = {}; RES=(1080,1920)
 def reset():
+    MATS.clear()
     bpy.ops.wm.read_factory_settings(use_empty=True); MATS.clear()
 def mat(name, col=(.8,.8,.8), rough=.6, metal=0, emit=0, tex=None, scale=.2, tint=None, bump=1, glass=False, alpha=1):
     if name in MATS: return MATS[name]
@@ -139,7 +140,7 @@ def sun(rot, e, col=(1,.95,.86), ang=1.2):
 def lamp(loc, e, col=(1,.6,.25), size=.5):
     l = bpy.data.lights.new('p','POINT'); l.energy = e; l.color = col; l.shadow_soft_size = size; o = bpy.data.objects.new('p', l); o.location = loc; o.visible_glossy = False; bpy.context.scene.collection.objects.link(o)
 def render(out, pct, spp, expo=0, look='AgX - Medium High Contrast'):
-    s = bpy.context.scene; r = s.render; r.engine = 'CYCLES'; r.resolution_x, r.resolution_y = 1080, 1920; r.resolution_percentage = pct
+    s = bpy.context.scene; r = s.render; r.engine = 'CYCLES'; r.resolution_x, r.resolution_y = RES; r.resolution_percentage = pct
     s.cycles.samples = spp; s.cycles.use_denoising = True; s.cycles.denoiser = 'OPENIMAGEDENOISE'; s.cycles.adaptive_threshold = .03; s.cycles.max_bounces = int(os.environ.get('BNC',6)); s.cycles.transparent_max_bounces = 8; s.cycles.sample_clamp_indirect = 4; s.cycles.caustics_reflective = s.cycles.caustics_refractive = False
     s.view_settings.view_transform = 'AgX'; s.view_settings.look = look; s.view_settings.exposure = expo
     r.image_settings.file_format = 'PNG'; r.filepath = out; bpy.ops.render.render(write_still=True)

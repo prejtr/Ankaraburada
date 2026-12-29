@@ -1,1 +1,2 @@
 city.py ../atakule klasöründen kopyalanır; ASSETS yolunda bayrak.png gerekir (bayrak.cjs üretir). Bina oranları Wikimedia Commons fotoğraflarından ölçüldü; fotoğraflar videoda kullanılmaz.
+İnsanlar: npm ara3d-data 1.4.0 paketindeki MakeHuman verisi (CC0). Paketi açıp MHDATA=<...>/package/assets ver; paketin kendi aracı çalıştırılmaz, mhp.py/humans.py dosyaları doğrudan okur.

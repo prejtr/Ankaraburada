@@ -1,4 +1,6 @@
 from model import *
+import humans
+from humans import crowd, kazi, Human
 def trees():
     out=[]
     for n,h in (('jacaranda_tree',7.5),('island_tree_02',7)): c=load(n); a,b=bounds(c); out.append((c,h/(b.z-a.z)))
@@ -6,15 +8,21 @@ def trees():
 free=lambda x,y: not(-50<x<50 and y<196) and not(-90<x<92 and y<104) and not(-345<x<-60 and 24<y<60)
 def k_mozole():
     m=AM(); T=trees(); city.hill=ahill; terrain(m,-230,230,640,cut=-13); complex_(m,rd=False); V=variants(m); scatter(V,T); wood_(T,330,(-170,170,88,260),ok=free)
-    R=random.Random(3); crowd([(R.uniform(-58,58),R.uniform(4,80)) for _ in range(46)],2.6); crowd([(R.uniform(-19,19),87.4+q*.4,q*8/42) for q in range(3,40,5)],2.6,4,rz=pi)
+    R=random.Random(3); crowd([(R.uniform(-58,58),R.uniform(4,80)) for _ in range(46)],2.1); crowd([(R.uniform(-19,19),87.4+q*.4,q*8/42) for q in range(3,40,5)],2.1,4,('walk','walk','stand'),rz=pi)
     camera((-30,-46,27),(-1,92,14.5),37); world('kloofendal_48d_partly_cloudy_puresky',radians(120),.9); sun((48,0,-38),4.2)
 def k_bina():
     m=AM(); T=trees(); city.hill=ahill; terrain(m,-230,230,640,cut=-13); complex_(m,rd=False); V=variants(m); scatter(V,T,300); wood_(T,330,(-170,170,88,260),ok=free)
-    R=random.Random(3); crowd([(R.uniform(-30,26),R.uniform(62,84)) for _ in range(13)],2.1); crowd([(R.uniform(-21,21),87.4+q*.4,q*8/42) for q in range(3,40,5)],2.1,4,rz=pi)
+    R=random.Random(3); crowd([(R.uniform(-30,26),R.uniform(62,84)) for _ in range(16)],2.0,hi=True); crowd([(R.uniform(-21,21),87.4+q*.4,q*8/42) for q in range(3,40,5)],2.0,4,('walk','walk','stand'),rz=pi)
     camera((37,38,4.6),(1.5,118,16.5),29); world('kloofendal_48d_partly_cloudy_puresky',radians(120),.9); sun((50,0,34),4.2)
+def k_yakin():
+    m=AM(); T=trees(); city.hill=ahill; terrain(m,-420,200,420,cut=-13); complex_(m); V=variants(m); scatter(V,T,150,ymax=400); wood_(T,170,(-335,-75,-8,100),ok=lambda x,y:not 24<y<60)
+    H=humans.halk(hi=True); X=RX[0]+113
+    for i,(dx,dy,p,ph,r) in enumerate([(0,1.7,'walk',.9,0),(1.0,.2,'walk',2.6,.05),(4.2,-2.2,'walk',4.1,0),(5.6,2.6,'walk',.3,-.1),(9.5,-.4,'walk',5.2,.1),(11,.8,'walk',2.2,0),(15,-2.6,'photo',0,.5),(15.6,3.3,'talk',0,-.8),(19,1.0,'walk',1.4,0),(24,-1.6,'walk',3.3,0)]): H[[1,2,4,3,6,8,5,7,0,9][i]].put((X+dx,RY+dy,.16),1.85,-pi/2+r,p,ph)
+    crowd([(X+30+i*7,RY+(i*37%9)-4,.16) for i in range(12)],1.85,6,('walk',),rz=-pi/2,H=H)
+    camera((X-7.5,RY-.3,1.9),(X+8,RY+.35,1.75),30); world('kloofendal_48d_partly_cloudy_puresky',radians(30),.9); sun((50,0,-60),4)
 def k_final():
     m=AM(); T=trees(); city.hill=ahill; terrain(m,-300,300,640,cut=-13); complex_(m); V=variants(m,.35); scatter(V,T); wood_(T,330,(-190,170,88,260),ok=free)
-    R=random.Random(5); crowd([(R.uniform(-58,58),R.uniform(4,80)) for _ in range(50)],2.6)
+    R=random.Random(5); crowd([(R.uniform(-58,58),R.uniform(4,80)) for _ in range(50)],2.1)
     for i in range(8): lamp((-17.8+i*35.6/7,114.2,9),1500,(1,.55,.22),.4)
     for s in (-1,1):
         for y in (12,40,70): lamp((s*63,y,2),350,(1,.55,.22),.4)
@@ -22,7 +30,7 @@ def k_final():
     camera((-50,-86,54),(4,74,10),38); world('belfast_sunset_puresky',radians(200),.45,1.5); sun((70,0,-52),3.2,(1,.58,.28),2)
 def k_yol():
     m=AM(); T=trees(); city.hill=ahill; terrain(m,-420,200,420,cut=-13); complex_(m); V=variants(m); scatter(V,T,200,ymax=400); wood_(T,170,(-335,-75,-8,100),ok=lambda x,y:not 24<y<60)
-    R=random.Random(9); xs=[RX[0]+113+i*7 for i in range(18)]; crowd([(x+R.uniform(-3,3),RY+R.uniform(-5,5),.16) for x in xs],2.3,6,('walk','walkB'),rz=pi/2)
+    R=random.Random(9); xs=[RX[0]+113+i*7 for i in range(18)]; crowd([(x+R.uniform(-3,3),RY+R.uniform(-5,5),.16) for x in xs],1.95,6,('walk',),rz=pi/2,hi=True)
     camera((RX[0]+97,RY-1.6,5.2),(RX[0]+160,RY+.4,5.6),30); world('kloofendal_48d_partly_cloudy_puresky',radians(30),.9); sun((50,0,40),4.2)
 def k_frig():
     m=AM(); T=trees(); h=lambda x,y,flat=None: 7.5*math.exp(-((x/19)**2+((y-6)/19)**2))-14*(1-math.exp(-(max(0,math.hypot(x,y)-50)/60)**2)); city.hill=h
@@ -43,10 +51,9 @@ def k_frig():
         if q!=1: 
             for zz in ((.72,.86) if q==0 else (.42,.52)): rr=(.67 if q==0 else .50); tubes([[(x+(rr*s+.005)*cos(a*pi/20),y+(rr*s+.005)*sin(a*pi/20),z0+.05+zz*s) for a in range(41)]],.03*s,bk)
     for x,y,s,q,mm in ((-5.9,3.2,1.5,0,clay),(-4.2,4.8,1.3,2,cl2),(-3.7,2.3,1.0,1,cl2),(-2.2,4.4,1.7,0,cl2),(-5.6,5.4,1.3,0,cl2),(.0,5.2,1.35,2,clay),(1.4,4.2,1.1,1,clay),(5.9,4.6,1.6,0,cl2),(6.2,2.6,1.0,2,clay)): pot(x,y,s,q,mm)
-    KH=(.55,.45,.28); person((3.3,2.6,z0+.05),2.9,.9,'carry',(.78,.74,.64),KH,helmet=None); pot(2.45,2.1,.0001,1,clay)
-    person((-.6,2.2,z0+.05),2.9,-.9,'point',(.42,.50,.56),(.18,.15,.12))
+    KH=(.55,.45,.28); K=kazi(); K[1].put((3.3,2.4,z0+.05),2.75,.9,'brush'); K[2].put((-.7,2.0,z0+.05),2.8,-.7,'talk')
     lamp((-3,1.2,-2),90,(1,.72,.42),.5); lamp((4,1.2,-2),90,(1,.72,.42),.5)
-    for x,p,r,c in ((-5.6,'point',1.0,(.80,.76,.66)),(-3.2,'stand',-.7,(.35,.28,.2)),(4.4,'carry',-1.0,(.45,.48,.42))): person((x,2.0,h(x,2)),2.9,r,p,c,(.22,.18,.14))
+    for x,p,r,c in ((-5.6,'point',1.0,(.80,.76,.66)),(-3.2,'stand',-.7,(.35,.28,.2)),(4.4,'carry',-1.0,(.45,.48,.42))): K[dict(point=0,stand=3,carry=1)[p]].put((x,2.0,h(x,2)-.03),2.8,r*.7,dict(point='point',stand='stand',carry='clasp')[p])
     for x in (-7.4,-7.0): tubes([[(x,1.5,h(x,1.5)-.1),(x+.25,2.2,h(x,1.5)+2.6)]],.06,W); box((x+.0,1.45,h(x,1.5)+.1),(.55,.12,.7),m['steel'])
     st=[(-7.8,-.0),(7.8,0),(7.8,9),(-7.8,9)]; tubes([[(x,y+.4,h(x,y)-.2),(x,y+.4,h(x,y)+1.4)] for x,y in st],.07,W); tubes([[(x,y+.4,h(x,y)+1.2) for x,y in st[1:]+[st[0]]]],.035,m['white'])
     t,s=T[1]; inst(t,(-27,14,h(-27,14)-.2),1,s*1.2); inst(T[0][0],(29,20,h(29,20)-.2),2,T[0][1]*1.2)
@@ -95,7 +102,7 @@ def k_tas():
     P=[(-5.2,ya-1.5),(-1.75,ya-1.7),(1.75,ya-1.7),(5.2,ya-1.5)]
     for x,y in P: lathe([(.34,0),(.32,.06),(.07,.14),(.055,1.25),(.11,1.33),(0,1.45)],m['gold'],n=20,c=(x,y,0))
     tubes([[(p[0]+(r_[0]-p[0])*t/14,p[1]+(r_[1]-p[1])*t/14,1.2-.42*(1-(2*t/14-1)**2)) for t in range(15)] for p,r_ in zip(P,P[1:])],.05,mat('kord',(.03,.14,.42),.7))
-    crowd([(-3.6,ya-4.6,.0),(-2.3,ya-5.1,.0),(3.1,ya-4.8,.0)],2.3,8,('stand',),rz=pi)
+    crowd([(-3.6,ya-4.6,.0),(-2.3,ya-5.1,.0),(3.1,ya-4.8,.0)],2.05,8,('saygi',),rz=pi,hi=True)
     for s in (-1,1): lamp((s*5,y1-7,14),1000,(1,.80,.56),1.5); lamp((s*5,6,14),900,(1,.80,.56),1.5)
     lamp((0,y1-6,9),420,(1,.86,.68),1.2)
     camera((-3.4,-10.5,6.6),(.2,22,5.6),31); world('kloofendal_48d_partly_cloudy_puresky',radians(100),1.1); sun((58,0,165),4)
