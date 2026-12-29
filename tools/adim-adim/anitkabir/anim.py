@@ -279,6 +279,7 @@ if __name__=='__main__':
     N=list(range(math.ceil(a*fps-1e-6),math.ceil(b*fps-1e-6)))
     if len(sys.argv)>6: N=[round(float(x)*fps) for x in sys.argv[6].split(',')]
     N=[f for f in N if len(sys.argv)>6 or not os.path.exists(f'{out}/{f:05d}.json')]
+    if os.environ.get('PAR'): i,n=map(int,os.environ['PAR'].split('/')); N=[f for f in N if f%n==i]
     if not N: sys.exit()
     reset(); T=trees(); t0=time.time(); upd=globals()['W_'+sh](T); s=SC(); s.render.use_persistent_data=True; print('KUR',sh,round(time.time()-t0,1),flush=True)
     for f in N:
