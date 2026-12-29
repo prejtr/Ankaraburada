@@ -1,0 +1,1 @@
+lib.py city.py mhp.py humans.py: ../anitkabir ile aynı. Kaynak: Hüsrev Tayla'nın KÜRE/TDV maddesi (harim 56,30 m kare, iç yükseklik 44,85 m, 4 minare x 88 m x 3 şerefe, avlu 57x38 m, 26 kubbe, ayak 3,10 m). Ana kubbe çapı kaynakta yok; modelde yaklaşık.
