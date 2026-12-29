@@ -3,7 +3,7 @@ import sys; sys.path.insert(0, __import__('os').path.dirname(__import__('os').pa
 import city
 from city import *
 from mathutils import noise
-RX=(-64.5-262,-64.5); RY=42; MZ=8.0; MY=(101,173); MX=26
+RX=(-64.5-262,-64.5); RY=42; MZ=8.0; MY=(111,168.35); MX=20.82
 def ahill(x,y,flat=None):
     dx=max(0,x-88,-345-x); dy=max(0,y-200,-60-y); d=math.hypot(dx,dy)
     if x<-80 and y>66: d=max(d,min(y-66,max(0,-80-x)))
@@ -32,9 +32,9 @@ def marble(name,c1,c2,scale=.6,rough=.18):
     r=N.new('ShaderNodeValToRGB'); e=r.color_ramp.elements; e[0].position=.47; e[0].color=(*c1,1); e[1].position=.53; e[1].color=(*c1,1); q=e.new(.5); q.color=(*c2,1)
     L.new(g.outputs['Object'],n.inputs['Vector']); L.new(n.outputs[0],r.inputs[0]); L.new(r.outputs[0],N['Principled BSDF'].inputs['Base Color']); return m
 def AM():
-    m=M(); m.update(trav=stone('trav',(3.1,2.42,1.45)),bej=mat('bej',(.8,.74,.62),.7,tex='concrete_wall_004',scale=.09,tint=(3.0,2.62,1.98),bump=.25),lead=mat('lead',(.42,.40,.36),.6),
+    m=M(); m.update(trav=stone('trav',(3.1,2.36,1.36)),bej=mat('bej',(.8,.74,.62),.7,tex='concrete_wall_004',scale=.09,tint=(3.0,2.62,1.98),bump=.25),lead=mat('lead',(.42,.40,.36),.6),
       wm=marble('wm',(.74,.72,.68),(.62,.60,.57),.8,.25),red=marble('red',(.24,.035,.028),(.42,.17,.14),1.3,.16),gold=mat('gold',(1,.62,.16),.3,.8),brz=mat('brz2',(.16,.09,.04),.4,.6),
-      kr=mat('kr',(.36,.16,.10),.75),kk=mat('kk',(.17,.15,.13),.75),ks=mat('ks',(.50,.38,.21),.75),kb=mat('kb',(.52,.45,.33),.75),stp=mat('stp',(.62,.56,.45),.7),stp2=mat('stp2',(.42,.37,.28),.8),jun=mat('jun',(.045,.115,.035),.8)); return m
+      kr=mat('kr',(.40,.25,.17),.75),kk=mat('kk',(.29,.26,.21),.75),ks=mat('ks',(.51,.41,.27),.75),kb=mat('kb',(.53,.46,.35),.75),stp=mat('stp',(.53,.45,.34),.7),stp2=mat('stp2',(.33,.27,.19),.8),jun=mat('jun',(.045,.115,.035),.8)); m.update(ma=stone('ma',(3.05,2.12,1.08),.46,1.25,.30),kab=mat('kab',(.60,.40,.20),.8,tex='concrete_wall_004',scale=.2,tint=(2.9,1.95,1.0),bump=.4),kazan=mat('kazan',(.018,.02,.018),.35,.5),gol=mat('gol',(.42,.31,.18),.8),cati=mat('cati',(.50,.47,.42),.8)); return m
 def tower(m,x,y,z=0,rz=0):
     w,d,h=10.85,8.8,7.2
     if rz: w,d=d,w
@@ -66,42 +66,67 @@ def plaza(m,nx=22,ny=14):
             q([(X0,Y0,.03),(X1,Y0,.03),(X1,Y1,.03),(X0,Y1,.03)],1 if (i+j)%2 else 2)
             for s,k,z in ((.62,3,.04),(.50,1,.05),(.22,0,.06)): q([(cx-W/2*s,cy,z),(cx,cy-H/2*s,z),(cx+W/2*s,cy,z),(cx,cy+H/2*s,z)],k)
     o=mesh('plaza',v,f); [o.data.materials.append(m[k]) for k in ('kk','kb','ks','kr')]; o.data.polygons.foreach_set('material_index',mi)
+def yazi(t,loc,size,m,font='/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf',rx=pi/2):
+    cu=bpy.data.curves.new('yz','FONT'); cu.body=t; cu.size=size; cu.align_x='CENTER'; cu.align_y='CENTER'; cu.extrude=.03; cu.materials.append(m)
+    if os.path.exists(font): cu.font=bpy.data.fonts.load(font,check_existing=True)
+    o=bpy.data.objects.new('yz',cu); o.location=loc; o.rotation_euler[0]=rx; bpy.context.scene.collection.objects.link(o); return o
 def mozole(m,front=True):
-    y0,y1=MY; cx=0; cy=(y0+y1)/2; z=MZ
-    box((0,cy,z/2),(56,76,z),m['trav']); box((0,cy,z-.15),(57,77,.5),m['bej'])
-    n=42; dz=z/n; run=.40; ys=y0-2.4-n*run; 
-    for i in range(n): box((0,(ys+i*run+y0-2)/2,dz*(i+.5)),(40,y0-2-ys-i*run,dz),m['stp']); box((0,ys+i*run-.01,dz*(i+.32)),(40,.03,dz*.62),m['stp2'])
-    for s in (-1,1):   # kabartma duvarları
-        box((s*24.2,y0-9.5,2.7),(8.2,15.5,5.4),m['trav']); box((s*24.2,y0-9.5,5.5),(8.6,15.9,.4),m['bej']); box((s*24.2,y0-17.35,2.7),(7.2,.35,4.0),m['bej'])
+    """Oranlar fotoğraftan: 41,65x57,35 m sütunlu blok, 8x14 kare ayak, düz çatı, geniş saçak kuşağı."""
+    y0,y1=MY; cy=(y0+y1)/2; z=MZ; st=m['ma']; lt=m['bej']; K=1.95; H=14.4
+    box((0,cy+1,z/2),(52,72,z),st); box((0,cy+1,z-.12),(52.4,72.4,.3),lt)
+    # merdiven: aşağı doğru genişleyen 42 basamak
+    n=42; dz=z/n; run=.40; yt=y0-7; ys=yt-n*run
+    for i in range(n):
+        hw=30.5-8.5*i/(n-1); ya=ys+i*run; box((0,(ya+yt+1)/2,dz*(i+.5)),(2*hw,yt+1-ya,dz),m['stp']); box((0,ya-.012,dz*(i+.30)),(2*hw,.03,dz*.6),m['stp2'])
+    # kabartmalı duvarlar + meşaleler
+    for s in (-1,1):
+        yw=yt-6.5; xa,xb=22.5,47; box((s*(xa+xb)/2,(yw+y0+8)/2,z/2),(xb-xa,y0+8-yw,z),st); box((s*(xa+xb)/2,(yw+y0+8)/2,z+.08),(xb-xa+.5,y0+8.5-yw,.35),lt)
         R=random.Random(7+s)
-        for i in range(9): ball_((s*24.2-3+i*.75,y0-17.6,2.0+R.uniform(-.2,.5)),(.32,.22,1.0+R.uniform(-.2,.3)),m['trav'])
-    box((0,ys+7.8,4.6),(3.6,2.6,4.2),m['wm']); box((0,ys+6.45,5.0),(2.6,.1,1.5),m['gold'])
-    c=1.6; H=14.4
-    xs=[-MX+c/2+i*(2*MX-c)/7 for i in range(8)]; xs[3]-=.7; xs[4]+=.7
-    ysd=[y0+c/2+i*(y1-y0-c)/13 for i in range(14)]
-    for x in xs:
-        for y in (ysd[0],ysd[-1]): box((x,y,z+H/2),(c,c,H),m['bej'],bevel=.05)
-    for y in ysd[1:-1]:
-        for x in (xs[0],xs[-1]): box((x,y,z+H/2),(c,c,H),m['bej'],bevel=.05)
-    # sella
-    if front: 
-        w,d=36,56; box((0,cy,z+8.6),(w,d,17.2),m['trav']); yf=cy-d/2
-        box((0,yf-.05,z+4.6),(9.2,.5,9.2),m['wm']); box((0,yf-.2,z+3.9),(6.4,.5,7.8),mat('ic',(.05,.035,.025),.5)); 
-        for s in (-1,1):
-            box((s*11.6,yf-.1,z+6.2),(9.6,.3,9.6),m['wm'])
-            for k in range(17):
-                r=random.Random(k*3+s); l=8.6-(r.random()*3 if k in(5,10,16) else r.random()*.4); box((s*11.6-(8.6-l)/2,yf-.28,z+10.4-k*.52),(l,.05,.2),m['gold'])
-    zt=z+H
-    box((0,cy,zt+.75),(2*MX+.4,y1-y0+.4,1.5),m['trav']); box((0,cy,zt+1.65),(2*MX+1.2,y1-y0+1.2,.35),m['bej'])
-    k=[]; 
-    for i in range(66): 
-        t=-MX+.4+i*(2*MX-.8)/65; k.append((t,y0-.45)); k.append((t,y1+.45))
-    for i in range(90): t=y0+.4+i*(y1-y0-.8)/89; k+=[(-MX-.45,t),(MX+.45,t)]
+        for i in range(46):
+            x=s*(xa+3.2+i*.45); h=R.uniform(1.5,2.0); zz=3.0+R.uniform(-.1,1.5); d=.11
+            ball_((x,yw-.02,zz+h*.45),(.27,d,h*.52),m['kab']); ball_((x+R.uniform(-.12,.12),yw-.05,zz+h*1.12),(.20,d*.8,.24),m['kab']); ball_((x+R.choice((-1,1))*.36,yw-.03,zz+h*.7),(.34,d*.6,.12),m['kab'])
+            if i%9==4: ball_((x,yw,zz+.35),(1.0,d*1.2,.55),m['kab']); ball_((x+.95,yw,zz+1.05),(.30,d,.45),m['kab'])
+        for x in (27,33.5,40): lathe([(.35,0),(.3,.55),(.6,.75),(1.5,1.35),(1.6,1.5),(1.35,1.42),(0,1.1)],m['kazan'],n=28,c=(s*x,yw+2.6,z+.25))
+        box((s*55.5,yw+4,2.1),(17,1.4,4.2),st); box((s*55.5,yw+4,4.3),(17,1.8,.3),lt)
+    # hitabet kürsüsü
+    i=27; py=ys+i*run; box((0,py+.9,dz*i+.95),(9.6,2.0,1.9),m['wm'],bevel=.05); box((0,py+.6,dz*i+1.95),(10.0,2.8,.18),m['wm'],bevel=.04)
+    yazi('HAKİMİYET KAYITSIZ ŞARTSIZ MİLLETİNDİR',(0,py-.12,dz*i+1.1),.40,m['gold'])
+    # ayaklar
+    xs=[-MX+K/2+i*(2*MX-K)/7 for i in range(8)]; xs[3]-=.35; xs[4]+=.35; yy=[y0+K/2+i*(y1-y0-K)/13 for i in range(14)]
+    pil=[(x,y) for x in xs for y in (yy[0],yy[-1])]+[(x,y) for y in yy[1:-1] for x in (xs[0],xs[-1])]
+    for x,y in pil: box((x,y,z+H/2),(K,K,H),st,bevel=.04)
+    zt=z+H; cv=mat('tavan',(.46,.27,.13),.6)
+    def halka(o,zc,h,mm,w=2.6): # içi boş dikdörtgen kuşak
+        X=MX+o; Y0=y0-o; Y1=y1+o
+        for sx in (-1,1): box((sx*(X-w/2),cy,zc),(w,Y1-Y0,h),mm)
+        for yq in (Y0+w/2,Y1-w/2): box((0,yq,zc),(2*X-2*w,w,h),mm)
+    halka(.03,zt+.45,.9,lt); halka(0,zt+2.2,2.6,st)
+    box((0,cy,zt+3.0),(2*MX-2,y1-y0-2,1),cv)
     vv=[];ff=[]
-    for x,y in k:
-        n0=len(vv); a=.2; vv+=[(x+p*a,y+q*a,zt+r) for r in (1.0,1.5) for p,q in ((-1,-1),(1,-1),(1,1),(-1,1))]; ff+=[tuple(n0+i for i in g) for g in ((3,2,1,0),(0,1,5,4),(1,2,6,5),(2,3,7,6),(3,0,4,7))]
-    mesh('mukarnas',vv,ff,m['bej'])
-    box((0,cy,zt+2.1),(2*MX+2,y1-y0+2,.6),m['bej']); box((0,cy,zt+2.8),(38,58,1.0),m['trav']); box((0,cy,zt+3.4),(38.6,58.6,.3),m['bej'])
+    def dis(o,zc,h,w,step,off=0):
+        P=[]
+        for t in range(int(2*MX/step)+1): x=-MX+off+t*step; P+=[(x,y0-o),(x,y1+o)] if x<=MX else []
+        for t in range(int((y1-y0)/step)+1): y=y0+off+t*step; P+=[(-MX-o,y),(MX+o,y)] if y<=y1 else []
+        for x,y in P:
+            n0=len(vv); vv.extend([(x+p*w,y+q*w,zc+r) for r in (-h/2,h/2) for p,q in ((-1,-1),(1,-1),(1,1),(-1,1))]); ff.extend([tuple(n0+i for i in g) for g in ((3,2,1,0),(4,5,6,7),(0,1,5,4),(1,2,6,5),(2,3,7,6),(3,0,4,7))])
+    halka(.18,zt+3.62,.25,lt); halka(.30,zt+4.05,.62,m['gol']); dis(.42,zt+4.02,.5,.17,.62); halka(.55,zt+4.42,.18,lt); halka(.62,zt+4.68,.36,m['gol']); dis(.75,zt+4.68,.3,.17,.62,.31); halka(.98,zt+4.98,.28,lt); halka(1.12,zt+5.25,.3,lt)
+    mesh('mukarnas',vv,ff,lt)
+    box((0,cy,zt+5.0),(2*MX-2,y1-y0-2,.5),m['cati']); box((0,cy,zt+5.4),(24,38,.4),m['cati'])
+    if front:   # iç kütle, kapı, yazıtlar
+        w,d=30.5,46.5; yf=cy-d/2; dw=7.6
+        for s in (-1,1): box((s*(dw/2+(w/2-dw/2)/2),yf+.75,z+8.4),(w/2-dw/2,1.5,16.8),st); box((s*(w/2-.75),cy,z+8.4),(1.5,d-3.1,16.8),st)
+        box((0,cy+d/2-.75,z+8.4),(w,1.5,16.8),st); box((0,yf+.75,z+15),(dw-.01,1.48,3.6),st)
+        box((0,yf+7,z+7),(w-3.2,.4,14),mat('ic',(.030,.022,.016),.6)); 
+        for s in (-1,1): box((s*(dw/2-.45),yf+.6,z+6.5),(.9,1.9,13),m['wm']); 
+        box((0,yf+.6,z+12.7),(dw,1.9,1.1),m['wm']); g=[]
+        for i in range(8): g.append([(-2.8+i*.8,yf+1.2,z+.1),(-2.8+i*.8,yf+1.2,z+4.6)])
+        for k in range(6): g.append([(-2.8,yf+1.2,z+.3+k*.85),(2.8,yf+1.2,z+.3+k*.85)])
+        tubes(g,.06,m['brz'])
+        for s in (-1,1):
+            R=random.Random(20+s); x0=s*9.4-3.9
+            for k in range(26):
+                x=x0; xe=x0+7.8-(R.uniform(1,4) if k in (6,13,19,25) else 0); zz=z+11.2-k*.36
+                while x<xe-.3: l=min(R.uniform(.35,1.15),xe-x); box((x+l/2,yf-.05,zz),(l,.10,.19),m['gold']); x+=l+.16
 def ball_(c,s,m): 
     bm=bmesh.new(); bmesh.ops.create_uvsphere(bm,u_segments=14,v_segments=10,radius=1); [setattr(v,'co',Vector((v.co.x*s[0]+c[0],v.co.y*s[1]+c[1],v.co.z*s[2]+c[2]))) for v in bm.verts]
     for f in bm.faces: f.smooth=True
@@ -164,7 +189,7 @@ def complex_(m,front=True,rd=True):
         for y in (-4,29.5,54.5,88): tower(m,X,y,rz=1)
         gallery(m,1.5,24,'y',X,-s); gallery(m,60,82.5,'y',X,-s)
     if front: gallery(m,-64,-20,'x',-4,1); gallery(m,20,64,'x',-4,1); gallery(m,-20,20,'x',-4,1,both=True)
-    for s in (-1,1): box((s*46,90,2.2),(37,1.2,4.4),m['trav'])
+    box((0,85.4,.2),(129,3.2,.4),m['bej'])
     flag(m,80,RY)
     box((72,RY,.1),(16,16,.2),m['bej']); box((-72,RY,.1),(16,13,.2),m['bej'])
     if rd: road(m)
