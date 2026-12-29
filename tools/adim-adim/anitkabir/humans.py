@@ -34,11 +34,12 @@ def ax(v,t): v=np.array(v,float); v/=np.linalg.norm(v); K=np.array([[0,-v[2],v[1
 def d_(fwd,out,s): return np.array([s*sin(out),-cos(fwd)*cos(out),sin(fwd)*cos(out)])
 def pose(name,ph=0):
     T={}; X={}; dy=0
-    if name=='walk':
+    if name in ('walk','walkd'):
         for s,sg,f in (('L',1,ph),('R',-1,ph+pi)):
-            th=.42*sin(f)+.06; k=.12+.85*max(0,sin(f-1.15+pi/2+.35))**2*(1 if cos(f)>-.55 else .25); T['upperleg01.'+s]=d_(th,.03,sg); T['lowerleg01.'+s]=d_(th-k,.02,sg); X['foot.'+s]=(-.32*sin(f) if sin(f)>0 else .35*sin(f)*0+.45*max(0,-sin(f)))
+            # f: uyluk evresi; cos(f)>0 iken bacak öne savrulur (diz bükülür), cos(f)<0 iken yerde
+            th=.40*sin(f)+.05; k=.08+.92*max(0,cos(f+.45))**2+.10*max(0,-cos(f)); T['upperleg01.'+s]=d_(th,.03,sg); T['lowerleg01.'+s]=d_(th-k,.02,sg); X['foot.'+s]=(-.26*max(0,sin(f))**2+.55*max(0,-sin(f-.25))**3)
             a=-.40*sin(f)+.03; T['upperarm01.'+s]=d_(a,.13,sg); T['lowerarm01.'+s]=d_(a+.30+.16*max(0,-sin(f)),.04,sg)
-        dy=-.12*abs(sin(ph))**2; X['sp']=.03; X['tw']=.10*sin(ph)
+        dy=-.12*abs(sin(ph))**2; X['sp']=.03; X['tw']=-.09*sin(ph); X['hd']=.42 if name=='walkd' else 0
     else:
         for s,sg in (('L',1),('R',-1)):
             T['upperleg01.'+s]=d_(.02,.05 if name!='saygi' else .015,sg); T['lowerleg01.'+s]=d_(-.02,.03 if name!='saygi' else .01,sg); T['upperarm01.'+s]=d_(-.02,.11,sg); T['lowerarm01.'+s]=d_(.16,.03,sg)
@@ -110,22 +111,25 @@ class Human:
         ey=dress(s.P,'proxies/eyes_low-poly.pack'); s.parts.append((ey,tmat('goz_kahve',X+'eyes_brown.png',.1)))
         bo=dress(s.P,'proxies/'+(f'body_{g}_generic' if hi else {'male':'body_male1591','female':'body_female1605'}[g])+'.pack')
         dm=np.zeros(NV,bool); dm[list(dele)]=True; bo['hide']=(dm[bo['refs']]|(bo['rw']==0)).all(1); s.parts.append((bo,tmat('ten'+sk,X+sm['diffuse'],.5,tint=(.96,.80,.68))))
-        s.h=(s.P[:13380,1].max()-s.P[:13380,1].min()); s.cache={}
+        s.h=(s.P[:13380,1].max()-s.P[:13380,1].min()); s.cache={}; s.top=None
     def col(s,name='stand',ph=0):
         k=(name,round(ph,3))
         if k in s.cache: return s.cache[k]
-        S=skinning(s.P,name,ph); v=[];f=[];uv=[];mi=[];mats=[]; n=0
-        for o,m in s.parts:
-            V=apply(o['V'],o['W'],S); fs=o['fs'] if o['fs'] is not None else np.full(len(o['fv'])//4,4); hide=o.get('hide'); e=0
-            for q in fs.tolist():
-                fv=o['fv'][e:e+q]; fu=o['fu'][e:e+q]; e+=q
-                if hide is not None and hide[fv].all(): continue
-                if q==4 and fv[3]==fv[0]: fv=fv[:3]; fu=fu[:3]
-                f.append([int(i)+n for i in fv]); uv.append(o['uv'][fu]); mi.append(len(mats))
-            v.append(V); n+=len(V); mats.append(m)
-        V=np.concatenate(v); V=np.stack([V[:,0],-V[:,2],V[:,1]],1)/s.h; V[:,2]-=V[:,2].min()
-        me=bpy.data.meshes.new('h'); me.from_pydata(V.tolist(),[],f); U=me.uv_layers.new(); U.data.foreach_set('uv',np.concatenate(uv).astype('f4').ravel()); [me.materials.append(m) for m in mats]; me.polygons.foreach_set('material_index',mi); me.polygons.foreach_set('use_smooth',[True]*len(f)); me.update()
-        c=newcol('human'); c.objects.link(bpy.data.objects.new('h',me)); s.cache[k]=c; return c
+        S=skinning(s.P,name,ph); V=np.concatenate([apply(o['V'],o['W'],S) for o,_ in s.parts])
+        V=np.stack([V[:,0],-V[:,2],V[:,1]],1)/s.h; V[:,2]-=V[:,2].min()
+        if s.top is None:
+            f=[];uv=[];mi=[];n=0
+            for j,(o,m) in enumerate(s.parts):
+                fs=(o['fs'] if o['fs'] is not None else np.full(len(o['fv'])//4,4)).tolist(); hide=o.get('hide'); e=0
+                for q in fs:
+                    fv=o['fv'][e:e+q]; fu=o['fu'][e:e+q]; e+=q
+                    if hide is not None and hide[fv].all(): continue
+                    if q==4 and fv[3]==fv[0]: fv=fv[:3]; fu=fu[:3]
+                    f.append([int(i)+n for i in fv]); uv.append(o['uv'][fu]); mi.append(j)
+                n+=len(o['V'])
+            me=bpy.data.meshes.new('h'); me.from_pydata(V.tolist(),[],f); U=me.uv_layers.new(); U.data.foreach_set('uv',np.concatenate(uv).astype('f4').ravel()); [me.materials.append(m) for _,m in s.parts]; me.polygons.foreach_set('material_index',mi); me.polygons.foreach_set('use_smooth',[True]*len(f)); s.top=me
+        else: me=s.top.copy(); me.vertices.foreach_set('co',V.astype('f4').ravel())
+        me.update(); c=newcol('human'); c.objects.link(bpy.data.objects.new('h',me)); s.cache[k]=c; return c
     def put(s,loc,h=2.05,rz=0,name='stand',ph=0): return inst(s.col(name,ph),loc,rz,h)
 BLK=(.045,.035,.03); BRN=(.16,.09,.05); DBR=(.09,.055,.035); GRY=(.45,.44,.42); BLN=(.42,.28,.15)
 def halk(n=99,hi=False):
@@ -146,6 +150,13 @@ def kazi():
     P=(.42,.35,.26); L=[dict(outfit='male_casualsuit03',shirt=(.86,.83,.76),pants=P,hair='short01',haircol=DBR,hat='fedora01',old=.4,shoes='shoes02'),dict(outfit='male_casualsuit03',shirt=(.62,.66,.68),pants=(.30,.27,.24),hair='short02',haircol=BLK,shoes='shoes02'),
        dict(outfit='male_casualsuit03',shirt=(.66,.56,.42),pants=P,hair='short04',haircol=BRN,old=.3,shoes='shoes02'),dict(outfit='toigo_male_double-breasted_suit',hair='short01',haircol=GRY,old=.6,hat='fedora01',shoes='shoes02',otint=(.8,.72,.6))]
     return [Human(seed=40+i,hi=True,**d) for i,d in enumerate(L)]
+NPH=16
+class Yuru:
+    """adımı yola kilitli yürüyen; yön: rz, hız m/sn"""
+    def __init__(s,h,p0,rz,v=1.25,boy=1.85,poz='walk',i=0):
+        s.h,s.p,s.rz,s.v,s.b,s.poz,s.i=h,p0,rz,v,boy*(.94 if h.sexf else 1),poz,i; s.e=h.put(p0,s.b,rz,poz,0); s.dir=(sin(rz),-cos(rz))
+    def at(s,t,on=True):
+        d=s.v*t; ph=int(((d/(1.42*s.b/1.75)+s.i*.37)%1)*NPH); s.e.instance_collection=s.h.col(s.poz,ph*2*pi/NPH); s.e.location=(s.p[0]+s.dir[0]*d,s.p[1]+s.dir[1]*d,s.p[2]); s.e.hide_render=not on
 def crowd(pts,h=2.0,seed=1,poses=('walk','walk','stand','talk','photo'),rz=None,H=None,hi=False):
     global _H
     if H is None:
@@ -157,8 +168,10 @@ def crowd(pts,h=2.0,seed=1,poses=('walk','walk','stand','talk','photo'),rz=None,
         k=H[idx[i%len(H)]]; ps=R.choice(poses); sh=.94 if k.sexf else 1.0
         k.put((p[0],p[1],p[2] if len(p)>2 else .06),h*sh*R.uniform(.97,1.03),(R.uniform(-pi,pi) if rz is None else rz+R.uniform(-.22,.22)),ps,R.choice((0,.8,1.6,2.4,3.2,4.0,4.8,5.6)) if ps=='walk' else 0)
 if __name__=='__main__':
-    reset(); mesh('z',[(-30,-30,0),(30,-30,0),(30,30,0),(-30,30,0)],[(0,1,2,3)],mat('z',(.5,.46,.38),.8)); H=halk(hi=True)
-    for i,h in enumerate(H): h.put((-4.5+i*1.0,0,0),1.75,.25*(i%3-1),('stand','walk','talk','clasp','walk','photo','saygi','point','stand','walk')[i],(0,.9,0,0,2.6,0,0,0,0,4.2)[i])
-    camera((0,-9.5,1.5),(0,0,.95),40); s=bpy.context.scene; world('kloofendal_48d_partly_cloudy_puresky',radians(120),.9); sun((48,0,-38),4)
-    import lib; lib.RES=(1920,1080); s.camera.data.sensor_fit='HORIZONTAL'
-    render(sys.argv[1],int(sys.argv[2]),12)
+    import lib,time
+    reset(); mesh('z',[(-30,-30,0),(30,-30,0),(30,30,0),(-30,30,0)],[(0,1,2,3)],mat('z',(.5,.46,.38),.8)); t=time.time(); H=halk(2,hi=True)
+    for j in range(2):
+        for i in range(8): H[j].put((-4.2+i*1.2,j*3.2,0),1.75,pi/2-.15,'walk' if j==0 else 'walkd',i*2*pi/8)
+    print('SURE',time.time()-t); camera((0,-12,3.2),(0,1,.95),46); s=bpy.context.scene; world('kloofendal_48d_partly_cloudy_puresky',radians(120),.9); sun((48,0,-38),4)
+    lib.RES=(1920,1080); s.camera.data.sensor_fit='HORIZONTAL'
+    render(sys.argv[1],int(sys.argv[2]),10)

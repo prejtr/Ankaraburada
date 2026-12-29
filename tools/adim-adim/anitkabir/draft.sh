@@ -1,0 +1,1 @@
+S=/tmp/claude-0/s/220863451414/scratchpad; cd $S/ak; for s in "$@"; do for d in 1 2; do ASSETS=$S/assets FAST=1 BNC=3 $S/bl/bin/python anim.py $s 36 5 12 dr 2>&1 | grep -E "^KUR|^KARE|Error|line [0-9]+, in" | grep -v CUEW; done; done
