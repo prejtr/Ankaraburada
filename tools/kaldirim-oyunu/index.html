@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kaldırım Oyunu</title>
+<meta name="claude:search" content="Dikey 9:16 kısa 3B animasyon video önizlemesi: yağmur sonrası Kızılay kaldırımında oynak taşlar bir tuzak oyunu gibi anlatılır. Oynat düğmesiyle sesli ve altyazılı izlenir, kaydırıcıyla ileri geri sarılır. Instagram Reels taslağı.">
+<style>
+body{margin:0;min-height:100dvh;background:#17141c;color:#f4efe6;font:600 16px/1.4 "Baloo 2",system-ui,sans-serif;display:grid;place-items:center;color-scheme:dark}
+@font-face{font-family:"Baloo 2";src:url(assets/Baloo2.ttf);font-weight:400 800}
+main{display:grid;gap:10px;justify-items:center;padding:12px;width:min(100%,calc((100dvh - 90px)*9/16 + 24px));box-sizing:border-box}
+.st{position:relative;width:100%;aspect-ratio:9/16;border-radius:14px;overflow:hidden;background:#000}
+canvas{width:100%;height:100%;display:block}
+#play{position:absolute;inset:0;border:0;background:rgba(20,12,26,.25);display:grid;place-items:center;cursor:pointer;width:100%;font:inherit}
+#play span{background:#ffc93c;color:#1b1a22;border-radius:40px;padding:12px 34px;font-size:24px;font-weight:800}
+.bar{display:flex;gap:12px;align-items:center;width:100%}input{flex:1;min-width:0;accent-color:#ffc93c;height:44px}
+#pp{min-width:88px;height:44px;border-radius:12px;border:0;background:#353040;color:inherit;font:inherit;cursor:pointer}
+</style></head><body><main>
+<div class="st"><canvas id="cv" width="1080" height="1920"></canvas><button id="play"><span id="pl">Hazırlanıyor…</span></button></div>
+<div class="bar"><button id="pp">Oynat</button><input id="sk" type="range" min="0" max="1000" value="0" aria-label="Zaman"><span id="tm">0:00</span></div>
+</main>
+<audio id="au" src="build/audio.mp3" preload="auto"></audio>
+<script src="build/timeline.js"></script>
+<script type="module">
+const $=i=>document.getElementById(i),R=location.search.includes('render');
+const ff=new FontFace('Baloo 2','url(assets/Baloo2.ttf)',{weight:'400 800'});await ff.load();document.fonts.add(ff);
+await new Promise(r=>setTimeout(r,30));
+const M=await import('./js/main.js');window.READY=Promise.resolve(M.init());
+if(R){$('play').remove()}else{
+ const au=$('au');$('pl').textContent='Oynat';let sc=1,slowN=0,last=0;
+ const draw=()=>{renderAt(au.currentTime);$('sk').value=au.currentTime/TL.total*1000;const s=au.currentTime|0;$('tm').textContent=(s/60|0)+':'+String(s%60).padStart(2,'0')};
+ const go=()=>{if(au.paused){$('play').style.display='none';au.play().catch(()=>{$('play').style.display='grid'})}else au.pause()};
+ $('play').onclick=$('pp').onclick=go;au.onplay=()=>$('pp').textContent='Durdur';au.onpause=()=>$('pp').textContent='Oynat';au.onended=()=>$('play').style.display='grid';
+ $('sk').oninput=()=>{au.currentTime=$('sk').value/1000*TL.total;draw()};
+ // yavaş telefonda yalnızca 3B çözünürlüğü düşür
+ const loop=n=>{if(!au.paused){const d=n-last;if(d>45&&d<400)slowN++;else slowN=Math.max(0,slowN-.3);if(slowN>25&&sc>.5){sc-=.2;setScale(sc);slowN=0}draw()}last=n;requestAnimationFrame(loop)};requestAnimationFrame(loop);
+}
+</script></body></html>

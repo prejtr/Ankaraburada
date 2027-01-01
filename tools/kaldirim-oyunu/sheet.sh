@@ -1,0 +1,3 @@
+# kareleri yan yana dizer: sheet.sh out t1 t2 ...
+o=$1; shift; node shot.cjs "$@" && a=(); for t in "$@"; do a+=(-i build/k_$t.jpg); done; n=$#
+ffmpeg -y -loglevel error "${a[@]}" -filter_complex "$(for ((i=0;i<n;i++)); do printf "[$i]scale=432:-1[s$i];"; done)$(for ((i=0;i<n;i++)); do printf "[s$i]"; done)hstack=$n" build/$o.jpg

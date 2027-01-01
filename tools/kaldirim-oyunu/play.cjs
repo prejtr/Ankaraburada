@@ -1,0 +1,6 @@
+// önizleme sayfasının gerçek oynatma testi
+const { chromium } = require('playwright'), http = require('http'), fs = require('fs'), path = require('path');
+(async () => { const sv = http.createServer((q, r) => { const f = path.join(__dirname, q.url.split('?')[0]); fs.readFile(f, (e, d) => { r.writeHead(e ? 404 : 200, { 'content-type': { '.js': 'text/javascript', '.html': 'text/html', '.mp3': 'audio/mpeg' }[path.extname(f)] || 'application/octet-stream' }); r.end(d); }); }).listen(0);
+ const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 390, height: 780 } }); p.on('pageerror', e => console.log('HATA', e.message)); p.on('console', m => m.type() === 'error' && console.log(m.text()));
+ await p.goto(`http://localhost:${sv.address().port}/index.html`); await p.waitForFunction(() => document.getElementById('pl')?.textContent === 'Oynat', null, { timeout: 60000 }); await p.click('#play'); await p.waitForTimeout(4000);
+ console.log(await p.evaluate(() => [document.getElementById('au').currentTime, document.getElementById('au').duration, document.getElementById('tm').textContent, document.documentElement.scrollWidth])); await p.screenshot({ path: 'build/play.png' }); await b.close(); sv.close(); })();
