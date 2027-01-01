@@ -10,7 +10,7 @@ function shoeGeo(y0, y1, sole) {
   g.translate(0, 0, -w / 2); g.rotateY(Math.PI / 2); return g;
 }
 let wetTex;
-export function makeWalker({ coat = 0xd5322d, pants = 0xd9c49b, hair = 0x3a241a, skin = 0xe9b48d, shoe = 0xf6f6f2, umbrella = 0, bag = 0x24406b } = {}) {
+export function makeWalker({ coat = 0xd5322d, pants = 0xd9c49b, hair = 0x3a241a, skin = 0xe9b48d, shoe = 0xf6f6f2, umbrella = 0, bag = 0x24406b, scarf = 0, skirt = 0, longHair = 0, cane = 0 } = {}) {
   wetTex ||= tex(128, 256, (c, w, h) => {
     const r = rng(9); const g = c.createLinearGradient(0, 0, 0, h); g.addColorStop(.15, 'rgba(70,52,34,0)'); g.addColorStop(.55, 'rgba(70,52,34,.8)'); g.addColorStop(1, 'rgba(60,44,28,.95)');
     c.fillStyle = g; c.fillRect(0, 0, w, h); c.fillStyle = 'rgba(66,48,30,.85)';
@@ -35,8 +35,8 @@ export function makeWalker({ coat = 0xd5322d, pants = 0xd9c49b, hair = 0x3a241a,
   if (bag) { const b = mesh(new THREE.CapsuleGeometry(.1, .18, 6, 16), M.bag, 0, .3, .17, body); b.scale.set(1.15, 1, .7); mesh(new THREE.CapsuleGeometry(.06, .1, 5, 12), M.bag, 0, .22, .235, body).rotation.z = Math.PI / 2; }
   const head = new THREE.Group(); head.position.set(0, .72, -.01); body.add(head);
   mesh(new THREE.SphereGeometry(.142, 28, 22), M.skin, 0, 0, 0, head).scale.set(.95, 1.08, .95);
-  const H = mesh(new THREE.SphereGeometry(.153, 28, 20, 0, 7, 0, 1.75), M.hair, 0, .025, .018, head); H.rotation.x = .38;
-  const r = rng(4); for (let i = 0; i < 16; i++) { const a = r() * 6.3, q = r() * .1; mesh(new THREE.SphereGeometry(.045 + r() * .02, 10, 8), M.hair, Math.cos(a) * q, .135 - q * .25, Math.sin(a) * q - .01, head); }
+  const H = mesh(new THREE.SphereGeometry(.153, 28, 20, 0, 7, 0, 1.75), M.hair, 0, .025, .018, head); H.rotation.x = .38; H.visible = !scarf;
+  const r = rng(4); for (let i = 0; i < (scarf ? 0 : 16); i++) { const a = r() * 6.3, q = r() * .1; mesh(new THREE.SphereGeometry(.045 + r() * .02, 10, 8), M.hair, Math.cos(a) * q, .135 - q * .25, Math.sin(a) * q - .01, head); }
   for (const s of [-1, 1]) {
     mesh(new THREE.SphereGeometry(.028, 12, 10), M.skin, s * .135, -.005, 0, head);
     mesh(new THREE.SphereGeometry(.028, 14, 12), std(0xffffff, .3), s * .05, .012, -.118, head).scale.z = .5;
@@ -46,6 +46,10 @@ export function makeWalker({ coat = 0xd5322d, pants = 0xd9c49b, hair = 0x3a241a,
   mesh(new THREE.SphereGeometry(.018, 12, 10), M.skin, 0, -.02, -.14, head);
   const smile = mesh(new THREE.TorusGeometry(.034, .006, 8, 16, Math.PI), M.dark, 0, -.045, -.122, head); smile.rotation.z = Math.PI;
   const oh = mesh(new THREE.SphereGeometry(.027, 14, 12), M.dark, 0, -.07, -.114, head); oh.scale.z = .5;
+  if (scarf) { const q = std(scarf, .8); const a = mesh(new THREE.SphereGeometry(.172, 28, 20, 0, 7, 0, 2.3), q, 0, .012, .02, head); a.rotation.x = .98; mesh(new THREE.SphereGeometry(.1, 18, 14), q, 0, -.165, .015, head).scale.set(1.15, .6, 1.05); }
+  if (longHair) { const a = mesh(new THREE.CapsuleGeometry(.12, .2, 8, 18), M.hair, 0, -.1, .07, head); a.scale.z = .62; }
+  const sk = skirt ? mesh(new THREE.CylinderGeometry(.16, .25, .62, 28), std(skirt, .9), 0, -.28, 0, body) : null;
+  const stick = cane ? mesh(new THREE.CylinderGeometry(.013, .011, 1, 10), std(0x5a3520, .5), 0, 0, 0, G) : null;
   const arms = [0, 1].map(() => ({ up: mesh(cyl(.055, .048), M.coat, 0, 0, 0, G), lo: mesh(cyl(.05, .042), M.coat, 0, 0, 0, G), el: mesh(new THREE.SphereGeometry(.05, 14, 10), M.coat, 0, 0, 0, G), sh: mesh(new THREE.SphereGeometry(.057, 16, 12), M.coat, 0, 0, 0, G), ha: mesh(new THREE.SphereGeometry(.043, 14, 12), M.skin, 0, 0, 0, G) }));
   const phone = mesh(new THREE.BoxGeometry(.075, .15, .012), M.dark, 0, 0, 0, G); phone.visible = false;
   let um; if (umbrella) { um = new THREE.Group(); G.add(um); const c = mesh(new THREE.SphereGeometry(.55, 8, 6, 0, 7, 0, 1.05), std(umbrella, .5, { side: 2, flatShading: true }), 0, -.18, 0, um); c.scale.y = .75; mesh(new THREE.CylinderGeometry(.01, .01, .8), M.dark, 0, -.2, 0, um); }
@@ -72,22 +76,24 @@ export function makeWalker({ coat = 0xd5322d, pants = 0xd9c49b, hair = 0x3a241a,
       const l = legs[i]; between(l.th, tmp.kn, tmp.hip); between(l.sh, tmp.an, tmp.kn); between(l.wet, tmp.an, tmp.kn); l.kn.position.copy(tmp.kn);
     });
     wetM.opacity = o.wet || 0; legs.forEach(l => l.wet.visible = (o.wet || 0) > .01);
-    body.position.set(px, py + .03, pz); body.rotation.set(-.04 - lean, 0, (F[0].y - F[1].y) * .2);
-    head.rotation.set(o.nod || 0, o.turn || 0, 0);
-    const sh = o.shock || 0; smile.visible = sh < .5; oh.visible = sh >= .5; brow.forEach((b, i) => { b.position.y = .058 + sh * .022; b.rotation.z = Math.PI / 2 + (i ? 1 : -1) * sh * .3; });
+    body.position.set(px, py + .03, pz); body.rotation.set(-.04 - lean - (o.stoop || 0), 0, (F[0].y - F[1].y) * .2);
+    head.rotation.set(-(o.nod || 0), o.turn || 0, 0);
+    const sh = o.shock || 0, sad = o.sad || 0; smile.rotation.z = sad > .5 ? 0 : Math.PI; smile.position.y = sad > .5 ? -.09 : -.045; smile.position.z = sad > .5 ? -.131 : -.122; smile.scale.setScalar(sad > .5 ? .8 : 1); smile.visible = sh < .5; oh.visible = sh >= .5; brow.forEach((b, i) => { b.position.y = .058 + sh * .022 + sad * .006; b.rotation.z = Math.PI / 2 + (i ? -1 : 1) * (sh * .3 + sad * .38); });
     arms.forEach((A, i) => {
       const s = i ? 1 : -1, sw = clamp((F[1 - i].z - pz) * 1.3, -.5, .5), S = V(px + s * .19, py + .46, pz - Math.sin(lean) * .4), up = o.armsUp || 0, ph = (i && o.phone) || 0;
       const E0 = V(px + s * .25, py + .22, pz + sw * .45), H0 = V(px + s * .24, py + .04 + Math.max(0, -sw) * .25, pz + sw - .08);
       const E1 = V(px + s * .36, py + .62, pz), H1 = V(px + s * .33 + Math.sin(t * 13 + i) * .03, py + .88, pz - .04);
       const E2 = V(px + .22, py + .28, pz - .18), H2 = V(px + .07, py + .42, pz - .36);
+      if (o.push) { E0.set(px + s * .22, py + .2, pz - .14); H0.set(px + s * .17, py + .12, pz - .4); }
+      const tip = i && stick ? footAt(P.C, t) : null; if (tip) { E0.set(px + .24, py + .2, pz - .05); H0.set(px + .24, py + .02, pz - .24); }
       const Ue = i && umbrella ? V(px + .24, py + .2, pz - .08) : null, Uh = Ue && V(px + .2, py + .42, pz - .2);
       const E = Ue || E0.lerp(E1, up).lerp(E2, ph), Hh = Uh || H0.lerp(H1, up).lerp(H2, ph);
-      between(A.up, E, S); between(A.lo, Hh, E); A.el.position.copy(E); A.sh.position.copy(S); A.ha.position.copy(Hh);
+      between(A.up, E, S); between(A.lo, Hh, E); A.el.position.copy(E); A.sh.position.copy(S); if (tip) between(stick, V(tip.x, tip.y, tip.z), V(Hh.x, Hh.y + .03, Hh.z)); A.ha.position.copy(Hh);
       if (i) { phone.visible = ph > .6; phone.position.set(Hh.x, Hh.y + .06, Hh.z - .03); phone.rotation.x = -.5; if (um) um.position.set(Hh.x, Hh.y + .62, Hh.z); }
     });
     return { x: px, y: py, z: pz, F };
   }
-  return { G, update };
+  return { G, head, body, update };
 }
 // Düz yürüyüş adımları üretir
 export function steps(t0, z0, n, { T = .5, S = .62, x = () => 0, first = 0 } = {}) {

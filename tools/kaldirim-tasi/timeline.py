@@ -1,8 +1,8 @@
 # Seslendirme satırlarını zamana dizer, kelime zamanlarından altyazı parçaları üretir -> build/timeline.json/js
 import json,re
 L=json.load(open('metin.json'))
-GAP={'hook':0.5,'tas':0.45,'bas':1.1,'ipucu':0.45,'son':2.0}
-t=1.0; out=[]
+GAP={'hook':0.5,'sabah':0.45,'tas':0.4,'bas':1.3,'sonra':0.7,'empati':0.6,'yere':0.6}
+t=1.5; out=[]
 def words(al):
     ch,st,en=al['characters'],al['character_start_times_seconds'],al['character_end_times_seconds']
     W=[];cur=None

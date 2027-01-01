@@ -21,7 +21,7 @@ def sfx(k): open(f'build/sfx_{k}.mp3','wb').write(post('sound-generation?output_
 ids=sys.argv[1:]
 with ThreadPoolExecutor(4) as p:
     a=[p.submit(vo,(i,s)) for i in range(len(L)) for s in (11,22) if not ids or L[i]['id'] in ids]
-    if not ids: a+=[p.submit(sfx,k) for k in S]
+    if '--sfx' in sys.argv: a+=[p.submit(sfx,k) for k in S]
     for x in a:
         try: print(x.result())
         except Exception as e: print('HATA',e, getattr(e,'read',lambda:b'')()[:200])

@@ -1,0 +1,50 @@
+[
+ {
+  "id": "hook",
+  "ekran": "Bu anı yaşamayan Ankaralı yoktur.",
+  "oku": "Bu anı yaşamayan Ankaralı yoktur.",
+  "al": 11
+ },
+ {
+  "id": "sabah",
+  "ekran": "Sabah işe gidiyorsun. Ayakkabın temiz, pantolonun ütülü.",
+  "oku": "Sabah işe gidiyorsun. Ayakkabın temiz, pantolonun ütülü.",
+  "al": 22
+ },
+ {
+  "id": "tas",
+  "ekran": "Kızılay'da bütün taşlar aynı görünüyor. Hangisinin altı su dolu, bilemezsin.",
+  "oku": "Kızılay'da bütün taşlar aynı görünüyor. Hangisinin altı su dolu, bilemezsin.",
+  "al": 11
+ },
+ {
+  "id": "bas",
+  "ekran": "Basıyorsun, taş oynuyor, çamurlu su üstüne fışkırıyor.",
+  "oku": "Basıyorsun, taş oynuyor, çamurlu su üstüne fışkırıyor.",
+  "al": 11
+ },
+ {
+  "id": "sonra",
+  "ekran": "Çorabın ıslak, paçan çamur. Ve gün daha yeni başlıyor.",
+  "oku": "Çorabın ıslak, paçan çamur. Ve gün daha yeni başlıyor.",
+  "al": 11
+ },
+ {
+  "id": "empati",
+  "ekran": "Bir de bastonuyla yürüyen teyzeyi düşün. Bebek arabası iten anneyi düşün.",
+  "oku": "Bir de bastonuyla yürüyen teyzeyi düşün. Bebek arabası iten anneyi düşün.",
+  "al": 11
+ },
+ {
+  "id": "yere",
+  "ekran": "O yüzden Kızılay'da, Sıhhiye'de hep yere bakarak yürüyoruz.",
+  "oku": "O yüzden Kızılay'da, Sıhhiye'de hep yere bakarak yürüyoruz.",
+  "al": 11
+ },
+ {
+  "id": "cta",
+  "ekran": "Senin de başına geldi mi? En son nerede ıslandın, yorumlara yaz.",
+  "oku": "Senin de başına geldi mi? En son nerede ıslandın, yorumlara yaz.",
+  "al": 11
+ }
+]

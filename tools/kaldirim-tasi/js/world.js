@@ -83,8 +83,7 @@ export const dirTex = (a, b, bg = '#12508f') => tex(768, 256, (c, w, h) => { c.f
 board(1.5, .5, dirTex('KIZILAY', ''), -1.35, 2.75, -3.2); mesh(new THREE.CylinderGeometry(.04, .04, 2.6, 10), iron, -2.0, 1.3, -3.25, scene); mesh(new THREE.CylinderGeometry(.04, .04, 2.6, 10), iron, -.7, 1.3, -3.25, scene);
 export const FIN = -101;
 for (const s of [-2.15, 2.0]) mesh(new THREE.CylinderGeometry(.08, .1, 4.2, 14), iron, s, 2.1, FIN, scene);
-board(4.3, 1.35, dirTex('SIHHİYE', '', '#c8271f'), -.08, 3.7, FIN);
-{ const chk = tex(512, 64, (c) => { for (let y = 0; y < 2; y++) for (let x = 0; x < 16; x++) { c.fillStyle = (x + y) % 2 ? '#fff' : '#1b1b1f'; c.fillRect(x * 32, y * 32, 32, 32); } }); const p = mesh(new THREE.PlaneGeometry(4, .5).rotateX(-Math.PI / 2), std(0xffffff, .4, { map: chk }), 0, .012, FIN, scene); p.castShadow = false; }
+board(4.3, 1.35, dirTex('SIHHİYE', ''), -.08, 3.7, FIN);
 // Hitit Güneşi (Sıhhiye anıtı, sadeleştirilmiş)
 { const g = new THREE.Group(), br = std(0xb07a35, .32, { metalness: .75 }); g.position.set(-2.6, 0, FIN - 15); scene.add(g); g.scale.setScalar(1.2);
   mesh(new THREE.BoxGeometry(3.4, 1.1, 1.6), std(0xd8cfc0, .6), 0, .55, 0, g); mesh(new THREE.BoxGeometry(2.6, .7, 1.2), std(0xc9bfae, .6), 0, 1.45, 0, g);
@@ -101,6 +100,7 @@ const V = [[bus(), 4.6, -3.2, 20], [car(0xb9352c), 4.4, -6, 4], [car(0xe8e6e0), 
 // yayalar
 const PP = [{ coat: 0x3d5a73, pants: 0x2d3038, hair: 0x6b4a2c, umbrella: 0xe2a52a, shoe: 0x30302f }, { coat: 0x6f7d54, pants: 0x3d3a44, hair: 0x15110f, shoe: 0x5a3a28, bag: 0 }, { coat: 0x8a5a7a, pants: 0x242a3a, hair: 0x9b8f86, umbrella: 0x2b8a8a, shoe: 0x222222, bag: 0 }].map(makeWalker); PP.forEach(p => scene.add(p.G));
 const PW = steps(0, 0, 110, { T: .55, S: .58 });
+export const people = PP;
 export function life(t, zc, show = 1) {
   for (const [g, x, v, o] of V) { const L = 130; let z = ((o + v * t) % L + L) % L; g.position.set(x, -.16, zc + 30 - z); g.rotation.y = v > 0 ? 0 : Math.PI; }
   PP.forEach((p, i) => { p.G.visible = show && i < 3; if (!show) return; const to = i === 1; p.G.rotation.y = to ? 0 : Math.PI; const off = [-13, -7, -21][i]; p.G.position.set([-1.6, -1.35, .95][i], 0, zc + off - (to ? 0 : 0)); p.update(PW, 2 + i * .37 + t % 50); });
