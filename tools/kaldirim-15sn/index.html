@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kızılay'ın kaldırım taşları</title>
+<meta name="claude:search" content="Dikey 9:16, 15 saniyelik mizahi 3B video önizlemesi: yağmurdan sonra Kızılay ve Sıhhiye'de oynak kaldırım taşlarına basan kişi her adımda daha çok lekelenir. Seslendirme ve müzik yok, yalnızca ses efektleri. Instagram Reels taslağı.">
+<style>
+body{margin:0;min-height:100dvh;background:#15171b;color:#f0f0ec;font:600 16px/1.4 system-ui,sans-serif;display:grid;place-items:center;color-scheme:dark}
+main{display:grid;gap:10px;justify-items:center;padding:12px;width:min(100%,calc((100dvh - 40px)*9/16 + 24px));box-sizing:border-box}
+.st{position:relative;width:100%;aspect-ratio:9/16;border-radius:14px;overflow:hidden;background:#000}
+video{width:100%;height:100%;display:block}
+#play{position:absolute;inset:0;border:0;background:rgba(10,12,16,.22);display:grid;place-items:center;cursor:pointer;width:100%;font:inherit}
+#play span{background:#ffc93c;color:#17181c;border-radius:40px;padding:12px 34px;font-size:24px;font-weight:800}
+#play:focus-visible span{outline:3px solid #fff;outline-offset:3px}
+</style></head><body><main>
+<div class="st"><video id="v" src="onizleme.mp4" poster="kapak.jpg" playsinline preload="auto"></video><button id="play"><span>Oynat</span></button></div>
+</main>
+<script>
+const v=document.getElementById('v'),b=document.getElementById('play');
+b.onclick=()=>{b.style.display='none';v.controls=true;v.play().catch(()=>b.style.display='grid')};
+v.onended=()=>{v.controls=false;b.style.display='grid'};
+</script></body></html>
